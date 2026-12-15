@@ -4,16 +4,47 @@ import { renderRoutesView } from './views/routesView.js';
 import { renderLearnView } from './views/learnView.js';
 import { renderPassportView } from './views/passportView.js';
 import { initComplianceModal } from './components/complianceModal.js';
+import { store } from './state/store.js';
+import { ROUTES } from './data/routes.js';
 
 const appEl = document.getElementById('app');
+const sidebarEl = document.getElementById('sidebar');
+const backdropEl = document.getElementById('sidebar-backdrop');
+const openBtn = document.getElementById('sidebar-open');
+const closeBtn = document.getElementById('sidebar-close');
+
+function setSidebarOpen(open) {
+  if (!sidebarEl || !backdropEl) return;
+  sidebarEl.classList.toggle('is-open', open);
+  backdropEl.hidden = !open;
+  openBtn?.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('sidebar-locked', open);
+}
+
+function updateSidebarProgress() {
+  const state = store.getState();
+  const stamped = Object.keys(state.stamps || {}).length;
+  const total = ROUTES.length || 3;
+  const countEl = document.getElementById('sidebar-stamp-count');
+  const fillEl = document.getElementById('sidebar-stamp-fill');
+  if (countEl) countEl.textContent = `${stamped} / ${total}`;
+  if (fillEl) fillEl.style.width = `${Math.round((stamped / total) * 100)}%`;
+}
 
 function setActiveNav(key) {
-  document.querySelectorAll('.topnav a').forEach((a) => {
-    a.classList.toggle('active', a.dataset.nav === key);
+  document.querySelectorAll('.sidebar-nav a').forEach((a) => {
+    const isActive = a.dataset.nav === key;
+    a.classList.toggle('active', isActive);
+    if (isActive) {
+      a.setAttribute('aria-current', 'page');
+    } else {
+      a.removeAttribute('aria-current');
+    }
   });
 }
 
 export function navigate(hash) {
+  setSidebarOpen(false);
   const target = hash.startsWith('#') ? hash : `#${hash}`;
   if (window.location.hash === target) {
     render();
@@ -25,9 +56,10 @@ export function navigate(hash) {
 function render() {
   const hash = window.location.hash || '#home';
   window.scrollTo(0, 0);
+  updateSidebarProgress();
 
   if (hash === '#home' || hash === '') {
-    setActiveNav('');
+    setActiveNav('home');
     renderHomeView(appEl, navigate);
   } else if (hash === '#quiz') {
     setActiveNav('quiz');
@@ -43,11 +75,21 @@ function render() {
     setActiveNav('passport');
     renderPassportView(appEl, navigate);
   } else {
-    setActiveNav('');
+    setActiveNav('home');
     renderHomeView(appEl, navigate);
   }
 }
 
+openBtn?.addEventListener('click', () => setSidebarOpen(true));
+closeBtn?.addEventListener('click', () => setSidebarOpen(false));
+backdropEl?.addEventListener('click', () => setSidebarOpen(false));
+sidebarEl?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setSidebarOpen(false));
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setSidebarOpen(false);
+});
 window.addEventListener('hashchange', render);
+
 initComplianceModal();
 render();

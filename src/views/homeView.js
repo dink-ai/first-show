@@ -53,11 +53,24 @@ export function renderHomeView(container, navigate) {
           <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重做 8 题兴趣画像' : '从 8 题兴趣画像开始'}</button>
           <button class="btn" id="go-routes" type="button">直接看 ${ROUTES.length} 条路线</button>
         </div>
-        <div class="cover-meta">
-          <span class="tag-chip plain">无登录</span>
-          <span class="tag-chip plain">进度存本机</span>
-          <span class="tag-chip plain">不卖票 · 不接广告</span>
-        </div>
+
+        <section class="feature-strip" aria-label="产品特色">
+          <div class="feature-item">
+            <span class="feature-kicker">15 分钟入门</span>
+            <strong>听懂第一场演出</strong>
+            <p>不背枯燥乐理，把“听什么、何时鼓掌”拆成 3 个具体小任务。</p>
+          </div>
+          <div class="feature-item">
+            <span class="feature-kicker">3 分钟导览</span>
+            <strong>跟着时间戳听声部</strong>
+            <p>配示范音频与逐段听赏提示，第一次进音乐厅也能听出层次。</p>
+          </div>
+          <div class="feature-item">
+            <span class="feature-kicker">前后测印证</span>
+            <strong>成长看得见可盖章</strong>
+            <p>5 题前后测对比变化，完成路线解锁朱砂印章与成长护照。</p>
+          </div>
+        </section>
       </section>
 
       ${

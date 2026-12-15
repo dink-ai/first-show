@@ -97,11 +97,10 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- 封面：报刊/小册子版式 ---------- */
+/* ---------- 封面：Apple HIG 留白 + 编辑部横线上框 ---------- */
 .cover {
   position: relative;
-  padding: 4px 0 20px;
-  border-bottom: 1.5px solid var(--line-strong);
+  padding: 6px 0 8px;
   background: transparent;
 }
 .cover-masthead {
@@ -109,21 +108,71 @@
   justify-content: space-between;
   align-items: center;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 .cover-title {
-  font-size: 48px;
-  line-height: 1.08;
-  letter-spacing: 0.1em;
-  margin: 4px 0 8px;
+  font-size: 52px;
+  line-height: 1.06;
+  letter-spacing: 0.08em;
+  margin: 4px 0 10px;
 }
 .cover-sub {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 17px;
+  color: var(--ink-secondary);
+}
+
+/* 横线上框：产品核心特色栏 */
+.feature-strip {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--seal-red);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.feature-item {
+  padding: 16px 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.feature-item + .feature-item {
+  border-left: 1px solid var(--line);
+}
+.feature-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--seal-red);
+}
+.feature-item strong {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+.feature-item p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+@media (max-width: 560px) {
+  .feature-strip {
+    grid-template-columns: 1fr;
+  }
+  .feature-item + .feature-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
   letter-spacing: 0.08em;
   color: var(--ink-secondary);
 }
