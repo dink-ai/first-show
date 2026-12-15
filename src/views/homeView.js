@@ -50,7 +50,7 @@ export function renderHomeView(container, navigate) {
           而是用 <b>15 分钟</b>，带非音乐专业学生<b>第一次听懂一场演出</b>。
         </p>
         <div class="cover-actions">
-          <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重做 8 题兴趣画像' : '从 8 题兴趣画像开始'}</button>
+          <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重填观演困惑调查' : '开始 12 题观演困惑调查'}</button>
           <button class="btn" id="go-routes" type="button">直接看 ${ROUTES.length} 条路线</button>
         </div>
 

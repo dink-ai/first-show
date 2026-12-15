@@ -78,7 +78,7 @@ export function renderRoutesView(container, navigate) {
       ${
         recId
           ? `<div class="notice">根据你的兴趣画像（${tags.map(esc).join(' · ')}），已为你标出推荐路线。路线只是建议，想先走哪条都可以。</div>`
-          : `<div class="notice">还没做兴趣画像？<a href="#quiz" style="color:var(--seal-red);font-weight:700">花 2 分钟做 8 题</a>，我们会为你推荐第一条路线（不做心理诊断）。</div>`
+          : `<div class="notice">还没做观演困惑调查？<a href="#quiz" style="color:var(--seal-red);font-weight:700">花 3 分钟填写 12 题</a>，我们会为你匹配最合适的第一条路径。</div>`
       }
       <ul class="route-list">${cards}</ul>
       <button class="btn btn-seal-outline btn-block" type="button" id="to-passport">查看我的学习护照</button>

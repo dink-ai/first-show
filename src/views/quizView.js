@@ -1,189 +1,493 @@
-/* Owned by Claude (feat-ui-passport) */
+/* 12 题《当你第一次进音乐厅——非艺术类学生观演困惑调查》 */
 import { store } from '../state/store.js';
-import { ROUTES, getRouteById } from '../data/routes.js';
+import { getRouteById } from '../data/routes.js';
 
-/*
- * 8 题兴趣画像（非心理诊断）
- * 每个选项：r = 对应路线加权；t = 对应兴趣标签加权（各 +1）
- * 仅用于“从哪条路线开始更轻松”，没有对错，也不评价人格或心理状态。
- */
-const H = 'concert-hall';
-const C = 'china-in-songs';
-const F = 'film-to-symphony';
+const H = 'concert-hall';      // 路径一｜初聆·入厅
+const C = 'china-in-songs';    // 路径二｜细赏·入心
+const F = 'film-to-symphony';  // 路径三｜实践·入戏
 
-const TAGS = {
-  easy: { label: '零门槛起步', desc: '你更需要从最基础的“看懂舞台与礼仪”开始，轻松迈出第一步。' },
-  ritual: { label: '现场仪式感', desc: '你在意走进音乐厅本身的氛围：灯光、安静的那几秒与掌声。' },
-  instrument: { label: '声部好奇心', desc: '你想先弄清楚台上乐器分工和不同声部怎么配合。' },
-  structure: { label: '听出门道', desc: '你不满足于“听个热闹”，想听懂主题变形和作品结构。' },
-  contrast: { label: '版本与细节', desc: '你对强弱张力、留白和不同演绎版本的差别很敏感。' },
-  emotion: { label: '入心共鸣', desc: '你更在意音乐如何把情绪推向高潮，并能说出具体感受。' },
-  backstage: { label: '排练场好奇', desc: '你常听演出，开始好奇台前幕后是怎么把一场戏磨出来的。' },
-  practice: { label: '想试试参与', desc: '你不满足于只坐观众席，想以非专业身份体验排练、制作或参演。' },
-};
-const TAG_ORDER = Object.keys(TAGS);
-const TAG_BY_LABEL = Object.fromEntries(Object.entries(TAGS).map(([k, v]) => [v.label, v]));
+const LETTERS = 'ABCDEFGHIJKLM'.split('');
+
+const INTRO_COPY =
+  '同学你好！我们正在做一项关于“第一次进音乐厅”的小调查，想了解非艺术类专业同学第一次走进音乐厅观看音乐会、歌剧、民乐或其他演出时，在舞台分工、声部层次、表现效果、观演礼仪、入场流程等方面最容易感到困惑的地方。问卷匿名，大约需要 3—4 分钟，答案没有对错，请按真实感受填写。感谢你的帮助！';
+
+const MATRIX_ROWS = [
+  { key: 'stage', label: '舞台分工', desc: '不知道指挥、首席、独奏者、乐团分别是什么身份、负责什么' },
+  { key: 'sections', label: '声部层次', desc: '分不清弦乐、木管、铜管、打击乐等声部，以及谁负责旋律、谁负责伴奏' },
+  { key: 'program', label: '曲目与结构', desc: '看不懂节目单、乐章、作品背景和返场安排' },
+  { key: 'expression', label: '表现效果', desc: '听不出音色、强弱、情绪的变化，或受座位、音响影响' },
+  { key: 'etiquette', label: '观演礼仪', desc: '什么时候鼓掌、能否拍照或说话、迟到怎么办' },
+  { key: 'entry', label: '入场与准备', desc: '检票、找座、幕间休息、着装要求' },
+];
 
 const QUESTIONS = [
   {
-    q: '过去一年里，你走进音乐厅或剧场看演出的频率大概是？',
+    id: 'q1',
+    type: 'single',
+    badge: '单选 · 筛选题',
+    q: '你的专业属于哪一类？',
+    note: '选择 B 的同学可结束作答，本问卷主要面向非艺术类专业同学。',
     opts: [
-      { t: '几乎没去过，一直在观望', r: H, tags: ['easy', 'ritual'] },
-      { t: '偶尔去过一两次，大多是听个热闹', r: C, tags: ['structure', 'emotion'] },
-      { t: '经常去听，已经有了自己的偏爱', r: F, tags: ['backstage', 'practice'] },
-      { t: '还没进过音乐厅，但很想趁在学校试一次', r: H, tags: ['easy', 'instrument'] },
+      { key: 'A', t: '非艺术类（理工、文史、经管、医学、法学等）' },
+      { key: 'B', t: '艺术类（含音乐、美术、设计、舞蹈、戏剧、影视等）' },
     ],
   },
   {
-    q: '想到要走进一场校园音乐会，你现在最关心什么？',
+    id: 'q2',
+    type: 'single',
+    badge: '单选',
+    q: '你进入音乐厅观看现场演出的经历是？',
+    note: '若尚未去过，请按“想象中第一次进音乐厅”作答以下题目。',
     opts: [
-      { t: '怎么坐、什么时候鼓掌、听不懂怎么办', r: H, tags: ['easy', 'ritual'] },
-      { t: '台上那么多乐器，耳朵该先跟谁走', r: H, tags: ['instrument', 'easy'] },
-      { t: '怎么听出作品的门道，而不只是“好听”', r: C, tags: ['structure', 'contrast'] },
-      { t: '这场演出幕后是怎么排练、调度和制作的', r: F, tags: ['backstage', 'practice'] },
+      { key: 'A', t: '尚未去过' },
+      { key: 'B', t: '1次' },
+      { key: 'C', t: '2—3次' },
+      { key: 'D', t: '4次及以上' },
     ],
   },
   {
-    q: '听完一段音乐后，你更想做到哪一件事？',
+    id: 'q3',
+    type: 'multi',
+    max: 2,
+    badge: '多选 · 最多选 2 项',
+    q: '第一次进音乐厅前（或想象中第一次去之前），你最担心的是什么？',
+    exclusiveKey: 'H',
     opts: [
-      { t: '不再紧张，能安安静静坐完第一场', r: H, tags: ['easy', 'ritual'] },
-      { t: '能听出旋律、和声、节奏各自在干什么', r: H, tags: ['instrument', 'structure'] },
-      { t: '能说出某段强弱变化或不同版本为什么打动我', r: C, tags: ['contrast', 'emotion'] },
-      { t: '想找机会去排练厅看看，甚至亲自参与一次小演出', r: F, tags: ['practice', 'backstage'] },
+      { key: 'A', t: '不知道穿什么合适，担心不得体' },
+      { key: 'B', t: '怕迟到、找不到入口或座位' },
+      { key: 'C', t: '不懂观演礼仪，怕鼓掌鼓错或行为失礼' },
+      { key: 'D', t: '听不懂曲目，担心浪费票' },
+      { key: 'E', t: '不认识台上的角色和乐器' },
+      { key: 'F', t: '没人陪同，怕尴尬' },
+      { key: 'G', t: '票价、交通等其他现实问题' },
+      { key: 'H', t: '没有特别担心' },
+      { key: 'I', t: '其他（请注明）', other: true },
     ],
   },
   {
-    q: '如果给你一份 15 分钟的导览，你最想先看哪种内容？',
+    id: 'q4',
+    type: 'matrix',
+    badge: '矩阵量表题 · 1—5 分',
+    q: '第一次进音乐厅时（或想象中），以下方面给你的困扰程度如何？',
+    note: '1＝完全没有困扰　2＝较少困扰　3＝一般　4＝较多困扰　5＝非常困扰',
+    rows: MATRIX_ROWS,
+  },
+  {
+    id: 'q5',
+    type: 'single',
+    badge: '单选 · 核心题',
+    q: '综合以上方面，哪一项是你第一次进音乐厅时最大的困扰？',
     opts: [
-      { t: '舞台声部地图 + 音乐厅礼仪指南', r: H, tags: ['easy', 'instrument'] },
-      { t: '同一句主题怎么变形、高潮是怎么铺出来的', r: C, tags: ['structure', 'emotion'] },
-      { t: '同一首曲子两个版本的细节对比', r: C, tags: ['contrast', 'structure'] },
-      { t: '排练场真实流程 + 非专业也能参与的台前幕后角色', r: F, tags: ['backstage', 'practice'] },
+      { key: 'A', t: '舞台分工与角色' },
+      { key: 'B', t: '声部层次与乐器负责' },
+      { key: 'C', t: '曲目与结构理解' },
+      { key: 'D', t: '表现效果与座位音响' },
+      { key: 'E', t: '观演礼仪' },
+      { key: 'F', t: '入场流程与着装准备' },
+      { key: 'G', t: '没有明显困扰' },
+      { key: 'H', t: '其他（请注明）', other: true },
     ],
   },
   {
-    q: '看演出时，你的目光通常停在哪里？',
+    id: 'q6',
+    type: 'multi',
+    max: 3,
+    badge: '多选 · 最多选 3 项',
+    q: '你在第一次观演中具体遇到过哪些问题？',
+    note: '若还没去过，可勾选担心会遇到的情况。',
+    exclusiveKey: 'L',
     opts: [
-      { t: '指挥和前排乐手，先搞清楚谁在发声', r: H, tags: ['instrument', 'ritual'] },
-      { t: '跟着情绪起伏走，留意突然安静或爆发的瞬间', r: C, tags: ['emotion', 'contrast'] },
-      { t: '会顺带看灯光切换、字幕节奏和舞台走位', r: F, tags: ['backstage', 'practice'] },
-      { t: '有点怕看漏规矩，会先观察周围观众怎么做', r: H, tags: ['easy', 'ritual'] },
+      { key: 'A', t: '在乐章之间鼓掌了，或不知道什么时候该鼓掌' },
+      { key: 'B', t: '分不清指挥、首席、独奏者和乐团分别做什么' },
+      { key: 'C', t: '不知道哪个声部在演奏旋律、谁在伴奏' },
+      { key: 'D', t: '看不懂节目单上的曲目和乐章' },
+      { key: 'E', t: '不确定能不能拍照、录像、看手机、低声说话' },
+      { key: 'F', t: '想咳嗽、翻包或中途离场，但怕打扰别人' },
+      { key: 'G', t: '迟到后不确定能否进场、什么时候能入座' },
+      { key: 'H', t: '找不到座位，或不知道幕间休息怎么安排' },
+      { key: 'I', t: '不知道该穿什么，担心穿着不得体' },
+      { key: 'J', t: '声音太大或座位太远，听不清、看不清' },
+      { key: 'K', t: '不知道该不该起立、什么时候可以离场' },
+      { key: 'L', t: '没有遇到明显问题' },
+      { key: 'M', t: '其他（请注明）', other: true },
     ],
   },
   {
-    q: '关于“音乐专业基础”，你目前的状态更像？',
+    id: 'q7',
+    type: 'single',
+    badge: '单选',
+    q: '遇到不确定的情况时，你通常会怎么做？',
+    note: '若尚未去过，请选择你认为自己最可能采取的做法。',
     opts: [
-      { t: '纯零基础，连五线谱都不太认识', r: H, tags: ['easy', 'ritual'] },
-      { t: '听过不少歌和配乐，但说不清作品好在哪里', r: C, tags: ['structure', 'emotion'] },
-      { t: '听音乐会比较多，虽然不是专业生，但想动手参与试试', r: F, tags: ['practice', 'backstage'] },
-      { t: '想系统补一点听赏抓手，下次听现场更有底气', r: C, tags: ['structure', 'contrast'] },
+      { key: 'A', t: '观察周围人，跟着做' },
+      { key: 'B', t: '提前查攻略或问有经验的朋友' },
+      { key: 'C', t: '问工作人员或志愿者' },
+      { key: 'D', t: '看节目单、票面或场馆提示' },
+      { key: 'E', t: '凭感觉，硬着头皮做' },
+      { key: 'F', t: '尽量不动、不说话，避免出错' },
+      { key: 'G', t: '其他（请注明）', other: true },
     ],
   },
   {
-    q: '如果学校艺术团或剧社开放一次周末活动，你最想报名？',
+    id: 'q8',
+    type: 'multi',
+    max: 2,
+    badge: '多选 · 最多选 2 项',
+    q: '如果有一份“第一次进音乐厅指南”，你最希望它包含哪些内容？',
     opts: [
-      { t: '面向新手的“第一次进音乐厅”导赏场', r: H, tags: ['easy', 'ritual'] },
-      { t: '主讲人带听的版本对比与作品细读沙龙', r: C, tags: ['contrast', 'structure'] },
-      { t: '开放排练观摩、大众合唱体验或幕后舞监/导赏体验', r: F, tags: ['practice', 'backstage'] },
-      { t: '和朋友一起轻松听一场校园小型音乐会', r: H, tags: ['easy', 'emotion'] },
+      { key: 'A', t: '观演礼仪速查（鼓掌、拍照、迟到等）' },
+      { key: 'B', t: '舞台分工与声部图解' },
+      { key: 'C', t: '曲目导赏与节目单解读' },
+      { key: 'D', t: '入场流程、座位与幕间休息' },
+      { key: 'E', t: '着装建议' },
+      { key: 'F', t: '场馆设施（洗手间、寄存、饮品）' },
+      { key: 'G', t: '其他（请注明）', other: true },
     ],
   },
   {
-    q: '完成这本“入门护照”后，你最期待带走什么？',
+    id: 'q9',
+    type: 'multi',
+    max: 2,
+    badge: '多选 · 最多选 2 项',
+    q: '你更喜欢哪种形式的指南？',
     opts: [
-      { t: '“下次我也敢一个人进音乐厅”的从容', r: H, tags: ['easy', 'ritual'] },
-      { t: '从“听热闹”升级到能聊出具体门道的耳朵', r: C, tags: ['structure', 'contrast'] },
-      { t: '从观众席走向排练场、尝试参与或策划一次小体验的勇气', r: F, tags: ['practice', 'backstage'] },
-      { t: '记下自己真正喜欢的声音和下一场想看的演出', r: C, tags: ['emotion', 'instrument'] },
+      { key: 'A', t: '一页纸图文速查卡' },
+      { key: 'B', t: '1—3分钟短视频或动画' },
+      { key: 'C', t: '演出前10分钟现场讲解' },
+      { key: 'D', t: '现场志愿者或引导员' },
+      { key: 'E', t: '演前导览（参观舞台或后台）' },
+      { key: 'F', t: '小程序或H5互动问答' },
+      { key: 'G', t: '其他（请注明）', other: true },
+    ],
+  },
+  {
+    id: 'q10',
+    type: 'single',
+    badge: '单选',
+    q: '如果音乐厅在演出前提供免费的“第一次观演”讲解或导览，你愿意参加吗？',
+    opts: [
+      { key: 'A', t: '非常愿意' },
+      { key: 'B', t: '比较愿意' },
+      { key: 'C', t: '一般' },
+      { key: 'D', t: '不太愿意' },
+      { key: 'E', t: '完全不愿意' },
+    ],
+  },
+  {
+    id: 'q11',
+    type: 'text',
+    badge: '开放题 · 选填',
+    q: '请回忆（或想象）第一次进音乐厅时最让你困惑或尴尬的一个瞬间，或者写下你最想问的一个问题。',
+    placeholder: '例如：曲子中间停顿了几秒，全场安静，我差点鼓掌……（也可留空直接下一题）',
+  },
+  {
+    id: 'q12',
+    type: 'single',
+    badge: '单选',
+    q: '你的音乐学习背景是？',
+    opts: [
+      { key: 'A', t: '没有接受过音乐类学习' },
+      { key: 'B', t: '只上过中小学音乐课' },
+      { key: 'C', t: '课外学过乐器或声乐' },
+      { key: 'D', t: '系统学过乐理、音乐史或音乐欣赏' },
+      { key: 'E', t: '其他（请注明）', other: true },
     ],
   },
 ];
 
-const LETTERS = ['A', 'B', 'C', 'D'];
+const CORE_LABELS = {
+  A: { tag: '舞台分工好奇', desc: '你最想先弄清指挥、首席、独奏者与乐团各自负责什么。' },
+  B: { tag: '声部层次入门', desc: '你最希望听懂弦乐、木管、铜管、打击乐谁主旋律谁伴奏。' },
+  C: { tag: '曲目结构探索', desc: '你希望看懂节目单、乐章顺序与作品背景，听出门道。' },
+  D: { tag: '听感与表现力', desc: '你关注音色、强弱、情绪起伏以及现场音响表现效果。' },
+  E: { tag: '礼仪从容优先', desc: '你最在意鼓掌时机、安静规则与突发情况的得体应对。' },
+  F: { tag: '入场流程速查', desc: '你想先搞清检票、找座、幕间休息和着装等实用准备。' },
+  G: { tag: '自在观演派', desc: '你对进入音乐厅心态很放松，可以直接深入听赏或体验参与。' },
+  H: { tag: '真实疑问派', desc: '你带着自己独特的观演问题而来，适合在导览中逐一印证。' },
+};
+
+const EXP_LABELS = {
+  A: { tag: '零次初体验', desc: '还没进过音乐厅，正适合用 15 分钟建立第一份安心地图。' },
+  B: { tag: '初入音乐厅', desc: '已有一次现场印象，补上听赏抓手后体验会立刻清晰。' },
+  C: { tag: '进阶听众', desc: '去过 2—3 次，适合从“听热闹”升级到“听门道”。' },
+  D: { tag: '常客想深入', desc: '常听现场，可以继续探索排练场、幕后协作或体验参演。' },
+};
+
+const FORMAT_LABELS = {
+  A: { tag: '图文速查偏好', desc: '你喜欢简洁直观的一页纸指南，随时翻看。' },
+  B: { tag: '短导览偏好', desc: '你喜欢 1—3 分钟短小具体的视听引导。' },
+  C: { tag: '演前讲解偏好', desc: '你愿意在开场前花 10 分钟听一场针对性导赏。' },
+  D: { tag: '现场引导偏好', desc: '有志愿者或引导员在现场答疑会让你更安心。' },
+  E: { tag: '排练后台好奇', desc: '你对参观舞台或后台导览很有兴趣，适合实践与参与。' },
+  F: { tag: 'H5 互动偏好', desc: '你喜欢用轻量的互动问答边听边练。' },
+};
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/** 由答案（每题选项下标）计算 3 个兴趣标签与推荐路线 */
+/** 根据 12 题答卷计算推荐路径与 3 个标签 */
 export function computeProfile(answers) {
-  const tagScore = Object.fromEntries(TAG_ORDER.map((k) => [k, 0]));
-  const routeScore = Object.fromEntries(ROUTES.map((r) => [r.id, 0]));
-  answers.forEach((choice, qi) => {
-    const opt = QUESTIONS[qi]?.opts[choice];
-    if (!opt) return;
-    opt.tags.forEach((k) => { tagScore[k] += 1; });
-    if (routeScore[opt.r] !== undefined) routeScore[opt.r] += 1;
-  });
-  const tags = [...TAG_ORDER]
-    .sort((a, b) => tagScore[b] - tagScore[a] || TAG_ORDER.indexOf(a) - TAG_ORDER.indexOf(b))
-    .slice(0, 3)
-    .map((k) => TAGS[k].label);
-  const recommendedRouteId = ROUTES.map((r) => r.id).sort(
-    (a, b) => routeScore[b] - routeScore[a] || ROUTES.findIndex((r) => r.id === a) - ROUTES.findIndex((r) => r.id === b)
-  )[0];
-  return { tags, recommendedRouteId };
+  const ans = answers && typeof answers === 'object' && !Array.isArray(answers) ? answers : {};
+  const exp = ans.q2?.value || 'A';
+  const core = ans.q5?.value || 'E';
+  const forms = Array.isArray(ans.q9?.values) ? ans.q9.values : [];
+  const bg = ans.q12?.value || 'A';
+
+  let recommendedRouteId = H;
+  if (exp === 'D' || (exp === 'C' && (forms.includes('E') || bg === 'D'))) {
+    recommendedRouteId = F;
+  } else if (exp === 'C' || core === 'C' || core === 'D' || bg === 'C' || bg === 'D') {
+    recommendedRouteId = C;
+  } else {
+    recommendedRouteId = H;
+  }
+
+  const tagObjs = [
+    EXP_LABELS[exp] || EXP_LABELS.A,
+    CORE_LABELS[core] || CORE_LABELS.E,
+    FORMAT_LABELS[forms[0]] || FORMAT_LABELS.F,
+  ];
+  const tags = tagObjs.map((x) => x.tag);
+  const tagDescs = Object.fromEntries(tagObjs.map((x) => [x.tag, x.desc]));
+
+  return { tags, tagDescs, recommendedRouteId };
+}
+
+function isAnswered(q, val) {
+  if (q.type === 'text') return true;
+  if (q.type === 'single') return Boolean(val?.value);
+  if (q.type === 'multi') return Array.isArray(val?.values) && val.values.length > 0;
+  if (q.type === 'matrix') {
+    return q.rows.every((r) => Number(val?.[r.key]) >= 1 && Number(val?.[r.key]) <= 5);
+  }
+  return false;
 }
 
 export function renderQuizView(container, navigate) {
   const saved = store.getState().profile;
   let index = 0;
-  let answers = Array(QUESTIONS.length).fill(null);
+  let answers = {};
+
+  function renderScreenedOut() {
+    container.innerHTML = `
+      <div class="view">
+        <section class="card result-hero">
+          <span class="kicker">问卷结束 · 感谢参与</span>
+          <h2>感谢你的热心作答</h2>
+          <p style="margin-top:8px;color:var(--ink-secondary);font-size:14px;">
+            本调查主要面向<strong>非艺术类专业</strong>同学，选择 B（艺术类）即可结束作答。你也可以直接体验《第一场》的三条校园美育路径，或帮我们转发给身边的非艺术类同学。
+          </p>
+          <div class="stack" style="margin-top:16px">
+            <button class="btn btn-primary btn-block" type="button" id="go-routes-screened">直接浏览 3 条学习路径</button>
+            <button class="btn btn-block" type="button" id="back-q1">返回第 1 题重新选择</button>
+          </div>
+        </section>
+      </div>
+    `;
+    container.querySelector('#go-routes-screened')?.addEventListener('click', () => navigate('#routes'));
+    container.querySelector('#back-q1')?.addEventListener('click', () => {
+      delete answers.q1;
+      index = 0;
+      renderQuestion();
+    });
+  }
 
   function renderQuestion() {
     const item = QUESTIONS[index];
-    const picked = answers[index];
+    const val = answers[item.id] || (item.type === 'multi' ? { values: [], otherText: '' } : item.type === 'matrix' ? {} : { value: '', otherText: '' });
     const isLast = index === QUESTIONS.length - 1;
     const pct = Math.round((index / QUESTIONS.length) * 100);
+    const ready = isAnswered(item, val);
+
+    let bodyHtml = '';
+
+    if (item.type === 'single') {
+      const hasOtherSelected = item.opts.some((o) => o.other && val.value === o.key);
+      bodyHtml = `
+        <div class="opt-list" role="radiogroup" aria-labelledby="q-text">
+          ${item.opts
+            .map(
+              (o) => `
+            <button class="opt" type="button" role="radio" aria-checked="${val.value === o.key}" data-key="${o.key}">
+              <span class="letter">${o.key}</span><span>${esc(o.t)}</span>
+            </button>`
+            )
+            .join('')}
+        </div>
+        ${
+          hasOtherSelected
+            ? `<input class="other-input" type="text" id="other-text" maxlength="80" placeholder="请注明具体情况……" value="${esc(val.otherText || '')}" />`
+            : ''
+        }
+      `;
+    } else if (item.type === 'multi') {
+      const picked = val.values || [];
+      const hasOtherSelected = item.opts.some((o) => o.other && picked.includes(o.key));
+      bodyHtml = `
+        <div class="multi-hint">已选 ${picked.length} / ${item.max} 项</div>
+        <div class="opt-list" role="group" aria-labelledby="q-text">
+          ${item.opts
+            .map((o) => {
+              const checked = picked.includes(o.key);
+              return `
+              <button class="opt" type="button" role="checkbox" aria-checked="${checked}" data-key="${o.key}">
+                <span class="letter">${o.key}</span><span>${esc(o.t)}</span>
+              </button>`;
+            })
+            .join('')}
+        </div>
+        ${
+          hasOtherSelected
+            ? `<input class="other-input" type="text" id="other-text" maxlength="80" placeholder="请注明具体情况……" value="${esc(val.otherText || '')}" />`
+            : ''
+        }
+        <p class="limit-warn" id="limit-warn" hidden>本题最多选择 ${item.max} 项，请先取消一项再改选。</p>
+      `;
+    } else if (item.type === 'matrix') {
+      bodyHtml = `
+        <div class="matrix-list">
+          ${item.rows
+            .map((row) => {
+              const current = Number(val[row.key] || 0);
+              return `
+              <div class="matrix-row">
+                <div class="matrix-head">
+                  <strong>${esc(row.label)}</strong>
+                  <span>${esc(row.desc)}</span>
+                </div>
+                <div class="matrix-scale" role="radiogroup" aria-label="${esc(row.label)}">
+                  ${[1, 2, 3, 4, 5]
+                    .map(
+                      (n) => `
+                    <button class="scale-btn" type="button" role="radio" aria-checked="${current === n}" data-row="${row.key}" data-score="${n}">
+                      <span>${n}</span>
+                    </button>`
+                    )
+                    .join('')}
+                </div>
+              </div>`;
+            })
+            .join('')}
+        </div>
+      `;
+    } else if (item.type === 'text') {
+      bodyHtml = `
+        <textarea class="open-textarea" id="open-text" rows="4" maxlength="300" placeholder="${esc(item.placeholder || '')}">${esc(val.value || '')}</textarea>
+      `;
+    }
 
     container.innerHTML = `
       <div class="view">
+        ${
+          index === 0
+            ? `
+        <section class="card survey-intro">
+          <span class="kicker">非艺术类学生观演困惑调查</span>
+          <h1>当你第一次进音乐厅</h1>
+          <p>${esc(INTRO_COPY)}</p>
+        </section>`
+            : ''
+        }
+
         <section class="quiz-head" aria-label="答题进度">
-          <span class="kicker">兴趣画像</span>
-          <div class="progress-meta"><span>第 ${index + 1} / ${QUESTIONS.length} 题</span><span>没有对错 · 凭直觉选</span></div>
+          <div class="progress-meta">
+            <span>第 ${index + 1} / ${QUESTIONS.length} 题 · ${esc(item.badge)}</span>
+            <span>匿名 · 约 3—4 分钟</span>
+          </div>
           <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${QUESTIONS.length}" aria-valuenow="${index}">
             <div class="progress-fill" style="width:${pct}%"></div>
           </div>
         </section>
+
         <section class="card q-card" aria-labelledby="q-text">
-          <div class="q-num">Q${index + 1}</div>
+          <div class="q-num">第 ${index + 1} 题</div>
           <h2 class="q-text" id="q-text">${esc(item.q)}</h2>
-          <div class="opt-list" role="radiogroup" aria-labelledby="q-text">
-            ${item.opts
-              .map(
-                (o, i) => `
-              <button class="opt" type="button" role="radio" aria-checked="${picked === i}" data-i="${i}">
-                <span class="letter">${LETTERS[i]}</span><span>${esc(o.t)}</span>
-              </button>`
-              )
-              .join('')}
-          </div>
+          ${item.note ? `<p class="q-note">${esc(item.note)}</p>` : ''}
+          ${bodyHtml}
           <div class="quiz-nav">
             <button class="btn" type="button" id="prev" ${index === 0 ? 'disabled' : ''}>上一题</button>
-            <button class="btn btn-primary" type="button" id="next" ${picked === null ? 'disabled' : ''}>${isLast ? '生成我的画像' : '下一题'}</button>
+            <button class="btn btn-primary" type="button" id="next" ${ready ? '' : 'disabled'}>${isLast ? '提交调查并匹配路径' : '下一题'}</button>
           </div>
         </section>
-        <p class="notice">本画像仅反映<b>兴趣偏好</b>，用来推荐从哪条路线开始更轻松；<b>不是心理测评或能力诊断</b>。</p>
       </div>
     `;
 
-    container.querySelectorAll('.opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        answers[index] = Number(btn.dataset.i);
-        container.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
-        const next = container.querySelector('#next');
-        if (next) next.disabled = false;
+    if (item.type === 'single') {
+      container.querySelectorAll('.opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prevOther = answers[item.id]?.otherText || '';
+          answers[item.id] = { value: btn.dataset.key, otherText: prevOther };
+          renderQuestion();
+        });
       });
-    });
+      container.querySelector('#other-text')?.addEventListener('input', (e) => {
+        if (!answers[item.id]) answers[item.id] = { value: '', otherText: '' };
+        answers[item.id].otherText = e.target.value;
+      });
+    } else if (item.type === 'multi') {
+      container.querySelectorAll('.opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const prev = answers[item.id] || { values: [], otherText: '' };
+          let nextVals = [...(prev.values || [])];
+          const warn = container.querySelector('#limit-warn');
+          if (nextVals.includes(key)) {
+            nextVals = nextVals.filter((k) => k !== key);
+          } else if (item.exclusiveKey && key === item.exclusiveKey) {
+            nextVals = [key];
+          } else {
+            if (item.exclusiveKey) nextVals = nextVals.filter((k) => k !== item.exclusiveKey);
+            if (nextVals.length >= item.max) {
+              if (warn) warn.hidden = false;
+              return;
+            }
+            nextVals.push(key);
+          }
+          answers[item.id] = { values: nextVals, otherText: prev.otherText || '' };
+          renderQuestion();
+        });
+      });
+      container.querySelector('#other-text')?.addEventListener('input', (e) => {
+        if (!answers[item.id]) answers[item.id] = { values: [], otherText: '' };
+        answers[item.id].otherText = e.target.value;
+      });
+    } else if (item.type === 'matrix') {
+      container.querySelectorAll('.scale-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.dataset.row;
+          const score = Number(btn.dataset.score);
+          answers[item.id] = { ...(answers[item.id] || {}), [row]: score };
+          renderQuestion();
+        });
+      });
+    } else if (item.type === 'text') {
+      container.querySelector('#open-text')?.addEventListener('input', (e) => {
+        answers[item.id] = { value: e.target.value };
+      });
+    }
+
     container.querySelector('#prev')?.addEventListener('click', () => {
-      if (index > 0) { index -= 1; renderQuestion(); window.scrollTo(0, 0); }
+      if (index > 0) {
+        index -= 1;
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }
     });
+
     container.querySelector('#next')?.addEventListener('click', () => {
-      if (answers[index] === null) return;
+      const cur = answers[item.id];
+      if (!isAnswered(item, cur)) return;
+      if (item.id === 'q1' && cur.value === 'B') {
+        renderScreenedOut();
+        window.scrollTo(0, 0);
+        return;
+      }
       if (isLast) {
-        const { tags, recommendedRouteId } = computeProfile(answers);
-        store.saveProfile({ answers: [...answers], tags, recommendedRouteId });
-        renderResult({ tags, recommendedRouteId }, true);
+        const { tags, tagDescs, recommendedRouteId } = computeProfile(answers);
+        store.saveProfile({ answers, tags, recommendedRouteId });
+        renderResult({ answers, tags, tagDescs, recommendedRouteId }, true);
+        window.scrollTo(0, 0);
       } else {
         index += 1;
         renderQuestion();
@@ -194,41 +498,62 @@ export function renderQuizView(container, navigate) {
 
   function renderResult(profile, fresh) {
     const route = getRouteById(profile.recommendedRouteId);
+    const computed = computeProfile(profile.answers);
+    const descs = profile.tagDescs || computed.tagDescs || {};
+
     container.innerHTML = `
       <div class="view">
         <section class="card result-hero" aria-labelledby="res-title">
-          <span class="kicker">${fresh ? '画像已生成' : '我的兴趣画像'}</span>
-          <h2 id="res-title">你的三个兴趣标签</h2>
+          <span class="kicker">${fresh ? '调查已完成 · 已为你匹配路径' : '我的观演画像'}</span>
+          <h2 id="res-title">你的三个观演特征</h2>
           <div class="result-tags">
             ${profile.tags.map((t) => `<span class="tag-chip">${esc(t)}</span>`).join('')}
           </div>
           <ul class="tag-desc">
             ${profile.tags
-              .map((t) => `<li><b>${esc(t)}</b>　${esc(TAG_BY_LABEL[t]?.desc || '')}</li>`)
+              .map((t) => `<li><b>${esc(t)}</b>　${esc(descs[t] || '')}</li>`)
               .join('')}
           </ul>
         </section>
 
-        <section class="card rec-card" aria-label="推荐路线">
+        <section class="card rec-card" aria-label="推荐路径">
           <span class="tag-chip">为你推荐的第一站</span>
           <h3>${esc(route.title)}</h3>
           <p>${esc(route.subtitle || '')} · ${esc(route.duration || '')}</p>
           <p style="margin-top:8px">${esc(route.summary || '')}</p>
-          <div class="stack" style="margin-top:14px">
-            <button class="btn btn-primary btn-block" type="button" id="go-rec">开始这条路线</button>
-            <button class="btn btn-block" type="button" id="go-all">查看全部 3 条路线</button>
+          <div class="stack" style="margin-top:16px">
+            <button class="btn btn-primary btn-block" type="button" id="go-rec">开始这条路径</button>
+            <button class="btn btn-block" type="button" id="go-all">查看全部 3 条路径</button>
+            <button class="btn btn-ghost btn-block" type="button" id="export-survey">导出本份匿名问卷 JSON</button>
           </div>
         </section>
 
-        <p class="notice">以上标签只描述你<b>此刻的听赏兴趣</b>，会随体验变化；不涉及心理诊断，结果仅保存在本机。</p>
-        <button class="danger-link" type="button" id="retake">重新做一次画像</button>
+        <p class="notice">本问卷完全匿名，答卷仅保存在本机浏览器，可用于后续统计与指南改进；不涉及任何心理测评。</p>
+        <button class="danger-link" type="button" id="retake">重新填写一次调查</button>
       </div>
     `;
+
     container.querySelector('#go-rec')?.addEventListener('click', () => navigate(`#route/${route.id}`));
     container.querySelector('#go-all')?.addEventListener('click', () => navigate('#routes'));
+    container.querySelector('#export-survey')?.addEventListener('click', () => {
+      const payload = {
+        survey: 'first-concert-confusion-v1',
+        exportedAt: new Date().toISOString(),
+        answers: store.getState().profile?.answers || {},
+        tags: profile.tags,
+        recommendedRouteId: profile.recommendedRouteId,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `first-show-survey-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
     container.querySelector('#retake')?.addEventListener('click', () => {
       index = 0;
-      answers = Array(QUESTIONS.length).fill(null);
+      answers = {};
       renderQuestion();
       window.scrollTo(0, 0);
     });
