@@ -43,7 +43,7 @@ export function renderRoutesView(container, navigate) {
         <article class="card route-card${isRec ? ' is-recommended' : ''}${stamp ? ' is-stamped' : ''}" aria-labelledby="rt-${esc(r.id)}">
           <div class="route-top">
             <div>
-              <span class="route-index">路线 ${String(i + 1).padStart(2, '0')}</span>
+              <span class="route-index">路径 ${['一', '二', '三'][i] || String(i + 1).padStart(2, '0')}</span>
               <h3 id="rt-${esc(r.id)}">${esc(r.title)}</h3>
               <div class="route-sub">${esc(r.subtitle)}</div>
             </div>
