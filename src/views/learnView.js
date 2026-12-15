@@ -16,9 +16,10 @@ function getCompletedTaskIds(routeId) {
   return Object.keys(store.getState().completedTasks?.[routeId] || {});
 }
 
-function scoreQuiz(questions, form) {
+function scoreQuiz(questions, form, prefix) {
   const answers = questions.map((item) => {
-    const selected = form.elements[item.id]?.value;
+    const fieldName = prefix ? `${prefix}-${item.id}` : item.id;
+    const selected = form.elements[fieldName]?.value;
     return selected === undefined || selected === '' ? null : Number(selected);
   });
   return { answers, score: answers.reduce((total, answer, index) => total + (answer === questions[index].answer ? 1 : 0), 0) };
@@ -52,7 +53,8 @@ function renderProgress(route, completedCount, phaseLabel) {
   `;
 }
 
-function renderTask(container, route, task, navigate, onComplete) {
+function renderTask(container, route, task, taskIndex, navigate, onComplete) {
+  const isLastTask = taskIndex >= route.tasks.length - 1;
   container.innerHTML = `
     <article class="task-card card">
       <div>
@@ -71,7 +73,8 @@ function renderTask(container, route, task, navigate, onComplete) {
         </div>
         ${task.quiz.map((item, index) => questionMarkup(item, index, `task-${task.id}`)).join('')}
         <div class="task-card__actions">
-          <button class="btn btn-primary" type="submit">提交本任务</button>
+          <button class="btn btn-primary" type="submit" data-submit-task>核对答案</button>
+          <button class="btn btn-primary" type="button" data-next-task hidden>${isLastTask ? '进入路线后测 →' : '进入下一站 →'}</button>
           <button class="btn btn-ghost" type="button" data-back>返回路线</button>
         </div>
         <p class="quiz-feedback" data-task-result hidden></p>
@@ -79,28 +82,29 @@ function renderTask(container, route, task, navigate, onComplete) {
     </article>
   `;
   container.querySelector('[data-audio-host]').append(createAudioPlayerElement(task.audio));
-  container.querySelector('[data-back]').addEventListener('click', () => onComplete(false));
+  container.querySelector('[data-back]').addEventListener('click', () => navigate('#routes'));
+  const nextBtn = container.querySelector('[data-next-task]');
+  nextBtn.addEventListener('click', () => onComplete(true));
   container.querySelector('[data-task-quiz]').addEventListener('submit', (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const result = scoreQuiz(task.quiz, form);
+    const result = scoreQuiz(task.quiz, form, `task-${task.id}`);
     task.quiz.forEach((item, index) => {
       const feedback = form.querySelector(`[data-feedback="${item.id}"]`);
       const correct = result.answers[index] === item.answer;
       feedback.hidden = false;
       feedback.classList.toggle('is-wrong', !correct);
-      feedback.textContent = correct ? '答对了，这条听赏线索已经抓住。' : `再听一遍也可以。${item.hint}`;
+      feedback.textContent = correct ? '答对了，这条听赏线索已经抓住。' : `再听一遍也可以。提示：${item.hint}`;
     });
     const summary = form.querySelector('[data-task-result]');
     summary.hidden = false;
     summary.classList.toggle('is-wrong', result.score < task.quiz.length);
     summary.textContent = result.score === task.quiz.length
-      ? '本任务完成，继续把耳朵带到下一站。'
-      : `你答对 ${result.score}/${task.quiz.length} 题。带着提示回听后，仍然可以完成任务。`;
-    form.querySelector('button[type="submit"]').textContent = '已记录本任务';
-    form.querySelector('button[type="submit"]').disabled = true;
+      ? '本任务全部答对，继续把耳朵带到下一站。'
+      : `你答对 ${result.score}/${task.quiz.length} 题。可以带着上面的提示回听音频再试一次，或直接进入下一站。`;
+    form.querySelector('[data-submit-task]').textContent = '重新核对';
+    nextBtn.hidden = false;
     store.completeTask(route.id, task.id, result.score, task.quiz.length);
-    onComplete(true);
   });
 }
 
@@ -119,7 +123,7 @@ function renderPreTest(container, route, navigate, onDone) {
   `;
   container.querySelector('[data-pre-form]').addEventListener('submit', (event) => {
     event.preventDefault();
-    const result = scoreQuiz(route.prePostQuiz, event.currentTarget);
+    const result = scoreQuiz(route.prePostQuiz, event.currentTarget, 'pre');
     store.savePreTest(route.id, result.score, route.prePostQuiz.length, result.answers);
     onDone();
   });
@@ -139,7 +143,7 @@ function renderPostTest(container, route, navigate, onDone) {
   `;
   container.querySelector('[data-post-form]').addEventListener('submit', (event) => {
     event.preventDefault();
-    const result = scoreQuiz(route.prePostQuiz, event.currentTarget);
+    const result = scoreQuiz(route.prePostQuiz, event.currentTarget, 'post');
     onDone(result);
   });
 }
@@ -267,7 +271,7 @@ export function renderLearnView(container, routeId, navigate) {
         renderPhase();
         return;
       }
-      renderTask(phaseEl, route, route.tasks[taskIndex], navigate, (completedNow) => {
+      renderTask(phaseEl, route, route.tasks[taskIndex], taskIndex, navigate, (completedNow) => {
         if (completedNow) completed.add(route.tasks[taskIndex].id);
         if (completedNow && taskIndex < route.tasks.length - 1) taskIndex += 1;
         else if (completedNow) phase = 'post';
