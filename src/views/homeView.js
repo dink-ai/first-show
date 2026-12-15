@@ -46,8 +46,8 @@ export function renderHomeView(container, navigate) {
         <p class="cover-sub">大学生校园美育入门护照</p>
         ${sealMark()}
         <p class="cover-lead">
-          不是告诉你“这周有什么演出”，<br />
-          而是用 <b>15 分钟</b>，带非音乐专业学生<b>第一次听懂一场演出</b>。
+          艺术鉴赏不再“高高在上”，<br />
+          通过一本<b>电子护照</b>，让每个人都能够拥有<b>艺术鉴赏的能力</b>。
         </p>
         <div class="cover-actions">
           <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重填观演困惑调查' : '开始 12 题观演困惑调查'}</button>
