@@ -48,8 +48,8 @@ const QUESTIONS = [
   {
     id: 'q3',
     type: 'multi',
-    max: 2,
-    badge: '多选 · 最多选 2 项',
+    max: null,
+    badge: '多选 · 可多选',
     q: '第一次进音乐厅前（或想象中第一次去之前），你最担心的是什么？',
     exclusiveKey: 'H',
     opts: [
@@ -131,8 +131,8 @@ const QUESTIONS = [
   {
     id: 'q8',
     type: 'multi',
-    max: 2,
-    badge: '多选 · 最多选 2 项',
+    max: null,
+    badge: '多选 · 可多选',
     q: '如果有一份“第一次进音乐厅指南”，你最希望它包含哪些内容？',
     opts: [
       { key: 'A', t: '观演礼仪速查（鼓掌、拍照、迟到等）' },
@@ -147,8 +147,8 @@ const QUESTIONS = [
   {
     id: 'q9',
     type: 'multi',
-    max: 2,
-    badge: '多选 · 最多选 2 项',
+    max: null,
+    badge: '多选 · 可多选',
     q: '你更喜欢哪种形式的指南？',
     opts: [
       { key: 'A', t: '一页纸图文速查卡' },
@@ -325,7 +325,7 @@ export function renderQuizView(container, navigate) {
       const picked = val.values || [];
       const hasOtherSelected = item.opts.some((o) => o.other && picked.includes(o.key));
       bodyHtml = `
-        <div class="multi-hint">已选 ${picked.length} / ${item.max} 项</div>
+        <div class="multi-hint">${item.max ? `已选 ${picked.length} / ${item.max} 项` : `已选 ${picked.length} 项（可多选）`}</div>
         <div class="opt-list" role="group" aria-labelledby="q-text">
           ${item.opts
             .map((o) => {
@@ -342,7 +342,7 @@ export function renderQuizView(container, navigate) {
             ? `<input class="other-input" type="text" id="other-text" maxlength="80" placeholder="请注明具体情况……" value="${esc(val.otherText || '')}" />`
             : ''
         }
-        <p class="limit-warn" id="limit-warn" hidden>本题最多选择 ${item.max} 项，请先取消一项再改选。</p>
+        ${item.max ? `<p class="limit-warn" id="limit-warn" hidden>本题最多选择 ${item.max} 项，请先取消一项再改选。</p>` : ''}
       `;
     } else if (item.type === 'matrix') {
       bodyHtml = `
@@ -438,7 +438,7 @@ export function renderQuizView(container, navigate) {
             nextVals = [key];
           } else {
             if (item.exclusiveKey) nextVals = nextVals.filter((k) => k !== item.exclusiveKey);
-            if (nextVals.length >= item.max) {
+            if (item.max && nextVals.length >= item.max) {
               if (warn) warn.hidden = false;
               return;
             }
