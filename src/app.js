@@ -3,6 +3,7 @@ import { renderQuizView } from './views/quizView.js';
 import { renderRoutesView } from './views/routesView.js';
 import { renderLearnView } from './views/learnView.js';
 import { renderPassportView } from './views/passportView.js';
+import { initComplianceModal } from './components/complianceModal.js';
 
 const appEl = document.getElementById('app');
 
@@ -48,4 +49,5 @@ function render() {
 }
 
 window.addEventListener('hashchange', render);
+initComplianceModal();
 render();
