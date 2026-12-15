@@ -2,21 +2,16 @@
    视觉系统：复古宣纸编辑部风格 · 朱砂印章红 · 移动端优先
    覆盖：首页封面 / 兴趣画像 / 路线总览 / 学习护照 */
 
-/* ---------- 基础：纸纹与排版 ---------- */
+/* ---------- 基础：平铺印刷排版 ---------- */
 .app-shell {
   background-color: var(--bg-paper);
-  background-image:
-    radial-gradient(rgba(138, 131, 120, 0.055) 1px, transparent 1px),
-    radial-gradient(rgba(138, 131, 120, 0.035) 1px, transparent 1px);
-  background-size: 22px 22px, 37px 37px;
-  background-position: 0 0, 11px 17px;
 }
 
 .app-main h1,
 .app-main h2,
 .app-main h3 {
   font-family: var(--font-serif);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--ink-primary);
 }
 
@@ -29,35 +24,15 @@
 .view {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  animation: view-in 0.28s ease both;
-}
-
-@keyframes view-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .view { animation: none; }
-  .btn, .opt, .progress-fill { transition: none !important; }
+  gap: 20px;
 }
 
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
   font-size: 11px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
   color: var(--seal-red);
   font-weight: 700;
-}
-.kicker::before,
-.kicker::after {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: var(--seal-red-border);
 }
 
 .section-title {
@@ -66,98 +41,89 @@
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--line-strong);
   margin-bottom: 12px;
 }
 .section-title h2 {
-  font-size: 18px;
+  font-size: 17px;
 }
 .section-title small {
   font-size: 11px;
   color: var(--ink-muted);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
 }
 
 .muted { color: var(--ink-muted); }
 .small { font-size: 12px; }
 
 .btn-block { width: 100%; }
-.btn-primary:hover { background: #8c3226; }
+.btn-primary:hover { background: #842F22; }
 .btn-seal-outline {
   background: transparent;
   color: var(--seal-red);
-  border-color: var(--seal-red-border);
+  border-color: var(--seal-red);
 }
 .btn-seal-outline:hover { background: var(--seal-red-soft); }
 
 .tag-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 26px;
-  padding: 2px 11px;
-  border-radius: 999px;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--seal-red-border);
   background: var(--seal-red-soft);
   color: var(--seal-red);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 .tag-chip.plain {
   border-color: var(--line);
   background: var(--bg-subtle);
   color: var(--ink-secondary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .notice {
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--ink-secondary);
   padding: 10px 12px;
-  border-left: 3px solid var(--seal-red);
-  background: var(--seal-red-soft);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-left: 2px solid var(--seal-red);
+  background: var(--bg-card);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-/* ---------- 封面 ---------- */
+/* ---------- 封面：报刊/小册子版式 ---------- */
 .cover {
   position: relative;
-  padding: 26px 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid var(--seal-red-border);
-  border-radius: calc(var(--radius-lg) - 6px);
-  pointer-events: none;
+  padding: 4px 0 20px;
+  border-bottom: 1.5px solid var(--line-strong);
+  background: transparent;
 }
 .cover-masthead {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--ink-primary);
+  border-bottom: 1px solid var(--line);
   margin-bottom: 18px;
 }
 .cover-title {
-  font-size: 46px;
-  line-height: 1.1;
-  letter-spacing: 0.14em;
-  margin: 6px 0 4px;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: 0.1em;
+  margin: 4px 0 8px;
 }
 .cover-sub {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   color: var(--ink-secondary);
 }

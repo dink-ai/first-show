@@ -39,25 +39,24 @@ export function renderHomeView(container, navigate) {
     <div class="view">
       <section class="cover" aria-labelledby="cover-title">
         <div class="cover-masthead">
-          <span>校园美育 · 入门护照</span>
+          <span>校园美育入门护照</span>
           <span>${today}</span>
         </div>
-        <span class="kicker">FIRST SHOW</span>
         <h1 class="cover-title" id="cover-title">第一场</h1>
         <p class="cover-sub">大学生校园美育入门护照</p>
         ${sealMark()}
         <p class="cover-lead">
           不是告诉你“这周有什么演出”，<br />
-          而是用 <b>15 分钟</b>，带非音乐专业的你，<b>第一次听懂一场演出</b>。
+          而是用 <b>15 分钟</b>，带非音乐专业学生<b>第一次听懂一场演出</b>。
         </p>
         <div class="cover-actions">
-          <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重新做 8 题兴趣画像' : '开始 8 题兴趣画像'}</button>
-          <button class="btn" id="go-routes" type="button">直接浏览 ${ROUTES.length} 条路线</button>
+          <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重做 8 题兴趣画像' : '从 8 题兴趣画像开始'}</button>
+          <button class="btn" id="go-routes" type="button">直接看 ${ROUTES.length} 条路线</button>
         </div>
         <div class="cover-meta">
-          <span class="tag-chip plain">无需登录</span>
-          <span class="tag-chip plain">进度仅存本机</span>
-          <span class="tag-chip plain">非商业 · 不卖票</span>
+          <span class="tag-chip plain">无登录</span>
+          <span class="tag-chip plain">进度存本机</span>
+          <span class="tag-chip plain">不卖票 · 不接广告</span>
         </div>
       </section>
 
@@ -65,31 +64,31 @@ export function renderHomeView(container, navigate) {
         hasProgress
           ? `
       <section class="card home-status" aria-label="我的进度">
-        <div class="section-title"><h2>我的进度</h2><small>LOCAL ONLY</small></div>
+        <div class="section-title"><h2>本机进度</h2><small>仅保存在当前浏览器</small></div>
         <div class="stat-row">
           <div class="stat"><strong>${profile ? 1 : 0}</strong><span>兴趣画像</span></div>
-          <div class="stat"><strong>${doneTasks}</strong><span>完成任务</span></div>
-          <div class="stat"><strong>${stamped}/${ROUTES.length}</strong><span>护照印章</span></div>
+          <div class="stat"><strong>${doneTasks}</strong><span>已完成任务</span></div>
+          <div class="stat"><strong>${stamped}/${ROUTES.length}</strong><span>已盖印章</span></div>
         </div>
-        <button class="btn btn-seal-outline btn-block" id="go-passport" type="button">翻开我的学习护照</button>
+        <button class="btn btn-seal-outline btn-block" id="go-passport" type="button">打开我的护照</button>
       </section>`
           : ''
       }
 
-      <section aria-label="五步闭环">
-        <div class="section-title"><h2>五步闭环</h2><small>测 · 路 · 学 · 练 · 证</small></div>
+      <section aria-label="五步流程">
+        <div class="section-title"><h2>怎么用这本护照</h2><small>测 → 路 → 学 → 练 → 证</small></div>
         <ol class="loop">
           ${LOOP.map(([ch, en]) => `<li><span class="ch">${ch}</span><span class="en">${en}</span></li>`).join('')}
         </ol>
       </section>
 
-      <section class="card" aria-label="我们的约定">
-        <div class="section-title"><h2>我们的约定</h2><small>PRINCIPLES</small></div>
+      <section class="card" aria-label="使用说明">
+        <div class="section-title"><h2>几条边界</h2><small>不卖票 · 不排名</small></div>
         <ul class="principles">
-          <li>兴趣画像只看喜好，<b>不做心理诊断</b>，也没有对错与排名。</li>
-          <li>微测验答错只给提示，<b>不排名、不竞争</b>。</li>
-          <li>匿名问卷，数据仅存在你的浏览器，可自行导出。</li>
-          <li>内容草稿含 AI 辅助，均经团队人工审核。</li>
+          <li>兴趣画像只用来推荐第一条路线，<b>不做心理诊断</b>。</li>
+          <li>任务里的微测验答错只给回听提示，<b>不排名、不打分竞争</b>。</li>
+          <li>不要求注册登录，问卷匿名，记录只留在你的浏览器里。</li>
+          <li>部分草稿与代码由 AI 辅助生成，内容均经团队人工审核。</li>
         </ul>
       </section>
     </div>

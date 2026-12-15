@@ -1,19 +1,20 @@
 :root {
-  --bg-paper: #FAF6F0;
-  --bg-card: #FFFDF9;
-  --bg-subtle: #F2EBE0;
-  --ink-primary: #1F1D1A;
-  --ink-secondary: #5A554E;
-  --ink-muted: #8A8378;
+  --bg-paper: #F6F2EA;
+  --bg-card: #FCFAF6;
+  --bg-subtle: #EDE6DA;
+  --ink-primary: #1B1917;
+  --ink-secondary: #4D4841;
+  --ink-muted: #7C756B;
   --seal-red: #9E3A2B;
-  --seal-red-soft: rgba(158, 58, 43, 0.10);
-  --seal-red-border: rgba(158, 58, 43, 0.28);
-  --olive-accent: #4E5D4B;
-  --line: #E5DCD0;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-card: 0 4px 18px rgba(31, 29, 26, 0.05);
+  --seal-red-soft: rgba(158, 58, 43, 0.08);
+  --seal-red-border: rgba(158, 58, 43, 0.34);
+  --olive-accent: #455443;
+  --line: #D8CFC2;
+  --line-strong: #1B1917;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --shadow-card: none;
   --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -28,7 +29,7 @@ html, body {
   background: var(--bg-paper);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -50,10 +51,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  background: rgba(250, 246, 240, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  padding: 12px 18px;
+  background: var(--bg-paper);
+  border-bottom: 1.5px solid var(--line-strong);
 }
 
 .brand {
@@ -65,13 +65,13 @@ html, body {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
   border: 1.5px solid var(--seal-red);
   color: var(--seal-red);
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -81,24 +81,24 @@ html, body {
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .brand-text strong {
   font-family: var(--font-serif);
   font-size: 16px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .brand-text small {
   font-size: 10px;
   color: var(--ink-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .topnav {
   display: flex;
-  gap: 6px;
+  gap: 2px;
 }
 
 .topnav a {
@@ -106,35 +106,37 @@ html, body {
   color: var(--ink-secondary);
   font-size: 13px;
   font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
+  padding: 5px 10px;
+  border-radius: 2px;
+  border-bottom: 2px solid transparent;
 }
 
-.topnav a.active,
 .topnav a:hover {
+  color: var(--ink-primary);
+}
+
+.topnav a.active {
   color: var(--seal-red);
-  background: var(--seal-red-soft);
-  border-color: var(--seal-red-border);
+  border-bottom-color: var(--seal-red);
 }
 
 .app-main {
   flex: 1;
-  padding: 18px 16px 32px;
+  padding: 20px 18px 36px;
 }
 
 .app-footer {
-  padding: 16px;
+  padding: 16px 18px 22px;
   border-top: 1px solid var(--line);
-  text-align: center;
+  text-align: left;
   font-size: 11px;
   color: var(--ink-muted);
+  line-height: 1.6;
 }
 
 .app-footer .footer-note {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .btn {
@@ -143,30 +145,37 @@ html, body {
   justify-content: center;
   gap: 6px;
   min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg-card);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: transparent;
   color: var(--ink-primary);
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
-.btn:active {
-  transform: scale(0.98);
+.btn:hover {
+  background: var(--bg-subtle);
 }
 
 .btn-primary {
   background: var(--seal-red);
   border-color: var(--seal-red);
-  color: #FFFDF9;
+  color: #FCFAF6;
+}
+
+.btn-primary:hover {
+  background: #842F22;
+  border-color: #842F22;
 }
 
 .btn-ghost {
-  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-secondary);
 }
 
 .card {
@@ -174,5 +183,4 @@ html, body {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: 16px;
-  box-shadow: var(--shadow-card);
 }

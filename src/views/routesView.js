@@ -72,9 +72,8 @@ export function renderRoutesView(container, navigate) {
   container.innerHTML = `
     <div class="view">
       <section class="page-intro">
-        <span class="kicker">校园路线</span>
-        <h1>3 条路线，任选一条先走</h1>
-        <p>每条约 15 分钟，由“看什么”开始，完成即可在护照盖章。</p>
+        <h1>3 条校园路线，任选一条开始</h1>
+        <p>每条约 15 分钟，从“看什么、听什么”入手，完成后在护照盖章。</p>
       </section>
       ${
         recId

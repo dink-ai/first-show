@@ -13,21 +13,20 @@ export const COMPLIANCE_TABS = [
 
 const MODAL_CSS = `
 .fs-compliance-trigger {
-  margin-top: 8px;
+  margin-top: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line, #E5DCD0);
-  background: var(--bg-card, #FFFDF9);
-  color: var(--ink-secondary, #5A554E);
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--line, #D8CFC2);
+  background: var(--bg-card, #FCFAF6);
+  color: var(--ink-secondary, #4D4841);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 .fs-compliance-trigger:hover {
   color: var(--seal-red, #9E3A2B);

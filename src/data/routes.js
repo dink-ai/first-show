@@ -18,7 +18,7 @@ export const ROUTES = [
     duration: '约 15 分钟',
     tag: '新手零门槛',
     stampLabel: '初入乐厅',
-    summary: '打破“怕听不懂、怕鼓错掌”的顾虑，用 3 个短任务带你听懂管弦乐队的层次与现场礼仪。',
+    summary: '如果你担心听不懂、坐不住、怕鼓错掌，这条路线用 3 个短任务讲清舞台分工、声部层次和观演礼仪。',
     tasks: [
       {
         id: 'see-the-stage',
@@ -240,7 +240,7 @@ export const ROUTES = [
     duration: '约 15 分钟',
     tag: '从熟悉出发',
     stampLabel: '银幕交响',
-    summary: '从你早已耳熟能详的电影配乐切入，拆解动机变形与配器色彩，丝滑走进交响音乐会现场。',
+    summary: '从你已经听过的电影配乐入手，拆解旋律主题和乐器配器，帮你把熟悉的听感带进交响现场。',
     tasks: [
       {
         id: 'spot-the-motif',
