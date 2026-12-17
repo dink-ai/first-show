@@ -5,6 +5,7 @@ import { renderLearnView } from './views/learnView.js';
 import { renderPassportView } from './views/passportView.js';
 import { initComplianceModal } from './components/complianceModal.js';
 import { store } from './state/store.js';
+import { syncClient } from './state/sync.js';
 import { ROUTES } from './data/routes.js';
 
 const appEl = document.getElementById('app');
@@ -79,6 +80,31 @@ function render() {
     renderHomeView(appEl, navigate);
   }
 }
+
+function updateSyncUi(status = syncClient.getStatus()) {
+  const toggle = document.getElementById('sync-toggle');
+  const pill = document.getElementById('sync-pill');
+  const text = document.getElementById('sync-status-text');
+  const retryBtn = document.getElementById('sync-retry-btn');
+  if (toggle) toggle.checked = status.enabled;
+  if (pill) pill.dataset.state = status.state;
+  if (text) text.textContent = status.label;
+  if (retryBtn) retryBtn.hidden = !(status.enabled && status.state === 'pending');
+}
+
+document.getElementById('sync-toggle')?.addEventListener('change', (e) => {
+  syncClient.setEnabled(e.target.checked);
+});
+document.getElementById('sync-retry-btn')?.addEventListener('click', () => {
+  syncClient.syncNow('manual-retry');
+});
+
+store.onChange((reason) => {
+  updateSidebarProgress();
+  syncClient.markDirty(reason);
+});
+syncClient.subscribe(updateSyncUi);
+updateSyncUi();
 
 openBtn?.addEventListener('click', () => setSidebarOpen(true));
 closeBtn?.addEventListener('click', () => setSidebarOpen(false));

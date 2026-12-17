@@ -186,7 +186,7 @@ async function renderShareCanvas(state, sum) {
   else items.push('完成路线的前后测后，这里会显示你的成长变化。');
   if (sum.avgDelta !== null) items.push(`平均变化：${sum.avgDelta > 0 ? '+' : ''}${sum.avgDelta.toFixed(1)} 题`);
   const nextLines = sum.next ? wrapLines(probe, `下一步：去走「${sum.next.route.title}」`, maxW) : ['下一步：回到路线页，挑一条先走。'];
-  const foot = '兴趣画像非心理诊断 · 数据仅存本机 · 非商业。内容含 AI 辅助草稿，均经团队人工审核；音频为自录/公共领域/合成示意。';
+  const foot = '兴趣画像非心理诊断 · 无登录匿名记录（支持自愿匿名同步）· 非商业。内容含 AI 辅助草稿，均经团队人工审核；音频为自录/公共领域/合成示意。';
   probe.font = `400 17px ${SERIF}`;
   const footLines = wrapLines(probe, foot, maxW);
 
@@ -338,7 +338,7 @@ export function renderPassportView(container, navigate) {
       <section class="passport-cover" aria-labelledby="pp-title">
         <span class="kicker">LEARNING PASSPORT</span>
         <h1 id="pp-title">我的校园美育学习护照</h1>
-        <p>已集 <b style="color:var(--seal-red)">${sum.stampCount}/${ROUTES.length}</b> 枚朱砂印章 · 数据仅保存在本机</p>
+        <p>已集 <b style="color:var(--seal-red)">${sum.stampCount}/${ROUTES.length}</b> 枚朱砂印章 · 支持本机保存与自愿匿名同步</p>
         <div class="passport-tags">
           ${
             tags.length
@@ -372,7 +372,7 @@ export function renderPassportView(container, navigate) {
             <div>${sum.next ? `下一步：去走「${esc(sum.next.route.title)}」` : '三枚印章已集齐，去听一场真正的演出吧！'}</div>
           </div>
           <div class="sc-stamps">${sum.rows.map((x) => sealSvg(x.route.stampLabel, Boolean(x.stamp), x.index)).join('')}</div>
-          <div class="sc-foot">兴趣画像非心理诊断 · 数据仅存本机 · 内容含 AI 辅助草稿，经团队人工审核</div>
+          <div class="sc-foot">兴趣画像非心理诊断 · 无登录匿名记录 · 内容含 AI 辅助草稿，经团队人工审核</div>
         </div>
         <div class="share-actions">
           <button class="btn btn-primary" type="button" id="copy-text">复制分享文案</button>

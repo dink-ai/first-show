@@ -1,4 +1,15 @@
 const STORAGE_KEY = 'first_show_passport_v1';
+const changeListeners = new Set();
+
+function notifyChange(reason) {
+  changeListeners.forEach((fn) => {
+    try {
+      fn(reason);
+    } catch {
+      // Ignore listener errors
+    }
+  });
+}
 
 const defaultState = () => ({
   profile: null, // { answers: [], tags: [], recommendedRouteId: string, updatedAt: string }
@@ -28,6 +39,11 @@ function save(state) {
 }
 
 export const store = {
+  onChange(fn) {
+    changeListeners.add(fn);
+    return () => changeListeners.delete(fn);
+  },
+
   getState() {
     return load();
   },
@@ -41,6 +57,7 @@ export const store = {
       updatedAt: new Date().toISOString(),
     };
     save(state);
+    notifyChange('profile');
     return state.profile;
   },
 
@@ -53,6 +70,7 @@ export const store = {
       completedAt: new Date().toISOString(),
     };
     save(state);
+    notifyChange(`task:${routeId}:${taskId}`);
     return state;
   },
 
@@ -65,6 +83,7 @@ export const store = {
       completedAt: new Date().toISOString(),
     };
     save(state);
+    notifyChange(`pretest:${routeId}`);
     return state;
   },
 
@@ -83,6 +102,7 @@ export const store = {
       };
     }
     save(state);
+    notifyChange(`posttest:${routeId}`);
     return state;
   },
 
@@ -94,6 +114,7 @@ export const store = {
       nextWish,
     };
     save(state);
+    notifyChange(`stamp:${routeId}`);
     return state.stamps[routeId];
   },
 

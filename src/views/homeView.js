@@ -100,7 +100,7 @@ export function renderHomeView(container, navigate) {
         <ul class="principles">
           <li>兴趣画像只用来推荐第一条路线，<b>不做心理诊断</b>。</li>
           <li>任务里的微测验答错只给回听提示，<b>不排名、不打分竞争</b>。</li>
-          <li>不要求注册登录，问卷匿名，记录只留在你的浏览器里。</li>
+          <li>不要求注册登录，问卷完全匿名；进度保存在本机，开启「自愿匿名同步」后仅上传匿名问卷与学习评估数据。</li>
           <li>部分草稿与代码由 AI 辅助生成，内容均经团队人工审核。</li>
         </ul>
       </section>

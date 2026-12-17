@@ -430,3 +430,97 @@ body.sidebar-locked {
     transition: none !important;
   }
 }
+
+/* ---------- 自愿匿名同步开关与状态 ---------- */
+.sync-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.sync-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.sync-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 21px;
+  border-radius: 99px;
+  background: rgba(29, 29, 31, 0.18);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s var(--ease-apple);
+}
+
+.sync-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s var(--ease-apple);
+}
+
+.sync-switch:checked {
+  background: var(--olive-accent);
+}
+
+.sync-switch:checked::after {
+  transform: translateX(15px);
+}
+
+.sync-status-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.sync-pill[data-state="synced"] .sync-dot { background: #2E7D32; }
+.sync-pill[data-state="synced"] { color: #2E7D32; }
+.sync-pill[data-state="pending"] .sync-dot { background: #C7771A; }
+.sync-pill[data-state="pending"] { color: #9C5A0E; }
+.sync-pill[data-state="syncing"] .sync-dot { background: var(--seal-red); }
+.sync-pill[data-state="disabled"] .sync-dot { background: #A5A099; }
+
+.sync-retry-btn {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}

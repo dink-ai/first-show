@@ -528,7 +528,7 @@ export function renderQuizView(container, navigate) {
           </div>
         </section>
 
-        <p class="notice">本问卷完全匿名，答卷仅保存在本机浏览器，可用于后续统计与指南改进；不涉及任何心理测评。</p>
+        <p class="notice">本问卷完全匿名，不含个人身份信息；开启侧边栏「自愿匿名同步」后会自动同步至教研后台用于统计改进，也可随时关闭或手动导出 JSON。</p>
         <button class="danger-link" type="button" id="retake">重新填写一次调查</button>
       </div>
     `;
