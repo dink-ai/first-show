@@ -16,18 +16,28 @@ function getCompletedTaskIds(routeId) {
   return Object.keys(store.getState().completedTasks?.[routeId] || {});
 }
 
+function countCorrectAnswers(questions, answers) {
+  return questions.reduce((total, item, index) => total + (answers[index] === item.answer ? 1 : 0), 0);
+}
+
+function getSavedScore(questions, test) {
+  if (Number.isFinite(test?.score)) return test.score;
+  // Older post-tests can have complete answers but no persisted score.
+  return Array.isArray(test?.answers) ? countCorrectAnswers(questions, test.answers) : null;
+}
+
 function scoreQuiz(questions, form, prefix) {
   const answers = questions.map((item) => {
     const fieldName = prefix ? `${prefix}-${item.id}` : item.id;
     const selected = form.elements[fieldName]?.value;
     return selected === undefined || selected === '' ? null : Number(selected);
   });
-  return { answers, score: answers.reduce((total, answer, index) => total + (answer === questions[index].answer ? 1 : 0), 0) };
+  return { answers, score: countCorrectAnswers(questions, answers) };
 }
 
 function questionMarkup(item, index, prefix) {
   return `
-    <fieldset class="question-block">
+    <fieldset class="question-block" aria-describedby="${prefix}-${item.id}-feedback">
       <legend>${index + 1}. ${escapeHtml(item.question)}</legend>
       <div class="option-list">
         ${item.options.map((option, optionIndex) => `
@@ -37,38 +47,45 @@ function questionMarkup(item, index, prefix) {
           </label>
         `).join('')}
       </div>
-      <p class="quiz-feedback" data-feedback="${item.id}" hidden></p>
+      <p class="quiz-feedback" id="${prefix}-${item.id}-feedback" data-feedback="${item.id}" hidden></p>
     </fieldset>
   `;
 }
 
-function renderProgress(route, completedCount, phaseLabel) {
-  const total = route.tasks.length;
-  const percent = Math.round((completedCount / total) * 100);
+function renderProgress(route, phase, taskIndex) {
+  const steps = ['前测', ...route.tasks.map((_, index) => `任务${index + 1}`), '后测', '自评', '盖章'];
+  const current = { pre: 0, tasks: taskIndex + 1, post: steps.length - 3, efficacy: steps.length - 2, complete: steps.length - 1 }[phase];
   return `
-    <div class="learning-progress" aria-label="学习进度">
-      <div class="learning-progress__track"><div class="learning-progress__bar" style="width:${percent}%"></div></div>
-      <span>${phaseLabel} · ${completedCount}/${total}</span>
-    </div>
+    <ol class="learning-progress" role="list" aria-label="学习阶段">
+      ${steps.map((label, index) => {
+        const isDone = index < current || phase === 'complete';
+        const isCurrent = index === current;
+        return `
+          <li class="learning-progress__step${isDone ? ' is-complete' : ''}" ${isCurrent ? 'aria-current="step"' : ''}>
+            <span class="learning-progress__marker" aria-hidden="true">${isDone ? '✓' : index + 1}</span>
+            <span>${label}${isDone ? '<span class="learning-visually-hidden">，已完成</span>' : ''}</span>
+          </li>
+        `;
+      }).join('')}
+    </ol>
   `;
 }
 
-function renderTask(container, route, task, taskIndex, navigate, onComplete) {
-  const isLastTask = taskIndex >= route.tasks.length - 1;
+function renderTask(container, route, task, isLastTask, navigate, onNext) {
   container.innerHTML = `
     <article class="task-card card">
-      <div>
+      <header class="task-card__head">
         <span class="task-card__eyebrow">${escapeHtml(task.eyebrow)}</span>
         <h2>${escapeHtml(task.title)}</h2>
         <p class="task-card__intro">${escapeHtml(task.intro)}</p>
-      </div>
+      </header>
       <div class="task-card__guide">
         ${task.guide.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
       </div>
       <div data-audio-host></div>
       <form class="quiz-form" data-task-quiz>
-        <div>
-          <span class="learning-kicker">听后小练习</span>
+        <div class="task-card__quiz-head">
+          <h3>听后小练习</h3>
           <p class="task-card__intro">答错也没关系，提示会带你回到听赏线索。</p>
         </div>
         ${task.quiz.map((item, index) => questionMarkup(item, index, `task-${task.id}`)).join('')}
@@ -77,38 +94,52 @@ function renderTask(container, route, task, taskIndex, navigate, onComplete) {
           <button class="btn btn-primary" type="button" data-next-task hidden>${isLastTask ? '进入路线后测 →' : '进入下一站 →'}</button>
           <button class="btn btn-ghost" type="button" data-back>返回路线</button>
         </div>
-        <p class="quiz-feedback" data-task-result hidden></p>
+        <div role="status"><p class="quiz-feedback quiz-feedback--summary" data-task-result hidden></p></div>
       </form>
     </article>
   `;
-  container.querySelector('[data-audio-host]').append(createAudioPlayerElement(task.audio));
+  container.querySelector('[data-audio-host]').append(createAudioPlayerElement(task.audio, task.listeningTips));
   container.querySelector('[data-back]').addEventListener('click', () => navigate('#routes'));
   const nextBtn = container.querySelector('[data-next-task]');
-  nextBtn.addEventListener('click', () => onComplete(true));
-  container.querySelector('[data-task-quiz]').addEventListener('submit', (event) => {
+  nextBtn.addEventListener('click', onNext);
+  const form = container.querySelector('[data-task-quiz]');
+  const summary = form.querySelector('[data-task-result]');
+  form.addEventListener('change', (event) => {
+    const question = event.target.closest('[data-result]');
+    if (!question) return;
+    delete question.dataset.result;
+    const feedback = question.querySelector('[data-feedback]');
+    feedback.hidden = true;
+    feedback.textContent = '';
+    summary.hidden = true;
+  });
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
     const result = scoreQuiz(task.quiz, form, `task-${task.id}`);
     task.quiz.forEach((item, index) => {
       const feedback = form.querySelector(`[data-feedback="${item.id}"]`);
       const correct = result.answers[index] === item.answer;
+      feedback.closest('.question-block').dataset.result = correct ? 'correct' : 'wrong';
       feedback.hidden = false;
       feedback.classList.toggle('is-wrong', !correct);
-      feedback.textContent = correct ? '答对了，这条听赏线索已经抓住。' : `再听一遍也可以。提示：${item.hint}`;
+      const label = document.createElement('strong');
+      label.textContent = correct ? '✓ 答对了' : '再听提示';
+      feedback.replaceChildren(label, document.createTextNode(correct ? '这条听赏线索已经抓住。' : item.hint));
     });
-    const summary = form.querySelector('[data-task-result]');
     summary.hidden = false;
     summary.classList.toggle('is-wrong', result.score < task.quiz.length);
     summary.textContent = result.score === task.quiz.length
       ? '本任务全部答对，继续把耳朵带到下一站。'
       : `你答对 ${result.score}/${task.quiz.length} 题。可以带着上面的提示回听音频再试一次，或直接进入下一站。`;
-    form.querySelector('[data-submit-task]').textContent = '重新核对';
+    const submitButton = form.querySelector('[data-submit-task]');
+    submitButton.textContent = '重新核对';
+    submitButton.classList.replace('btn-primary', 'btn-ghost');
     nextBtn.hidden = false;
     store.completeTask(route.id, task.id, result.score, task.quiz.length);
   });
 }
 
-function renderPreTest(container, route, navigate, onDone) {
+function renderPreTest(container, route, onDone) {
   container.innerHTML = `
     <section class="learning-panel card">
       <span class="learning-kicker">开始前 · 5 题</span>
@@ -117,7 +148,6 @@ function renderPreTest(container, route, navigate, onDone) {
       <form class="quiz-form" data-pre-form>
         ${route.prePostQuiz.map((item, index) => questionMarkup(item, index, 'pre')).join('')}
         <button class="btn btn-primary" type="submit">保存前测，开始路线</button>
-        <p class="quiz-feedback" data-pre-result hidden></p>
       </form>
     </section>
   `;
@@ -129,7 +159,7 @@ function renderPreTest(container, route, navigate, onDone) {
   });
 }
 
-function renderPostTest(container, route, navigate, onDone) {
+function renderPostTest(container, route, onDone) {
   container.innerHTML = `
     <section class="learning-panel card">
       <span class="learning-kicker">路线完成 · 后测</span>
@@ -148,7 +178,7 @@ function renderPostTest(container, route, navigate, onDone) {
   });
 }
 
-function renderEfficacy(container, route, postResult, navigate, onDone) {
+function renderEfficacy(container, route, postResult, onDone) {
   container.innerHTML = `
     <section class="learning-panel card">
       <span class="learning-kicker">最后一小步 · 自我效能</span>
@@ -183,24 +213,41 @@ function renderEfficacy(container, route, postResult, navigate, onDone) {
     const reflection = form.elements.reflection.value.trim();
     store.savePostTest(route.id, postResult.score, route.prePostQuiz.length, postResult.answers, scores);
     store.unlockStamp(route.id, reflection);
-    onDone({ postScore: postResult.score, reflection, efficacy: scores });
+    onDone({ reflection, efficacy: scores });
   });
 }
 
-function renderCompletion(container, route, preScore, postResult, efficacy, navigate) {
-  const delta = postResult.postScore - preScore;
-  const deltaLabel = delta > 0 ? `提升 ${delta} 题` : delta === 0 ? '保持稳定' : `这次少 ${Math.abs(delta)} 题`;
+function renderCompletion(container, route, preScore, postScore, efficacy, navigate, animateSeal) {
+  const total = route.prePostQuiz.length;
+  const delta = preScore === null || postScore === null ? null : postScore - preScore;
+  const deltaLabel = delta === null ? '' : delta > 0 ? `多答对 ${delta} 题` : delta === 0 ? '答对题数持平' : `少答对 ${Math.abs(delta)} 题`;
+  const scoreRow = (label, score, scoreClass) => `
+    <div class="score-summary__row ${scoreClass}">
+      <span class="score-summary__label">${label}</span>
+      <div class="score-summary__track" aria-hidden="true">
+        ${Array.from({ length: total }, (_, index) => `<span${index < score ? ' class="is-earned"' : ''}></span>`).join('')}
+      </div>
+      <span class="score-summary__value">${score === null ? '暂无成绩' : `${score}/${total}`}</span>
+    </div>
+  `;
   container.innerHTML = `
     <section class="learning-panel card stamp-result">
-      <div class="stamp-result__seal">${escapeHtml(route.stampLabel)}</div>
-      <span class="learning-kicker">学习护照已更新</span>
-      <h2>这一场，已经成为你的经验</h2>
-      <p>${escapeHtml(efficacy.reflection)}</p>
-      <div class="score-summary" aria-label="前后测成绩">
-        <div class="score-summary__item"><span class="score-summary__value">${preScore}/5</span><span class="score-summary__label">前测</span></div>
-        <div class="score-summary__item"><span class="score-summary__value">${postResult.postScore}/5</span><span class="score-summary__label">后测</span></div>
-        <div class="score-summary__item"><span class="score-summary__value">${deltaLabel}</span><span class="score-summary__label">变化</span></div>
-      </div>
+      <header class="stamp-result__head">
+        <div>
+          <span class="learning-kicker">学习护照已盖章</span>
+          <h2>这一场，已经成为你的经验</h2>
+        </div>
+        <div class="stamp-result__seal${animateSeal ? ' is-new' : ''}">${escapeHtml(route.stampLabel)}</div>
+      </header>
+      ${efficacy.reflection ? `<blockquote class="stamp-result__reflection">${escapeHtml(efficacy.reflection)}</blockquote>` : ''}
+      <section class="score-summary" aria-label="前后测成绩">
+        <div class="score-summary__head">
+          <h3>前后测成绩</h3>
+          ${deltaLabel ? `<p>${deltaLabel}</p>` : ''}
+        </div>
+        ${scoreRow('前测', preScore, 'score-summary__row--pre')}
+        ${scoreRow('后测', postScore, 'score-summary__row--post')}
+      </section>
       <p class="quiz-feedback">自我效能平均 ${ (efficacy.efficacy.reduce((sum, value) => sum + value, 0) / efficacy.efficacy.length).toFixed(1) } / 5。下次再选一条路线，把好奇心带到现场。</p>
       <div class="learning-actions">
         <button class="btn btn-primary" type="button" data-to-passport>查看我的护照</button>
@@ -219,21 +266,23 @@ export function renderLearnView(container, routeId, navigate) {
   let preScore = null;
   let postResult = null;
   let efficacyResult = null;
-  const completed = new Set(getCompletedTaskIds(route.id));
+  let animateSeal = false;
   const state = store.getState();
   const hasPreTest = Boolean(state.preTests?.[route.id]);
   const hasPostTest = Boolean(state.postTests?.[route.id] && state.efficacy?.[route.id] && state.stamps?.[route.id]);
 
   if (hasPostTest) {
     phase = 'complete';
-    preScore = state.preTests[route.id].score;
-    postResult = { postScore: state.postTests[route.id].score, answers: state.postTests[route.id].answers };
+    preScore = getSavedScore(route.prePostQuiz, state.preTests?.[route.id]);
+    postResult = { score: getSavedScore(route.prePostQuiz, state.postTests[route.id]) };
     efficacyResult = { efficacy: state.efficacy[route.id].scores, reflection: state.stamps[route.id].reflection };
   } else if (hasPreTest) {
     phase = 'tasks';
-    preScore = state.preTests[route.id].score;
+    preScore = getSavedScore(route.prePostQuiz, state.preTests[route.id]);
+    const completed = new Set(getCompletedTaskIds(route.id));
     const firstIncomplete = route.tasks.findIndex((task) => !completed.has(task.id));
-    taskIndex = firstIncomplete < 0 ? route.tasks.length : firstIncomplete;
+    if (firstIncomplete < 0) phase = 'post';
+    else taskIndex = firstIncomplete;
   }
 
   const shell = () => {
@@ -244,53 +293,52 @@ export function renderLearnView(container, routeId, navigate) {
           <h1>${escapeHtml(route.title)}</h1>
           <p>${escapeHtml(route.summary)}</p>
           <p class="learn-hero__sub">${escapeHtml(route.subtitle)}</p>
-          <div data-progress></div>
+          ${renderProgress(route, phase, taskIndex)}
         </section>
         <div data-phase></div>
       </div>
     `;
   };
 
-  const renderPhase = () => {
+  const renderPhase = (focusHeading = false) => {
     shell();
     const phaseEl = container.querySelector('[data-phase]');
-    const progressEl = container.querySelector('[data-progress]');
-    const completedCount = route.tasks.filter((task) => completed.has(task.id)).length;
-    progressEl.innerHTML = renderProgress(route, phase === 'pre' ? 0 : completedCount, phase === 'complete' ? '已完成' : phase === 'pre' ? '准备' : '学 + 练');
     if (phase === 'pre') {
-      renderPreTest(phaseEl, route, navigate, () => {
+      renderPreTest(phaseEl, route, () => {
         const saved = store.getState().preTests[route.id];
         preScore = saved.score;
         phase = 'tasks';
         taskIndex = 0;
-        renderPhase();
+        renderPhase(true);
       });
     } else if (phase === 'tasks') {
-      if (taskIndex >= route.tasks.length) {
-        phase = 'post';
-        renderPhase();
-        return;
-      }
-      renderTask(phaseEl, route, route.tasks[taskIndex], taskIndex, navigate, (completedNow) => {
-        if (completedNow) completed.add(route.tasks[taskIndex].id);
-        if (completedNow && taskIndex < route.tasks.length - 1) taskIndex += 1;
-        else if (completedNow) phase = 'post';
-        renderPhase();
+      const isLastTask = taskIndex === route.tasks.length - 1;
+      renderTask(phaseEl, route, route.tasks[taskIndex], isLastTask, navigate, () => {
+        if (isLastTask) phase = 'post';
+        else taskIndex += 1;
+        renderPhase(true);
       });
     } else if (phase === 'post') {
-      renderPostTest(phaseEl, route, navigate, (result) => {
-        postResult = { postScore: result.score, answers: result.answers };
+      renderPostTest(phaseEl, route, (result) => {
+        postResult = result;
         phase = 'efficacy';
-        renderPhase();
+        renderPhase(true);
       });
     } else if (phase === 'efficacy') {
-      renderEfficacy(phaseEl, route, postResult, navigate, (result) => {
+      renderEfficacy(phaseEl, route, postResult, (result) => {
         efficacyResult = result;
+        animateSeal = true;
         phase = 'complete';
-        renderPhase();
+        renderPhase(true);
       });
     } else {
-      renderCompletion(phaseEl, route, preScore, postResult, efficacyResult, navigate);
+      renderCompletion(phaseEl, route, preScore, postResult.score, efficacyResult, navigate, animateSeal);
+    }
+    if (focusHeading) {
+      const heading = phaseEl.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
   };
 
