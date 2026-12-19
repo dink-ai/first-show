@@ -7,6 +7,7 @@ const C = 'china-in-songs';    // 路径二｜细赏·入心
 const F = 'film-to-symphony';  // 路径三｜实践·入戏
 
 const LETTERS = 'ABCDEFGHIJKLM'.split('');
+const STYLE_ID = 'quiz-polish-styles';
 
 const INTRO_COPY =
   '同学你好！我们正在做一项关于“第一次进音乐厅”的小调查，想了解非艺术类专业同学第一次走进音乐厅观看音乐会、歌剧、民乐或其他演出时，在舞台分工、声部层次、表现效果、观演礼仪、入场流程等方面最容易感到困惑的地方。问卷匿名，大约需要 3—4 分钟，答案没有对错，请按真实感受填写。感谢你的帮助！';
@@ -18,6 +19,20 @@ const MATRIX_ROWS = [
   { key: 'expression', label: '表现效果', desc: '听不出音色、强弱、情绪的变化，或受座位、音响影响' },
   { key: 'etiquette', label: '观演礼仪', desc: '什么时候鼓掌、能否拍照或说话、迟到怎么办' },
   { key: 'entry', label: '入场与准备', desc: '检票、找座、幕间休息、着装要求' },
+];
+
+const SCALE_LEVELS = [
+  { score: 1, short: '无困扰', full: '完全没有困扰' },
+  { score: 2, short: '较少', full: '较少困扰' },
+  { score: 3, short: '一般', full: '一般' },
+  { score: 4, short: '较多', full: '较多困扰' },
+  { score: 5, short: '非常', full: '非常困扰' },
+];
+
+const FEATURE_META = [
+  { num: '01', dim: '观演经验' },
+  { num: '02', dim: '核心关注' },
+  { num: '03', dim: '偏好形式' },
 ];
 
 const QUESTIONS = [
@@ -226,6 +241,448 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function getScaleLabel(score) {
+  return SCALE_LEVELS.find((l) => l.score === Number(score)) || null;
+}
+
+function ensureQuizStyles() {
+  if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = `
+    /* 题型区分：多选题方框字母标 */
+    .opt[role="checkbox"] .letter {
+      border-radius: 6px;
+    }
+    .opt:hover {
+      border-color: var(--seal-red-border);
+    }
+
+    /* 第 4 题：6 维度 1-5 分矩阵量表 */
+    .qz-matrix-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .qz-legend-ends {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .qz-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .qz-legend-chip b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-primary);
+      font-size: 11px;
+    }
+    .qz-legend-chip.high b {
+      background: var(--seal-red-soft);
+      border-color: var(--seal-red-border);
+      color: var(--seal-red);
+    }
+    .qz-matrix-count {
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
+      border: 1px solid var(--seal-red-border);
+      white-space: nowrap;
+    }
+    .qz-matrix-count.is-complete {
+      color: var(--olive-accent);
+      background: rgba(63, 87, 68, 0.11);
+      border-color: rgba(63, 87, 68, 0.28);
+    }
+    .qz-matrix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qz-m-row {
+      position: relative;
+      padding: 14px 13px 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      transition: border-color 0.18s var(--ease-apple), background-color 0.18s var(--ease-apple);
+    }
+    .qz-m-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--line-strong);
+      transition: background-color 0.18s var(--ease-apple);
+    }
+    .qz-m-row.is-done {
+      background: #FFFDF9;
+      border-color: var(--seal-red-border);
+    }
+    .qz-m-row.is-done::before {
+      background: var(--seal-red);
+    }
+    .qz-m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .qz-m-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .qz-m-idx {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+    }
+    .qz-m-row.is-done .qz-m-idx {
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
+    }
+    .qz-m-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(29, 29, 31, 0.045);
+    }
+    .qz-m-row.is-done .qz-m-badge {
+      color: var(--seal-red);
+      background: var(--seal-red-soft);
+    }
+    .qz-m-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      margin-bottom: 11px;
+    }
+    .qz-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .qz-scale-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 54px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: transform 0.12s var(--ease-apple), background-color 0.16s var(--ease-apple), border-color 0.16s var(--ease-apple), box-shadow 0.16s var(--ease-apple);
+    }
+    .qz-scale-btn:hover {
+      border-color: var(--seal-red);
+      background: var(--seal-red-soft);
+    }
+    .qz-scale-btn:active {
+      transform: scale(0.96);
+    }
+    .qz-scale-num {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .qz-scale-lbl {
+      font-size: 10.5px;
+      line-height: 1.2;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .qz-scale-btn[aria-checked="true"] {
+      background: var(--seal-red);
+      border-color: var(--seal-red);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(158, 58, 43, 0.24);
+    }
+    .qz-scale-btn[aria-checked="true"] .qz-scale-lbl {
+      color: rgba(255, 253, 249, 0.92);
+      font-weight: 600;
+    }
+
+    @media (min-width: 600px) {
+      .qz-m-row {
+        padding: 15px 16px 14px 18px;
+      }
+      .qz-scale-grid {
+        gap: 8px;
+      }
+      .qz-scale-btn {
+        min-height: 56px;
+      }
+      .qz-scale-lbl {
+        font-size: 11.5px;
+      }
+    }
+
+    /* 结果页：3 个特征卡片 + 困惑分布 + 推荐路径展示 */
+    .qz-res-hero {
+      padding: 22px 18px 20px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(158, 58, 43, 0.08), transparent 46%),
+        var(--bg-card);
+    }
+    .qz-res-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .qz-res-head h2 {
+      font-size: 23px;
+      margin: 6px 0 4px;
+    }
+    .qz-res-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .qz-feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .qz-feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .qz-feature-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 13px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--seal-red);
+      text-align: left;
+    }
+    .qz-feature-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .qz-feature-kicker b {
+      color: var(--seal-red);
+      font-family: var(--font-serif);
+    }
+    .qz-feature-tag {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--seal-red);
+      line-height: 1.3;
+    }
+    .qz-feature-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* 结果页：Q4 困扰分布速览 */
+    .qz-dist-card {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+    }
+    .qz-dist-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .qz-dist-head strong {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+    .qz-dist-head span {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+    .qz-dist-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .qz-dist-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 68px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .qz-dist-label {
+      color: var(--ink-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .qz-dist-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(29, 29, 31, 0.08);
+      overflow: hidden;
+    }
+    .qz-dist-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: #9D9589;
+    }
+    .qz-dist-fill.is-top {
+      background: var(--seal-red);
+    }
+    .qz-dist-val {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .qz-dist-val.is-top {
+      color: var(--seal-red);
+      font-weight: 700;
+    }
+
+    /* 推荐路径卡片 */
+    .qz-rec-card {
+      position: relative;
+      padding: 20px 18px;
+      border: 1.5px solid var(--seal-red-border);
+      background:
+        linear-gradient(145deg, rgba(158, 58, 43, 0.075), transparent 52%),
+        var(--bg-card);
+      overflow: hidden;
+    }
+    .qz-rec-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .qz-rec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .qz-rec-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px dashed var(--seal-red-border);
+      background: rgba(255, 253, 249, 0.85);
+      color: var(--seal-red);
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .qz-rec-card h3 {
+      font-size: 21px;
+      line-height: 1.35;
+      margin: 2px 0 6px;
+    }
+    .qz-rec-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .qz-rec-sum {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+    .qz-rec-tasks {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .qz-rec-tasks li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .qz-rec-task-num {
+      flex-shrink: 0;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--seal-red);
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--seal-red-soft);
+    }
+    .qz-rec-tasks strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 /** 根据 12 题答卷计算推荐路径与 3 个标签 */
 export function computeProfile(answers) {
   const ans = answers && typeof answers === 'object' && !Array.isArray(answers) ? answers : {};
@@ -265,6 +722,8 @@ function isAnswered(q, val) {
 }
 
 export function renderQuizView(container, navigate) {
+  ensureQuizStyles();
+
   const saved = store.getState().profile;
   let index = 0;
   let answers = {};
@@ -332,7 +791,7 @@ export function renderQuizView(container, navigate) {
               const checked = picked.includes(o.key);
               return `
               <button class="opt" type="button" role="checkbox" aria-checked="${checked}" data-key="${o.key}">
-                <span class="letter">${o.key}</span><span>${esc(o.t)}</span>
+                <span class="letter">${checked ? '✓' : o.key}</span><span>${esc(o.t)}</span>
               </button>`;
             })
             .join('')}
@@ -345,23 +804,51 @@ export function renderQuizView(container, navigate) {
         ${item.max ? `<p class="limit-warn" id="limit-warn" hidden>本题最多选择 ${item.max} 项，请先取消一项再改选。</p>` : ''}
       `;
     } else if (item.type === 'matrix') {
+      const ratedCount = item.rows.filter((r) => Number(val[r.key]) >= 1 && Number(val[r.key]) <= 5).length;
+      const allRated = ratedCount === item.rows.length;
       bodyHtml = `
-        <div class="matrix-list">
+        <div class="qz-matrix-bar" aria-label="分值说明与完成度">
+          <div class="qz-legend-ends">
+            <span class="qz-legend-chip"><b>1</b>完全没有困扰</span>
+            <span aria-hidden="true">→</span>
+            <span class="qz-legend-chip high"><b>5</b>非常困扰</span>
+          </div>
+          <span class="qz-matrix-count ${allRated ? 'is-complete' : ''}" id="matrix-count">
+            ${allRated ? `已评 ${ratedCount}/${item.rows.length} 项 ✓` : `已评 ${ratedCount}/${item.rows.length} 项`}
+          </span>
+        </div>
+        <div class="matrix-list qz-matrix-list">
           ${item.rows
-            .map((row) => {
+            .map((row, rowIdx) => {
               const current = Number(val[row.key] || 0);
+              const level = getScaleLabel(current);
               return `
-              <div class="matrix-row">
-                <div class="matrix-head">
-                  <strong>${esc(row.label)}</strong>
-                  <span>${esc(row.desc)}</span>
+              <div class="matrix-row qz-m-row ${level ? 'is-done' : ''}" data-matrix-row="${row.key}">
+                <div class="qz-m-top">
+                  <div class="qz-m-title">
+                    <span class="qz-m-idx">0${rowIdx + 1}</span>
+                    <strong>${esc(row.label)}</strong>
+                  </div>
+                  <span class="qz-m-badge" data-row-badge="${row.key}">
+                    ${level ? `${level.score} 分 · ${esc(level.full)}` : '待选择'}
+                  </span>
                 </div>
-                <div class="matrix-scale" role="radiogroup" aria-label="${esc(row.label)}">
-                  ${[1, 2, 3, 4, 5]
+                <p class="qz-m-desc">${esc(row.desc)}</p>
+                <div class="matrix-scale qz-scale-grid" role="radiogroup" aria-label="${esc(row.label)}（1分完全没有困扰到5分非常困扰）">
+                  ${SCALE_LEVELS
                     .map(
-                      (n) => `
-                    <button class="scale-btn" type="button" role="radio" aria-checked="${current === n}" data-row="${row.key}" data-score="${n}">
-                      <span>${n}</span>
+                      (lv) => `
+                    <button
+                      class="scale-btn qz-scale-btn"
+                      type="button"
+                      role="radio"
+                      aria-checked="${current === lv.score}"
+                      aria-label="${esc(row.label)} ${lv.score} 分：${esc(lv.full)}"
+                      data-row="${row.key}"
+                      data-score="${lv.score}"
+                    >
+                      <span class="qz-scale-num">${lv.score}</span>
+                      <span class="qz-scale-lbl">${esc(lv.short)}</span>
                     </button>`
                     )
                     .join('')}
@@ -453,12 +940,38 @@ export function renderQuizView(container, navigate) {
         answers[item.id].otherText = e.target.value;
       });
     } else if (item.type === 'matrix') {
+      const nextBtn = container.querySelector('#next');
+      const countEl = container.querySelector('#matrix-count');
       container.querySelectorAll('.scale-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const row = btn.dataset.row;
+          const rowKey = btn.dataset.row;
           const score = Number(btn.dataset.score);
-          answers[item.id] = { ...(answers[item.id] || {}), [row]: score };
-          renderQuestion();
+          const nextMap = { ...(answers[item.id] || {}), [rowKey]: score };
+          answers[item.id] = nextMap;
+
+          // 原地无闪烁更新当前维度的选中态、语义提示与进度，保持手机端滚动位置稳定
+          const rowEl = container.querySelector(`[data-matrix-row="${rowKey}"]`);
+          if (rowEl) {
+            rowEl.classList.add('is-done');
+            rowEl.querySelectorAll('.scale-btn').forEach((b) => {
+              b.setAttribute('aria-checked', String(Number(b.dataset.score) === score));
+            });
+          }
+          const badgeEl = container.querySelector(`[data-row-badge="${rowKey}"]`);
+          const level = getScaleLabel(score);
+          if (badgeEl && level) {
+            badgeEl.textContent = `${level.score} 分 · ${level.full}`;
+          }
+
+          const doneCount = item.rows.filter((r) => Number(nextMap[r.key]) >= 1 && Number(nextMap[r.key]) <= 5).length;
+          const allDone = doneCount === item.rows.length;
+          if (countEl) {
+            countEl.textContent = allDone ? `已评 ${doneCount}/${item.rows.length} 项 ✓` : `已评 ${doneCount}/${item.rows.length} 项`;
+            countEl.classList.toggle('is-complete', allDone);
+          }
+          if (nextBtn) {
+            nextBtn.disabled = !allDone;
+          }
         });
       });
     } else if (item.type === 'text') {
@@ -500,32 +1013,101 @@ export function renderQuizView(container, navigate) {
     const route = getRouteById(profile.recommendedRouteId);
     const computed = computeProfile(profile.answers);
     const descs = profile.tagDescs || computed.tagDescs || {};
+    const q4 = profile.answers?.q4;
+    const hasQ4 = q4 && typeof q4 === 'object' && MATRIX_ROWS.some((r) => Number(q4[r.key]) >= 1);
+    const maxQ4Score = hasQ4
+      ? Math.max(...MATRIX_ROWS.map((r) => Number(q4[r.key]) || 0))
+      : 0;
+
+    const featureCardsHtml = profile.tags
+      .slice(0, 3)
+      .map((tag, idx) => {
+        const meta = FEATURE_META[idx] || { num: `0${idx + 1}`, dim: '观演特征' };
+        return `
+          <article class="qz-feature-card">
+            <div class="qz-feature-kicker">
+              <span>${esc(meta.dim)}</span>
+              <b>${meta.num}</b>
+            </div>
+            <div class="qz-feature-tag"># ${esc(tag)}</div>
+            <p class="qz-feature-desc">${esc(descs[tag] || '')}</p>
+          </article>`;
+      })
+      .join('');
+
+    const q4SummaryHtml = hasQ4
+      ? `
+        <div class="qz-dist-card" aria-label="6 维度困扰程度自评分布">
+          <div class="qz-dist-head">
+            <strong>6 维度观演困扰速览</strong>
+            <span>1 分无困扰 — 5 分非常困扰（仅供参考）</span>
+          </div>
+          <div class="qz-dist-rows">
+            ${MATRIX_ROWS.map((row) => {
+              const s = Number(q4[row.key]) || 0;
+              const lv = getScaleLabel(s);
+              const isTop = s > 0 && s === maxQ4Score && s >= 3;
+              const widthPct = Math.round((s / 5) * 100);
+              return `
+                <div class="qz-dist-row">
+                  <span class="qz-dist-label">${esc(row.label)}</span>
+                  <div class="qz-dist-track">
+                    <div class="qz-dist-fill ${isTop ? 'is-top' : ''}" style="width:${widthPct}%"></div>
+                  </div>
+                  <span class="qz-dist-val ${isTop ? 'is-top' : ''}">${lv ? `${s}分·${esc(lv.short)}` : '—'}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`
+      : '';
+
+    const routeTasksHtml = Array.isArray(route.tasks) && route.tasks.length
+      ? `
+        <ul class="qz-rec-tasks" aria-label="推荐路径包含的任务">
+          ${route.tasks
+            .map(
+              (task, i) => `
+            <li>
+              <span class="qz-rec-task-num">0${i + 1}</span>
+              <span><strong>${esc(task.title)}</strong>${task.intro ? ` · ${esc(task.intro)}` : ''}</span>
+            </li>`
+            )
+            .join('')}
+        </ul>`
+      : '';
 
     container.innerHTML = `
       <div class="view">
-        <section class="card result-hero" aria-labelledby="res-title">
-          <span class="kicker">${fresh ? '调查已完成 · 已为你匹配路径' : '我的观演画像'}</span>
-          <h2 id="res-title">你的三个观演特征</h2>
-          <div class="result-tags">
-            ${profile.tags.map((t) => `<span class="tag-chip">${esc(t)}</span>`).join('')}
+        <section class="card qz-res-hero" aria-labelledby="res-title">
+          <div class="qz-res-head">
+            <span class="kicker">${fresh ? '调查已完成 · 已为你匹配路径' : '我的观演画像'}</span>
+            <h2 id="res-title">你的三个观演特征</h2>
+            <p class="qz-res-sub">基于你的真实观演感受生成，仅作听赏路径参考，不做心理诊断</p>
           </div>
-          <ul class="tag-desc">
-            ${profile.tags
-              .map((t) => `<li><b>${esc(t)}</b>　${esc(descs[t] || '')}</li>`)
-              .join('')}
-          </ul>
+          <div class="qz-feature-grid">
+            ${featureCardsHtml}
+          </div>
+          ${q4SummaryHtml}
         </section>
 
-        <section class="card rec-card" aria-label="推荐路径">
-          <span class="tag-chip">为你推荐的第一站</span>
+        <section class="card rec-card qz-rec-card" aria-label="推荐路径">
+          <div class="qz-rec-top">
+            <div class="qz-rec-badges">
+              <span class="tag-chip">为你推荐的第一站</span>
+              ${route.duration ? `<span class="tag-chip plain">${esc(route.duration)}</span>` : ''}
+            </div>
+            ${route.stampLabel ? `<span class="qz-rec-stamp">印章 · ${esc(route.stampLabel)}</span>` : ''}
+          </div>
           <h3>${esc(route.title)}</h3>
-          <p>${esc(route.subtitle || '')} · ${esc(route.duration || '')}</p>
-          <p style="margin-top:8px">${esc(route.summary || '')}</p>
+          <p class="qz-rec-sub">${esc(route.subtitle || '')}</p>
+          <p class="qz-rec-sum">${esc(route.summary || '')}</p>
+          ${routeTasksHtml}
           <div class="stack" style="margin-top:16px">
-            <button class="btn btn-primary btn-block" type="button" id="go-rec">开始这条路径</button>
+            <button class="btn btn-primary btn-block" type="button" id="go-rec">开始这条路径 →</button>
             <button class="btn btn-block" type="button" id="go-all">查看全部 3 条路径</button>
             <button class="btn btn-ghost btn-block" type="button" id="export-survey">导出本份匿名问卷 JSON</button>
           </div>
+          <div class="toast" id="quiz-toast" role="status" aria-live="polite" style="margin-top:6px"></div>
         </section>
 
         <p class="notice">本问卷完全匿名，不含个人身份信息；开启侧边栏「自愿匿名同步」后会自动同步至教研后台用于统计改进，也可随时关闭或手动导出 JSON。</p>
@@ -550,6 +1132,11 @@ export function renderQuizView(container, navigate) {
       a.download = `first-show-survey-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      const toastEl = container.querySelector('#quiz-toast');
+      if (toastEl) {
+        toastEl.textContent = '匿名问卷 JSON 已导出 ✓';
+        setTimeout(() => { toastEl.textContent = ''; }, 3000);
+      }
     });
     container.querySelector('#retake')?.addEventListener('click', () => {
       index = 0;
