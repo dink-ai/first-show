@@ -77,7 +77,7 @@ export function renderHomeView(container, navigate) {
         hasProgress
           ? `
       <section class="card home-status" aria-label="我的进度">
-        <div class="section-title"><h2>本机进度</h2><small>仅保存在当前浏览器</small></div>
+        <div class="section-title"><h2>我的进度</h2><small>默认仅存本机 · 可自愿同步</small></div>
         <div class="stat-row">
           <div class="stat"><strong>${profile ? 1 : 0}</strong><span>兴趣画像</span></div>
           <div class="stat"><strong>${doneTasks}</strong><span>已完成任务</span></div>
@@ -100,7 +100,7 @@ export function renderHomeView(container, navigate) {
         <ul class="principles">
           <li>兴趣画像只用来推荐第一条路线，<b>不做心理诊断</b>。</li>
           <li>任务里的微测验答错只给回听提示，<b>不排名、不打分竞争</b>。</li>
-          <li>不要求注册登录，问卷完全匿名；进度保存在本机，开启「自愿匿名同步」后仅上传匿名问卷与学习评估数据。</li>
+          <li>不要求注册登录，问卷完全匿名；进度默认只保存在本机，主动开启「自愿匿名同步」后才会上传匿名问卷与学习评估数据。</li>
           <li>部分草稿与代码由 AI 辅助生成，内容均经团队人工审核。</li>
         </ul>
       </section>

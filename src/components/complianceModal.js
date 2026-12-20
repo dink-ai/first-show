@@ -329,13 +329,13 @@ function renderAudioPanelHtml() {
 function renderPrivacyPanelHtml() {
   return `
     <div class="fs-modal-card">
-      <span class="fs-modal-badge">0 登录 · 0 后端 · 0 监控大屏</span>
-      <h4>零登录与纯本地隐私保护说明</h4>
+      <span class="fs-modal-badge">0 登录 · 默认仅本机 · 自愿匿名同步</span>
+      <h4>零登录与匿名同步隐私保护说明</h4>
       <p>《第一场》坚持“是学生自己的美育学习护照”，严格遵守以下隐私与非商业红线：</p>
       <ul class="fs-modal-list">
         <li><strong>不收集任何个人身份信息（PII）</strong>：无需注册登录，不索取学号、姓名、手机号或学院信息，不接入第三方统计埋点与商业广告。</li>
-        <li><strong>数据仅保存在你的设备中</strong>：所有兴趣标签、任务进度、前/后测分数与印章笔记均仅存储在当前浏览器的 <code>localStorage</code> 中，不会自动上传至任何服务器。</li>
-        <li><strong>不做辅导员监控大屏</strong>：项目不提供任何后台追踪或强制打卡考核视图；匿名评估 JSON 仅在用户主动点击导出时由本机生成。</li>
+        <li><strong>默认只保存在你的设备中</strong>：兴趣标签、任务进度、前/后测分数与印章笔记默认存储在当前浏览器的 <code>localStorage</code> 中。只有你在侧边栏主动勾选「自愿匿名同步」后，才会向学校端观察台发送可统计的匿名选项、分数与完成情况；关闭同步后不再发送，清空本机也不会删除此前已经同步的匿名记录。</li>
+        <li><strong>只做群体统计，不做个人考核</strong>：学校端用于了解群体学习情况和设置活动，展示群体聚合数据；不展示姓名、学号等身份信息，少于 5 份的样本不展示。自动同步不含第 11 题、盖章感悟等自由文本。</li>
         <li><strong>非商业承诺</strong>：不卖票、不导流商业演出、不收取任何费用。</li>
       </ul>
       <div class="fs-modal-actions">
