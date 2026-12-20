@@ -68,16 +68,16 @@
         <div class="sync-box">
           <label class="sync-toggle-row">
             <span>自愿匿名同步</span>
-            <input class="sync-switch" type="checkbox" id="sync-toggle" checked />
+            <input class="sync-switch" type="checkbox" id="sync-toggle" />
           </label>
           <div class="sync-status-row">
-            <span class="sync-pill" id="sync-pill" data-state="idle">
+            <span class="sync-pill" id="sync-pill" data-state="disabled">
               <i class="sync-dot" aria-hidden="true"></i>
-              <span id="sync-status-text">已开启同步</span>
+              <span id="sync-status-text" aria-live="polite">仅存本机</span>
             </span>
             <button class="sync-retry-btn" id="sync-retry-btn" type="button" hidden>重试</button>
           </div>
-          <p class="sidebar-foot-note">无登录 · 仅同步匿名问卷与评估数据</p>
+          <p class="sidebar-foot-note">默认关闭；开启后只同步匿名选项、分数与完成情况，不含姓名、学号、感悟等自由文本。</p>
         </div>
       </div>
     </aside>
@@ -100,7 +100,7 @@
       <main id="app" class="app-main" aria-live="polite"></main>
 
       <footer class="app-footer">
-        <p>非商业 · 育人优先 · 无登录 · 本机保存，支持自愿匿名同步评估数据</p>
+        <p>非商业 · 育人优先 · 无登录 · 默认仅存本机，可自愿匿名同步问卷与评估数据</p>
         <p class="footer-note">AI 辅助草稿与静态页面开发（均经团队人工审核）· 示范音频为自录/公共领域/合成示意</p>
       </footer>
     </div>
