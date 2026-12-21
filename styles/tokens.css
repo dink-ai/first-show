@@ -1,28 +1,27 @@
 :root {
-  --bg-paper: #F4F0E7;
-  --bg-card: #FCFBF8;
-  --bg-subtle: #EAE4D8;
-  --bg-chrome: rgba(252, 251, 248, 0.86);
+  --bg-paper: #F7F5F0;
+  --bg-card: #FAF8F4;
+  --bg-subtle: #EEEAE2;
+  --bg-chrome: rgba(247, 245, 240, 0.84);
   --ink-primary: #141312;
-  --ink-secondary: #484540;
-  --ink-muted: #767168;
-  --seal-red: #A63424;
-  --seal-red-hover: #89281A;
-  --seal-red-soft: rgba(166, 52, 36, 0.08);
-  --seal-red-border: rgba(166, 52, 36, 0.34);
-  --olive-accent: #3C5340;
-  --brass: #8A6C3D;
-  --line: rgba(20, 19, 18, 0.13);
-  --line-strong: rgba(20, 19, 18, 0.28);
+  --ink-secondary: #4E4B46;
+  --ink-muted: #827D75;
+  --seal-red: #9E2F21;
+  --seal-red-hover: #7F2317;
+  --seal-red-soft: rgba(158, 47, 33, 0.065);
+  --seal-red-border: rgba(158, 47, 33, 0.28);
+  --olive-accent: #3C5040;
+  --line: rgba(20, 19, 18, 0.11);
+  --line-strong: rgba(20, 19, 18, 0.22);
   --line-ink: #141312;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --shadow-card: 0 1px 0 rgba(20, 19, 18, 0.06);
-  --shadow-pill: 0 8px 28px rgba(20, 19, 18, 0.08), 0 1px 2px rgba(20, 19, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-pixel: "Silkscreen", "Fusion Pixel 12px Monospaced zh_hans", "Zpix", ui-monospace, "SF Mono", "Menlo", "PingFang SC", monospace;
-  --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --shadow-card: none;
+  --shadow-pill: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 6px 24px rgba(20, 19, 18, 0.055);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-pixel: "Silkscreen", "Fusion Pixel 12px Monospaced zh_hans", "Zpix", ui-monospace, "SF Mono", "Menlo", monospace;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
 }
 
@@ -38,7 +37,7 @@ html, body {
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 1;
   font-variant-numeric: tabular-nums;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -47,24 +46,40 @@ body.sidebar-locked {
   overflow: hidden;
 }
 
-/* ---------- 精致主容器 ---------- */
+/* ---------- 真实棉纸微纤维哑光纹理（SVG feTurbulence） ---------- */
+.paper-filter-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.paper-grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  filter: url(#archival-grain);
+  background: #141312;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+/* ---------- 画廊主容器 ---------- */
 .app-shell {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    linear-gradient(to right, rgba(20, 19, 18, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 19, 18, 0.025) 1px, transparent 1px),
-    var(--bg-paper);
-  background-size: 32px 32px;
+  background: var(--bg-paper);
 }
 
-/* ---------- 顶部悬浮胶囊导航（Impeccable Floating Pill） ---------- */
+/* ---------- 顶部悬浮胶囊导航（极薄哑光精印） ---------- */
 .pill-nav-wrap {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 12px 14px 6px;
+  padding: 14px 16px 6px;
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -73,17 +88,17 @@ body.sidebar-locked {
 .pill-nav {
   pointer-events: auto;
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 6px 5px 10px;
+  padding: 5px 6px 5px 12px;
   border-radius: 999px;
   background: var(--bg-chrome);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(20, 19, 18, 0.16);
+  backdrop-filter: saturate(140%) blur(18px);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  border: 1px solid rgba(20, 19, 18, 0.14);
   box-shadow: var(--shadow-pill);
 }
 
@@ -93,57 +108,49 @@ body.sidebar-locked {
   gap: 8px;
   text-decoration: none;
   color: var(--ink-primary);
-  padding: 2px 4px;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
+  width: 22px;
+  height: 22px;
   border: 1.5px solid var(--seal-red);
   color: var(--seal-red);
-  font-family: var(--font-pixel);
+  font-family: var(--font-serif);
   font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-card);
-  box-shadow: 1.5px 1.5px 0 rgba(166, 52, 36, 0.22);
 }
 
 .pill-brand-name {
   font-family: var(--font-pixel);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
 }
 
 .pill-nav-links {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-  background: rgba(20, 19, 18, 0.045);
-  border: 1px solid rgba(20, 19, 18, 0.07);
 }
 
 .pill-nav-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   min-height: 32px;
   padding: 0 12px;
   border-radius: 999px;
   text-decoration: none;
   color: var(--ink-secondary);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
-  transition: background-color 0.16s var(--ease-crisp), color 0.16s var(--ease-crisp);
+  transition: background-color 0.16s var(--ease-editorial), color 0.16s var(--ease-editorial);
   white-space: nowrap;
 }
 
@@ -154,18 +161,17 @@ body.sidebar-locked {
 
 .pill-nav-links a.active {
   background: var(--ink-primary);
-  color: #FCFBF8;
-  box-shadow: 0 1px 2px rgba(20, 19, 18, 0.2);
+  color: #F7F5F0;
 }
 
 .pill-nav-links .nav-k {
   font-family: var(--font-pixel);
-  font-size: 11px;
-  opacity: 0.72;
+  font-size: 9.5px;
+  opacity: 0.55;
 }
 
 .pill-nav-links a.active .nav-k {
-  color: #E89687;
+  color: #E3A094;
   opacity: 1;
 }
 
@@ -173,35 +179,36 @@ body.sidebar-locked {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 30px;
   padding: 0 11px;
   border-radius: 999px;
   text-decoration: none;
-  background: var(--seal-red-soft);
   border: 1px solid var(--seal-red-border);
+  background: transparent;
   color: var(--seal-red);
   font-family: var(--font-pixel);
-  font-size: 11.5px;
+  font-size: 10.5px;
   flex-shrink: 0;
   transition: background-color 0.15s ease;
 }
 
 .pill-stamp-chip:hover {
-  background: rgba(166, 52, 36, 0.14);
+  background: var(--seal-red-soft);
 }
 
 .pill-stamp-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
   background: var(--seal-red);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 560px) {
   .pill-nav-wrap {
     padding: 10px 10px 4px;
   }
   .pill-nav {
-    padding: 4px 5px 4px 8px;
+    padding: 4px 5px 4px 9px;
     gap: 4px;
   }
   .pill-brand-name {
@@ -212,31 +219,34 @@ body.sidebar-locked {
     font-size: 12px;
     gap: 3px;
   }
+  .pill-nav-links .nav-k {
+    display: none;
+  }
   .pill-stamp-chip {
     padding: 0 8px;
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 
-/* ---------- 主内容舞台 ---------- */
+/* ---------- 展厅主内容区 ---------- */
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 20px 18px 48px;
+  padding: 28px 20px 64px;
 }
 
 .app-footer {
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 20px 18px 32px;
+  padding: 24px 20px 36px;
   border-top: 1px solid var(--line-strong);
   text-align: left;
   font-size: 11.5px;
   color: var(--ink-muted);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .app-footer .footer-note {
@@ -244,74 +254,63 @@ body.sidebar-locked {
   font-size: 11px;
 }
 
-/* ---------- 锐利按钮与印刷卡片 ---------- */
+/* ---------- 哑光精印按钮与画廊容器（去塑料感） ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-ink);
-  background: var(--bg-card);
+  background: transparent;
   color: var(--ink-primary);
   font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 2px 2px 0 rgba(20, 19, 18, 0.10);
-  transition: transform 0.12s var(--ease-crisp), box-shadow 0.12s var(--ease-crisp), background-color 0.14s ease;
+  transition: background-color 0.16s var(--ease-editorial), color 0.16s var(--ease-editorial), border-color 0.16s ease;
 }
 
 .btn:hover {
-  background: var(--bg-subtle);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 rgba(20, 19, 18, 0.14);
-}
-
-.btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0 0 0 rgba(20, 19, 18, 0.1);
+  background: var(--ink-primary);
+  color: #F7F5F0;
 }
 
 .btn-primary {
-  background: var(--seal-red);
-  border-color: var(--seal-red);
-  color: #FCFBF8;
-  box-shadow: 2px 2px 0 rgba(20, 19, 18, 0.24);
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #F7F5F0;
 }
 
 .btn-primary:hover {
-  background: var(--seal-red-hover);
-  border-color: var(--seal-red-hover);
-  box-shadow: 3px 3px 0 rgba(20, 19, 18, 0.28);
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+  color: #FAF8F4;
 }
 
 .btn-ghost {
-  background: transparent;
   border-color: var(--line-strong);
   color: var(--ink-secondary);
-  box-shadow: none;
 }
 
 .btn-ghost:hover {
-  box-shadow: none;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
 }
 
 .card {
   position: relative;
   background: var(--bg-card);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 22px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn, .pill-nav-links a {
     transition: none !important;
-    transform: none !important;
   }
 }

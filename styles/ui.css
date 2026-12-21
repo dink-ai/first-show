@@ -103,10 +103,10 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
-/* ---------- 封面：像素标题字标 + 博物馆精印质感 ---------- */
+/* ---------- 封面：策展海报字阶 + 像素元数据 ---------- */
 .cover {
   position: relative;
-  padding: 6px 0 6px;
+  padding: 6px 0 8px;
   background: transparent;
 }
 .cover-masthead {
@@ -114,63 +114,68 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-pixel);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   color: var(--ink-muted);
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--line-ink);
-  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-ink);
+  margin-bottom: 24px;
 }
-.pixel-wordmark-wrap {
+.cover-headline-row {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  margin: 6px 0 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
-.pixel-wordmark {
-  display: block;
-  height: 56px;
-  width: auto;
-  shape-rendering: crispEdges;
-}
-.pixel-wordmark-code {
+.cover-pixel-tag {
+  display: inline-block;
   font-family: var(--font-pixel);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   color: var(--seal-red);
-  padding: 2px 7px;
-  border: 1px solid var(--seal-red-border);
-  background: var(--seal-red-soft);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 .cover-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(52px, 11vw, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin: 0 0 10px;
 }
 .cover-sub {
-  font-family: var(--font-pixel);
-  font-size: 14px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.14em;
   color: var(--ink-secondary);
 }
+.cover-seal {
+  position: static !important;
+  width: 66px !important;
+  height: 66px !important;
+  flex-shrink: 0;
+  opacity: 0.92;
+  transform: rotate(-5deg);
+}
 
-/* 横线上框：锐利三栏产品特色条 */
+/* 横线上框：极简印刷三栏特色条（无塑料投影） */
 .feature-strip {
-  margin-top: 24px;
+  margin-top: 26px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--bg-card);
-  border: 1px solid var(--line-strong);
-  border-top: 2.5px solid var(--seal-red);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  box-shadow: 2px 2px 0 rgba(20, 19, 18, 0.06);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--seal-red);
   overflow: hidden;
 }
 .feature-item {
-  padding: 16px 15px 17px;
+  padding: 18px 16px 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -180,25 +185,26 @@
 }
 .feature-kicker {
   font-family: var(--font-pixel);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--seal-red);
 }
 .feature-item strong {
-  font-family: var(--font-pixel);
-  font-size: 14px;
+  font-family: var(--font-serif);
+  font-size: 15px;
   line-height: 1.35;
   color: var(--ink-primary);
 }
 .feature-item p {
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  line-height: 1.65;
   color: var(--ink-secondary);
 }
 @media (max-width: 560px) {
-  .pixel-wordmark {
-    height: 46px;
+  .cover-seal {
+    width: 54px !important;
+    height: 54px !important;
   }
   .feature-strip {
     grid-template-columns: 1fr;

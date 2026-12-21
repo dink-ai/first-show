@@ -11,86 +11,6 @@ const LOOP = [
   ['证', '学习护照'],
 ];
 
-const PIXEL_GLYPHS = {
-  第: [
-    '..#.....#....',
-    '.#####..#####',
-    '#..#...#..#..',
-    '.............',
-    '.###########.',
-    '......#....#.',
-    '.###########.',
-    '.#....#......',
-    '.###########.',
-    '.....##....#.',
-    '....#.#....#.',
-    '..##..#...##.',
-    '.#....#......',
-  ],
-  一: [
-    '.............',
-    '.............',
-    '.............',
-    '.............',
-    '.............',
-    '.............',
-    '.###########.',
-    '.###########.',
-    '.............',
-    '.............',
-    '.............',
-    '.............',
-    '.............',
-  ],
-  场: [
-    '..#..........',
-    '..#...######.',
-    '..#.......#..',
-    '..#......#...',
-    '#####...#....',
-    '..#...#######',
-    '..#....#.#..#',
-    '..#...#..#..#',
-    '..#..#..#...#',
-    '..####.#....#',
-    '###...#.....#',
-    '..........###',
-    '.............',
-  ],
-};
-
-function pixelTitleWordmark() {
-  const chars = ['第', '一', '场'];
-  const unit = 4;
-  const gap = 12;
-  const charW = 13 * unit;
-  const totalW = chars.length * charW + (chars.length - 1) * gap;
-  const totalH = 13 * unit;
-  const rects = [];
-
-  chars.forEach((ch, ci) => {
-    const ox = ci * (charW + gap);
-    const rows = PIXEL_GLYPHS[ch];
-    rows.forEach((row, r) => {
-      for (let c = 0; c < row.length; c += 1) {
-        if (row[c] === '#') {
-          const fill = ch === '一' ? '#A63424' : '#141312';
-          rects.push(`<rect x="${ox + c * unit}" y="${r * unit}" width="${unit}" height="${unit}" fill="${fill}"/>`);
-        }
-      }
-    });
-  });
-
-  return `
-    <div class="pixel-wordmark-wrap" aria-hidden="true">
-      <svg class="pixel-wordmark" viewBox="0 0 ${totalW} ${totalH}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-        ${rects.join('')}
-      </svg>
-      <span class="pixel-wordmark-code">FIRST SHOW</span>
-    </div>
-  `;
-}
-
 function sealMark() {
   return `
     <svg class="cover-seal" viewBox="0 0 100 100" role="img" aria-label="美育护照朱砂印章" xmlns="http://www.w3.org/2000/svg">
@@ -120,13 +40,17 @@ export function renderHomeView(container, navigate) {
     <div class="view">
       <section class="cover" aria-labelledby="cover-title">
         <div class="cover-masthead">
-          <span>FIRST SHOW // VOL.01</span>
+          <span>FIRST SHOW // EDITION 2026</span>
           <span>${today}</span>
         </div>
-        <h1 class="cover-title" id="cover-title">第一场</h1>
-        ${pixelTitleWordmark()}
-        <p class="cover-sub">大学生校园美育入门护照</p>
-        ${sealMark()}
+        <div class="cover-headline-row">
+          <div>
+            <span class="cover-pixel-tag">VOL.01 · CAMPUS ART PASSPORT</span>
+            <h1 class="cover-title" id="cover-title">第一场</h1>
+            <p class="cover-sub">大学生校园美育入门护照</p>
+          </div>
+          ${sealMark()}
+        </div>
         <p class="cover-lead">
           艺术鉴赏不再“高高在上”，<br />
           通过一本<b>电子护照</b>，让每个人都能够拥有<b>艺术鉴赏的能力</b>。

@@ -13,19 +13,31 @@
   <link rel="stylesheet" href="./styles/scene3d.css" />
 </head>
 <body>
+  <!-- 真实棉纸微纤维 SVG 滤镜（零外网依赖，哑光宣纸质感） -->
+  <svg class="paper-filter-defs" aria-hidden="true" focusable="false">
+    <filter id="archival-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+      <feComponentTransfer in="gray">
+        <feFuncA type="linear" slope="0.055" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <div class="paper-grain-layer" aria-hidden="true"></div>
+
   <div class="app-shell">
     <div class="pill-nav-wrap">
       <header class="pill-nav" role="banner">
         <a class="pill-brand" href="#home" aria-label="返回第一场首页">
           <span class="brand-mark" aria-hidden="true">印</span>
-          <span class="pill-brand-name">第一场</span>
+          <span class="pill-brand-name">FIRST SHOW</span>
         </a>
 
         <nav class="pill-nav-links" aria-label="主导航">
-          <a href="#home" data-nav="home"><span class="nav-k">序</span><span class="nav-t">首页</span></a>
-          <a href="#quiz" data-nav="quiz"><span class="nav-k">测</span><span class="nav-t">调查</span></a>
-          <a href="#routes" data-nav="routes"><span class="nav-k">路</span><span class="nav-t">路径</span></a>
-          <a href="#passport" data-nav="passport"><span class="nav-k">证</span><span class="nav-t">护照</span></a>
+          <a href="#home" data-nav="home"><span class="nav-k">00</span><span class="nav-t">首页</span></a>
+          <a href="#quiz" data-nav="quiz"><span class="nav-k">01</span><span class="nav-t">调查</span></a>
+          <a href="#routes" data-nav="routes"><span class="nav-k">02</span><span class="nav-t">路径</span></a>
+          <a href="#passport" data-nav="passport"><span class="nav-k">03</span><span class="nav-t">护照</span></a>
         </nav>
 
         <a class="pill-stamp-chip" href="#passport" aria-label="已收集印章进度">
