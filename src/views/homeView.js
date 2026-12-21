@@ -1,6 +1,7 @@
 /* Owned by Claude (feat-ui-passport) */
 import { store } from '../state/store.js';
 import { ROUTES } from '../data/routes.js';
+import { mountPassport3D, createConcertStage3D } from '../components/scene3d.js';
 
 const LOOP = [
   ['测', '兴趣画像'],
@@ -49,6 +50,7 @@ export function renderHomeView(container, navigate) {
           艺术鉴赏不再“高高在上”，<br />
           通过一本<b>电子护照</b>，让每个人都能够拥有<b>艺术鉴赏的能力</b>。
         </p>
+        <div id="passport-3d-host"></div>
         <div class="cover-actions">
           <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重填观演困惑调查' : '开始 12 题观演困惑调查'}</button>
           <button class="btn" id="go-routes" type="button">直接看 ${ROUTES.length} 条路线</button>
@@ -95,6 +97,8 @@ export function renderHomeView(container, navigate) {
         </ol>
       </section>
 
+      <div id="home-stage-3d-host"></div>
+
       <section class="card" aria-label="使用说明">
         <div class="section-title"><h2>几条边界</h2><small>不卖票 · 不排名</small></div>
         <ul class="principles">
@@ -106,6 +110,18 @@ export function renderHomeView(container, navigate) {
       </section>
     </div>
   `;
+
+  mountPassport3D(container.querySelector('#passport-3d-host'), {
+    stampedCount: stamped,
+    totalRoutes: ROUTES.length,
+    onOpenPassport: () => navigate('#passport'),
+  });
+  container.querySelector('#home-stage-3d-host')?.append(
+    createConcertStage3D({
+      initialSection: 'strings',
+      title: '3D 音乐厅声部沙盘 · 先立体看懂舞台',
+    })
+  );
 
   container.querySelector('#start-quiz')?.addEventListener('click', () => navigate('#quiz'));
   container.querySelector('#go-routes')?.addEventListener('click', () => navigate('#routes'));

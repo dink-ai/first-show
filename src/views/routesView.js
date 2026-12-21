@@ -1,6 +1,7 @@
 /* Owned by Claude (feat-ui-passport) */
 import { ROUTES } from '../data/routes.js';
 import { store } from '../state/store.js';
+import { attach3DTilt } from '../components/scene3d.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -84,6 +85,8 @@ export function renderRoutesView(container, navigate) {
       <button class="btn btn-seal-outline btn-block" type="button" id="to-passport">查看我的学习护照</button>
     </div>
   `;
+
+  attach3DTilt(container.querySelectorAll('.route-card'), 4.5);
 
   container.querySelectorAll('[data-route]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(`#route/${btn.dataset.route}`));

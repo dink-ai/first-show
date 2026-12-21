@@ -1,6 +1,7 @@
 /* Owned by Codex (feat-routes-audio-quiz) */
 import { getRouteById } from '../data/routes.js';
 import { createAudioPlayerElement } from '../components/audioPlayer.js';
+import { createConcertStage3D } from '../components/scene3d.js';
 import { store } from '../state/store.js';
 
 function escapeHtml(value = '') {
@@ -82,6 +83,7 @@ function renderTask(container, route, task, isLastTask, navigate, onNext) {
       <div class="task-card__guide">
         ${task.guide.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
       </div>
+      <div data-stage3d-host></div>
       <div data-audio-host></div>
       <form class="quiz-form" data-task-quiz>
         <div class="task-card__quiz-head">
@@ -98,6 +100,11 @@ function renderTask(container, route, task, isLastTask, navigate, onNext) {
       </form>
     </article>
   `;
+  const stageHost = container.querySelector('[data-stage3d-host]');
+  if (stageHost) {
+    const initSec = task.id === 'see-the-stage' ? 'conductor' : task.id === 'listen-in-layers' ? 'strings' : 'woodwinds';
+    stageHost.append(createConcertStage3D({ initialSection: initSec, title: '3D 舞台声部定位（可拖拽旋转）' }));
+  }
   container.querySelector('[data-audio-host]').append(createAudioPlayerElement(task.audio, task.listeningTips));
   container.querySelector('[data-back]').addEventListener('click', () => navigate('#routes'));
   const nextBtn = container.querySelector('[data-next-task]');
