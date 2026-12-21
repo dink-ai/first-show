@@ -1110,7 +1110,7 @@ export function renderQuizView(container, navigate) {
           <div class="toast" id="quiz-toast" role="status" aria-live="polite" style="margin-top:6px"></div>
         </section>
 
-        <p class="notice">本问卷完全匿名，不含个人身份信息；默认只保存本机。主动开启侧边栏「自愿匿名同步」后，才会把可统计的匿名选项同步至学校端观察台用于统计改进，也可随时关闭或手动导出 JSON。</p>
+        <p class="notice">本问卷完全匿名，不含个人身份信息；开启匿名同步后，可统计的匿名选项会自动同步至学校端观察台用于统计改进，也可点击上方按钮手动导出 JSON。</p>
         <button class="danger-link" type="button" id="retake">重新填写一次调查</button>
       </div>
     `;

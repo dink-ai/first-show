@@ -173,7 +173,7 @@ export function initSyncConsentModal() {
         开启护照并开始体验
       </button>
       <p class="fs-welcome-footnote">
-        点击进入将自动开启匿名学习评估同步（无登录、不含姓名学号，仅用于校园美育教研改进，可随时在侧边栏关闭）。
+        点击进入将开启匿名学习评估同步（无登录、不含姓名学号，仅用于校园美育教研改进）。
       </p>
       <button class="fs-welcome-skip" type="button" id="fs-welcome-local-only">
         仅本地体验（不同步）

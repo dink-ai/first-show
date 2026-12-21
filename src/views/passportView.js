@@ -967,7 +967,7 @@ export function renderPassportView(container, navigate) {
       <section class="card" aria-label="匿名评估数据">
         <div class="section-title"><h2>匿名评估数据</h2><small>ANONYMOUS</small></div>
         <p class="small" style="color:var(--ink-secondary);margin-bottom:12px">
-          导出的 JSON 与校端同步都只包含可统计的匿名数据（观演标签、受控选项、前后测分数、自我效能与完成情况），<b>不含姓名、学号、设备信息，也不含第 11 题或盖章感悟</b>。可在侧边栏开启「自愿匿名同步」自动发送，也可点击下方按钮手动导出。
+          导出的 JSON 与校端同步都只包含可统计的匿名数据（观演标签、受控选项、前后测分数、自我效能与完成情况），<b>不含姓名、学号、设备信息，也不含第 11 题或盖章感悟</b>；也可点击下方按钮手动导出备份。
         </p>
         <button class="btn btn-seal-outline btn-block" type="button" id="export-json">导出匿名评估 JSON</button>
       </section>
@@ -977,7 +977,7 @@ export function renderPassportView(container, navigate) {
         <ul>
           <li><b>AI 辅助声明：</b>本作品的开发与部分内容草稿由 AI 辅助生成，均经团队人工审核后发布。</li>
           <li><b>音频版权：</b>示范音频为团队自录、公共领域或合成示意；不含商业录音。</li>
-          <li><b>隐私：</b>无登录、无账号，进度默认保存在本机浏览器（localStorage）；是否同步匿名数据由你在侧边栏自主选择。</li>
+          <li><b>隐私：</b>无登录、无账号，进度保存在本机浏览器（localStorage）；首次进入确认开启匿名同步后，仅上传可统计的匿名评估数据。</li>
           <li><b>非商业：</b>不卖票、不接广告；观演画像仅作听赏路线建议，不是心理诊断。</li>
         </ul>
       </section>
