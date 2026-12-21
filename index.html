@@ -4,93 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>第一场 · 大学生校园美育入门护照</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/ui.css" />
   <link rel="stylesheet" href="./styles/learning.css" />
   <link rel="stylesheet" href="./styles/scene3d.css" />
 </head>
 <body>
-  <div class="app-layout">
-    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="app-shell">
+    <div class="pill-nav-wrap">
+      <header class="pill-nav" role="banner">
+        <a class="pill-brand" href="#home" aria-label="返回第一场首页">
+          <span class="brand-mark" aria-hidden="true">印</span>
+          <span class="pill-brand-name">第一场</span>
+        </a>
 
-    <aside class="sidebar" id="sidebar" aria-label="主导航">
-      <div class="sidebar-head">
-        <a class="brand" href="#home">
-          <span class="brand-mark">印</span>
-          <span class="brand-text">
-            <strong>第一场</strong>
-            <small>校园美育入门护照</small>
-          </span>
-        </a>
-        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="关闭侧边栏">×</button>
-      </div>
+        <nav class="pill-nav-links" aria-label="主导航">
+          <a href="#home" data-nav="home"><span class="nav-k">序</span><span class="nav-t">首页</span></a>
+          <a href="#quiz" data-nav="quiz"><span class="nav-k">测</span><span class="nav-t">调查</span></a>
+          <a href="#routes" data-nav="routes"><span class="nav-k">路</span><span class="nav-t">路径</span></a>
+          <a href="#passport" data-nav="passport"><span class="nav-k">证</span><span class="nav-t">护照</span></a>
+        </nav>
 
-      <div class="sidebar-section-label">学习路径</div>
-      <nav class="sidebar-nav">
-        <a href="#home" data-nav="home">
-          <span class="nav-badge">序</span>
-          <span class="nav-meta">
-            <strong>首页概览</strong>
-            <small>15 分钟听懂一场演出</small>
-          </span>
+        <a class="pill-stamp-chip" href="#passport" aria-label="已收集印章进度">
+          <span class="pill-stamp-dot" aria-hidden="true"></span>
+          <strong id="nav-stamp-count">0/3</strong>
         </a>
-        <a href="#quiz" data-nav="quiz">
-          <span class="nav-badge">测</span>
-          <span class="nav-meta">
-            <strong>观演困惑调查</strong>
-            <small>12 题匹配你的第一条路径</small>
-          </span>
-        </a>
-        <a href="#routes" data-nav="routes">
-          <span class="nav-badge">路</span>
-          <span class="nav-meta">
-            <strong>校园路线</strong>
-            <small>3 条主题 · 导览与微测验</small>
-          </span>
-        </a>
-        <a href="#passport" data-nav="passport">
-          <span class="nav-badge">证</span>
-          <span class="nav-meta">
-            <strong>学习护照</strong>
-            <small>朱砂盖章 · 前后测成长</small>
-          </span>
-        </a>
-      </nav>
-
-      <div class="sidebar-foot" id="sidebar-status">
-        <div class="sidebar-foot-row">
-          <span>护照印章</span>
-          <strong id="sidebar-stamp-count">0 / 3</strong>
-        </div>
-        <div class="sidebar-foot-track">
-          <div class="sidebar-foot-fill" id="sidebar-stamp-fill" style="width: 0%"></div>
-        </div>
-        <p class="sidebar-foot-note">无登录 · 仅记录匿名学习进度与评估</p>
-      </div>
-    </aside>
-
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#home">
-          <span class="brand-mark">印</span>
-          <span class="brand-text">
-            <strong>第一场</strong>
-            <small>校园美育入门护照</small>
-          </span>
-        </a>
-        <button class="menu-trigger" id="sidebar-open" type="button" aria-label="打开导航侧边栏" aria-controls="sidebar" aria-expanded="false">
-          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
-          <span>目录</span>
-        </button>
       </header>
-
-      <main id="app" class="app-main" aria-live="polite"></main>
-
-      <footer class="app-footer">
-        <p>非商业 · 育人优先 · 无登录 · 默认仅存本机，可自愿匿名同步问卷与评估数据</p>
-        <p class="footer-note">AI 辅助草稿与静态页面开发（均经团队人工审核）· 示范音频为自录/公共领域/合成示意</p>
-      </footer>
     </div>
+
+    <main id="app" class="app-main" aria-live="polite"></main>
+
+    <footer class="app-footer">
+      <p>非商业 · 育人优先 · 无登录 · 默认仅存本机，可自愿匿名同步问卷与评估数据</p>
+      <p class="footer-note">AI 辅助草稿与静态页面开发（均经团队人工审核）· 示范音频为自录/公共领域/合成示意</p>
+    </footer>
   </div>
 
   <script type="module" src="./src/app.js"></script>
