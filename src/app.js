@@ -4,6 +4,7 @@ import { renderRoutesView } from './views/routesView.js';
 import { renderLearnView } from './views/learnView.js';
 import { renderPassportView } from './views/passportView.js';
 import { initComplianceModal } from './components/complianceModal.js';
+import { initSyncConsentModal } from './components/syncConsentModal.js';
 import { store } from './state/store.js';
 import { syncClient } from './state/sync.js';
 import { ROUTES } from './data/routes.js';
@@ -118,4 +119,5 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', render);
 
 initComplianceModal();
+initSyncConsentModal();
 render();
