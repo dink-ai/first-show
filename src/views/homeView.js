@@ -1,17 +1,8 @@
 /* Owned by Claude (feat-ui-passport) */
 import { store } from '../state/store.js';
 import { ROUTES } from '../data/routes.js';
-import { createConcertStage3D } from '../components/scene3d.js';
 
 const NUMERALS = ['一', '二', '三', '四'];
-
-const STEPS = [
-  ['测', '12 题观演困惑调查'],
-  ['路', '匹配一条路径'],
-  ['学', '3 分钟图文导览'],
-  ['练', '随堂小练习'],
-  ['证', '盖章，看前后变化'],
-];
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,14 +11,6 @@ function esc(s) {
 function splitTitle(title) {
   const [main, sub] = String(title).split('——');
   return { main: main || title, sub: sub || '' };
-}
-
-/** 护照资料页底部的机读码（MRZ）——像素字体在这里有真实出处 */
-function mrz(stamped, total) {
-  const pad = (s, n) => (s + '<'.repeat(n)).slice(0, n);
-  const l1 = pad('P<CHN<FIRST<SHOW<<CAMPUS<ART<PASSPORT', 44);
-  const l2 = pad(`2026<<ROUTES<${total}<<STAMPS<${stamped}<<NO<LOGIN<NO<ADS`, 44);
-  return `<div class="mrz" aria-hidden="true"><span>${esc(l1)}</span><span>${esc(l2)}</span></div>`;
 }
 
 export function renderHomeView(container, navigate) {
@@ -65,39 +48,41 @@ export function renderHomeView(container, navigate) {
     <div class="view home">
       <section class="hero" aria-labelledby="cover-title">
         <div class="hero-text">
+          <span class="hero-kicker">大学生校园美育入门护照 · 古典音乐新手指南</span>
           <h1 class="hero-title" id="cover-title">第一场</h1>
-          <p class="hero-sub">大学生校园美育入门护照</p>
-          <p class="hero-lead">艺术鉴赏不再“高高在上”。通过一本电子护照，让每个人都能够拥有艺术鉴赏的能力。</p>
+          <p class="hero-sub">帮零基础的你，轻松听懂并享受古典音乐</p>
+          <p class="hero-lead">
+            没学过乐理、没进过音乐厅也没关系。《第一场》是一本面向非艺术类同学的电子入门护照：用 15 分钟带你认清乐团舞台分工、听懂旋律与声部层次、拿捏观演礼仪，让古典音乐不再“高高在上”，把第一次进音乐厅变成真正放松的享受。
+          </p>
           <div class="hero-actions">
             <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重新做观演困惑调查' : '开始 12 题观演困惑调查'}</button>
-            <button class="btn" id="go-routes" type="button">先看 ${ROUTES.length} 条路径</button>
+            <button class="btn" id="go-routes" type="button">直接选一条路径</button>
           </div>
-          <p class="hero-note">约 3 分钟 · 匿名 · 无需登录</p>
+          <p class="hero-note">约 3 分钟匹配适合你的起点 · 匿名 · 无需登录</p>
         </div>
-        ${mrz(stamped, ROUTES.length)}
+      </section>
+
+      <section class="feature-strip" aria-label="这本护照能帮你什么">
+        <div class="feature-item">
+          <strong>专为小白设计</strong>
+          <p>不背枯燥乐理、不堆专业术语，把“看什么、听什么、何时鼓掌”拆成 3 个小任务。</p>
+        </div>
+        <div class="feature-item">
+          <strong>立体看懂音乐厅舞台</strong>
+          <p>任务内附可旋转 3D 乐团声部图，进场前先认清指挥、弦乐、木管、铜管与打击乐。</p>
+        </div>
+        <div class="feature-item">
+          <strong>成长看得见、可盖章</strong>
+          <p>学前和学后各答一次同样的 5 题，对比自己的变化，完成路径即可解锁朱砂印章。</p>
+        </div>
       </section>
 
       <section class="programme" aria-labelledby="programme-title">
         <header class="block-head">
-          <h2 id="programme-title">节目单</h2>
-          <p>三条路径由浅入深，每条约 15 分钟。可以从任意一条开始。</p>
+          <h2 id="programme-title">三条入门路径</h2>
+          <p>由浅入深，每条约 15 分钟，任选一条就能开始。</p>
         </header>
         <ol class="pg-list">${programme}</ol>
-      </section>
-
-      <section class="feature-strip" aria-label="这本护照能做什么">
-        <div class="feature-item">
-          <strong>听懂第一场演出</strong>
-          <p>不背乐理。把“听什么、何时鼓掌”拆成 3 个具体的小任务。</p>
-        </div>
-        <div class="feature-item">
-          <strong>立体看懂舞台分工</strong>
-          <p>可旋转 3D 音乐厅声部图，进场前先认清指挥、弦乐、木管与铜管坐在哪。</p>
-        </div>
-        <div class="feature-item">
-          <strong>成长看得见</strong>
-          <p>出发前和学完后各答一次同样的 5 题，完成路径就盖上朱砂印章。</p>
-        </div>
       </section>
 
       ${
@@ -110,36 +95,8 @@ export function renderHomeView(container, navigate) {
       </section>`
           : ''
       }
-
-      <section class="how" aria-labelledby="how-title">
-        <header class="block-head">
-          <h2 id="how-title">一本护照，五个环节</h2>
-        </header>
-        <ol class="steps">
-          ${STEPS.map(([ch, txt]) => `<li><span class="step-ch">${ch}</span><span class="step-txt">${txt}</span></li>`).join('')}
-        </ol>
-      </section>
-
-      <div id="home-stage-3d-host"></div>
-
-      <section class="principles-block" aria-labelledby="bounds-title">
-        <h2 id="bounds-title">几条边界</h2>
-        <ul class="principles">
-          <li>调查结果只用来推荐第一条路径，不做心理诊断。</li>
-          <li>小练习答错只给导览提示，不排名，不比分。</li>
-          <li>不需要注册登录，问卷完全匿名。进度默认只存在本机，你同意匿名同步后才会上传选项与分数。</li>
-          <li>部分文案与代码由 AI 辅助生成，均经团队人工审核。</li>
-        </ul>
-      </section>
     </div>
   `;
-
-  container.querySelector('#home-stage-3d-host')?.append(
-    createConcertStage3D({
-      initialSection: 'strings',
-      title: '音乐厅舞台上，谁坐在哪里',
-    })
-  );
 
   container.querySelector('#start-quiz')?.addEventListener('click', () => navigate('#quiz'));
   container.querySelector('#go-routes')?.addEventListener('click', () => navigate('#routes'));

@@ -93,44 +93,53 @@
 .notice a { color: var(--ink-primary) !important; text-underline-offset: 3px; }
 
 /* ---------- 首页：主视觉 ---------- */
-.home { gap: 72px; }
+.home { gap: 44px; }
 
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-  padding-top: 20px;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.hero-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--seal-red);
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(76px, 22vw, 168px);
+  font-size: clamp(64px, 18vw, 128px);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: 0.98;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
   margin-left: -0.04em;
 }
 
 .hero-sub {
-  margin-top: 18px;
+  margin-top: 14px;
   font-family: var(--font-serif);
-  font-size: clamp(17px, 4.4vw, 22px);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--ink-secondary);
+  font-size: clamp(18px, 4.6vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
 }
 
 .hero-lead {
-  margin-top: 22px;
-  max-width: 26em;
-  font-size: 16px;
+  margin-top: 14px;
+  max-width: 38em;
+  font-size: 15.5px;
   line-height: 1.85;
   color: var(--ink-secondary);
 }
 
 .hero-actions {
-  margin-top: 30px;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
