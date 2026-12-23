@@ -1,45 +1,47 @@
-/* 《第一场》视觉系统：护照墨蓝 + 朱砂印章 + 节目单纸
-   - 墨蓝 = 护照封皮与签证墨水，用于文字、按钮、深色金属板
-   - 朱砂 = 只留给“印章”与少量关键状态，不做装饰
-   - 纸色偏中性冷白，像音乐厅节目单的哑光铜版纸 */
+/* 《第一场》视觉系统：朱砂红 + 温润宣纸白 + 炭墨黑
+   依据 ui-ux-pro-max (Editorial Grid + Exaggerated Minimalism) 原则：
+   - 宣纸暖白打底，极高可读性与留白呼吸感
+   - 朱砂红作为唯一主品牌色，承载主按钮、激活态、印章与红丝绒护照封皮
+   - 炭墨黑承载文字与排版骨骼，克制锐利、零廉价塑料感 */
 :root {
-  --bg-paper: #F2F1EC;
-  --bg-card: #FAF9F6;
-  --bg-subtle: #E7E6E0;
-  --bg-chrome: rgba(250, 249, 246, 0.82);
+  --bg-paper: #F7F4EE;
+  --bg-card: #FCFBF8;
+  --bg-subtle: #EEE9E0;
+  --bg-chrome: rgba(252, 251, 248, 0.86);
 
-  --ink-primary: #18213A;
-  --ink-secondary: #454B5F;
-  --ink-muted: #7E818D;
-  --ink-on-dark: #ECE6D5;
+  --ink-primary: #1B1816;
+  --ink-secondary: #4D4742;
+  --ink-muted: #7F776F;
+  --ink-on-dark: #F3ECE0;
 
-  --plate: #111A2E;
-  --plate-2: #1A2440;
-  --sand: #ECE6D5;
+  --plate: #1B1614;
+  --plate-2: #28201D;
+  --sand: #F0E4D0;
 
-  --seal-red: #B03A24;
-  --seal-red-hover: #8F2E1C;
-  --seal-red-soft: rgba(176, 58, 36, 0.07);
-  --seal-red-border: rgba(176, 58, 36, 0.32);
-  --olive-accent: #3E5A47;
+  --seal-red: #A62B1F;
+  --seal-red-hover: #872016;
+  --seal-red-deep: #6E1A12;
+  --seal-red-soft: rgba(166, 43, 31, 0.075);
+  --seal-red-border: rgba(166, 43, 31, 0.30);
+  --olive-accent: #3C5944;
 
-  --line: rgba(24, 33, 58, 0.12);
-  --line-strong: rgba(24, 33, 58, 0.24);
-  --line-ink: #18213A;
+  --line: rgba(27, 24, 22, 0.11);
+  --line-strong: rgba(27, 24, 22, 0.22);
+  --line-ink: #1B1816;
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --shadow-card: none;
-  --shadow-pill: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 28px rgba(24, 33, 58, 0.08);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(27, 24, 22, 0.03);
+  --shadow-pill: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 8px 26px rgba(27, 24, 22, 0.08);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-apple: var(--ease-editorial);
 
   --w-read: 720px;
-  --w-wide: 1140px;
+  --w-wide: 1060px;
 
   --font-pixel: "Silkscreen", "Fusion Pixel 12px Monospaced zh_hans", "Zpix", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", "Source Han Serif", serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", "Source Han Serif", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
@@ -62,9 +64,9 @@ html, body {
 
 body.sidebar-locked { overflow: hidden; }
 
-::selection { background: rgba(24, 33, 58, 0.14); }
+::selection { background: rgba(166, 43, 31, 0.16); color: var(--ink-primary); }
 
-/* 纸张颗粒（极轻，只为去掉屏幕的“塑料平滑感”） */
+/* 极细微宣纸肌理（哑光精印感，不刺眼） */
 .paper-filter-defs {
   position: fixed;
   width: 0;
@@ -77,9 +79,9 @@ body.sidebar-locked { overflow: hidden; }
   z-index: 60;
   pointer-events: none;
   filter: url(#archival-grain);
-  background: #18213A;
+  background: #231C18;
   mix-blend-mode: multiply;
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .app-shell {
@@ -87,10 +89,12 @@ body.sidebar-locked { overflow: hidden; }
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg-paper);
+  background:
+    radial-gradient(900px 420px at 85% -4%, rgba(166, 43, 31, 0.055), transparent 70%),
+    var(--bg-paper);
 }
 
-/* ---------- 顶部胶囊导航 ---------- */
+/* ---------- 顶部悬浮胶囊导航（朱砂红激活态） ---------- */
 .pill-nav-wrap {
   position: sticky;
   top: 0;
@@ -112,9 +116,9 @@ body.sidebar-locked { overflow: hidden; }
   padding: 5px 5px 5px 8px;
   border-radius: 999px;
   background: var(--bg-chrome);
-  backdrop-filter: saturate(150%) blur(20px);
-  -webkit-backdrop-filter: saturate(150%) blur(20px);
-  border: 1px solid var(--line);
+  backdrop-filter: saturate(160%) blur(20px);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  border: 1px solid rgba(166, 43, 31, 0.14);
   box-shadow: var(--shadow-pill);
 }
 
@@ -133,7 +137,7 @@ body.sidebar-locked { overflow: hidden; }
   height: 26px;
   border-radius: 50%;
   background: var(--seal-red);
-  color: #FBF6EC;
+  color: #FCFBF8;
   font-family: var(--font-serif);
   font-size: 13px;
   font-weight: 700;
@@ -166,18 +170,18 @@ body.sidebar-locked { overflow: hidden; }
   color: var(--ink-secondary);
   font-size: 13px;
   font-weight: 500;
-  transition: background-color 0.18s var(--ease-editorial), color 0.18s var(--ease-editorial);
+  transition: background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
   white-space: nowrap;
 }
 
 .pill-nav-links a:hover {
-  color: var(--ink-primary);
-  background: rgba(24, 33, 58, 0.05);
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
 }
 
 .pill-nav-links a.active {
-  background: var(--ink-primary);
-  color: var(--bg-card);
+  background: var(--seal-red);
+  color: #FCFBF8;
 }
 
 .pill-nav-links .nav-k { display: none; }
@@ -226,7 +230,7 @@ body.sidebar-locked { overflow: hidden; }
   width: 100%;
   max-width: var(--w-read);
   margin: 0 auto;
-  padding: 28px 20px 72px;
+  padding: 28px 20px 64px;
 }
 
 body[data-view="home"] .app-main,
@@ -252,14 +256,14 @@ body[data-view="routes"] .app-footer {
 }
 .app-footer .footer-note { margin-top: 2px; font-size: 11.5px; }
 
-/* ---------- 按钮与容器 ---------- */
+/* ---------- 按钮与容器（朱砂红主色） ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 10px 22px;
+  padding: 10px 24px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -270,26 +274,29 @@ body[data-view="routes"] .app-footer {
   letter-spacing: 0.02em;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.18s var(--ease-editorial), color 0.18s var(--ease-editorial), border-color 0.18s ease;
+  transition: background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial), border-color 0.2s ease, transform 0.14s ease;
 }
 .btn:hover {
-  border-color: var(--ink-primary);
-  background: rgba(24, 33, 58, 0.04);
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
 }
+.btn:active { transform: translateY(1px); }
 .btn:focus-visible {
   outline: 2px solid var(--seal-red);
   outline-offset: 3px;
 }
 
 .btn-primary {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--bg-card);
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+  color: #FCFBF8;
+  box-shadow: 0 6px 18px -6px rgba(166, 43, 31, 0.45);
 }
 .btn-primary:hover {
-  background: #0E1528;
-  border-color: #0E1528;
-  color: #fff;
+  background: var(--seal-red-hover);
+  border-color: var(--seal-red-hover);
+  color: #FFFFFF;
 }
 
 .btn-ghost {
@@ -298,6 +305,7 @@ body[data-view="routes"] .app-footer {
 }
 .btn-ghost:hover {
   background: var(--bg-subtle);
+  border-color: var(--line-strong);
   color: var(--ink-primary);
 }
 
@@ -306,6 +314,7 @@ body[data-view="routes"] .app-footer {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   padding: 24px;
 }
 

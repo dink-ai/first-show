@@ -2,9 +2,9 @@
 
 :where(.learn-view, .audio-player) {
   --learning-paper: var(--bg-card);
-  --learning-rule: rgba(24, 33, 58, 0.12);
-  --learning-wash: #EDECE6;
-  --learning-success: #E9EFEA;
+  --learning-rule: rgba(27, 24, 22, 0.12);
+  --learning-wash: #F2ECE3;
+  --learning-success: #EBF1EC;
 }
 
 .learn-view {
@@ -45,9 +45,9 @@
 .task-card__eyebrow,
 .audio-player__eyebrow,
 .learning-kicker {
-  color: var(--ink-muted);
+  color: var(--seal-red);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .learn-hero h1,
@@ -94,7 +94,7 @@
   content: '';
 }
 
-.learning-progress__step.is-complete::after { background: var(--ink-primary); }
+.learning-progress__step.is-complete::after { background: var(--seal-red-border); }
 
 .learning-progress__marker {
   display: grid;
@@ -108,22 +108,22 @@
 }
 
 .learning-progress__step.is-complete .learning-progress__marker {
-  border-color: var(--ink-primary);
-  background: var(--ink-primary);
+  border-color: var(--seal-red);
+  background: var(--seal-red);
   color: var(--bg-card);
 }
 
 .learning-progress__step[aria-current] {
-  color: var(--ink-primary);
+  color: var(--seal-red);
   font-weight: 700;
 }
 
 .learning-progress__step[aria-current] .learning-progress__marker {
   z-index: 1;
-  border-color: var(--ink-primary);
+  border-color: var(--seal-red);
   background: var(--bg-card);
-  color: var(--ink-primary);
-  outline: 1px solid var(--ink-primary);
+  color: var(--seal-red);
+  outline: 1px solid var(--seal-red-border);
   outline-offset: 2px;
 }
 
@@ -153,7 +153,7 @@
   display: grid;
   gap: 8px;
   padding: 12px 14px;
-  border-inline-start: 2px solid var(--ink-primary);
+  border-inline-start: 2.5px solid var(--seal-red);
   background: var(--learning-wash);
 }
 
@@ -277,12 +277,12 @@
 .option-label input {
   flex: none;
   margin-top: 4px;
-  accent-color: var(--ink-primary);
+  accent-color: var(--seal-red);
 }
 
 .option-label:has(input:checked) {
-  border-color: var(--ink-primary);
-  background: rgba(24, 33, 58, 0.05);
+  border-color: var(--seal-red);
+  background: var(--seal-red-soft);
   color: var(--ink-primary);
 }
 
@@ -594,7 +594,7 @@
 .score-summary__track { display: flex; gap: 3px; }
 .score-summary__track span { flex: 1; height: 8px; border-radius: 2px; background: var(--bg-subtle); }
 .score-summary__row--pre .is-earned { background: var(--ink-muted); }
-.score-summary__row--post .is-earned { background: var(--ink-primary); }
+.score-summary__row--post .is-earned { background: var(--seal-red); }
 
 @media (prefers-reduced-motion: reduce) {
   .audio-player__wave span,

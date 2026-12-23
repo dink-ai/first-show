@@ -27,11 +27,12 @@ const OVERLAY_CSS = `
 .fs-welcome-card {
   width: 100%;
   max-width: 380px;
-  background: var(--bg-card, #FFFFFF);
-  border: 1px solid var(--line, rgba(24, 33, 58, 0.1));
+  background: var(--bg-card, #FCFBF8);
+  border: 1px solid var(--line, rgba(27, 24, 22, 0.1));
+  border-top: 3px solid var(--seal-red, #A62B1F);
   border-radius: 18px;
   padding: 26px 24px 20px;
-  box-shadow: 0 18px 48px rgba(24, 33, 58, 0.18);
+  box-shadow: 0 18px 48px rgba(27, 24, 22, 0.18);
   text-align: center;
   transform: translateY(8px) scale(0.985);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,7 +73,7 @@ const OVERLAY_CSS = `
   min-height: 46px;
   border: 0;
   border-radius: 999px;
-  background: var(--ink-primary, #18213A);
+  background: var(--seal-red, #A62B1F);
   color: #FFFFFF;
   font-size: 15px;
   font-weight: 600;
@@ -81,11 +82,11 @@ const OVERLAY_CSS = `
   transition: background-color 0.15s ease, transform 0.12s ease;
 }
 .fs-welcome-primary:hover {
-  background: #0E1528;
+  background: var(--seal-red-hover, #872016);
 }
 .fs-welcome-primary:focus { outline: none; }
 .fs-welcome-primary:focus-visible {
-  outline: 2px solid var(--ink-primary, #18213A);
+  outline: 2px solid var(--seal-red, #A62B1F);
   outline-offset: 3px;
 }
 .fs-welcome-primary:active {
