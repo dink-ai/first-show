@@ -168,13 +168,11 @@
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    column-gap: 64px;
-    row-gap: 48px;
-    align-items: center;
-    padding-top: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+    padding-top: 44px;
   }
-  .hero-lead { font-size: 17px; }
+  .hero-lead { max-width: 34em; font-size: 17px; }
   .mrz { font-size: 13px; }
 }
 

@@ -1,7 +1,7 @@
 /* Owned by Claude (feat-ui-passport) */
 import { store } from '../state/store.js';
 import { ROUTES } from '../data/routes.js';
-import { mountPassport3D, createConcertStage3D } from '../components/scene3d.js';
+import { createConcertStage3D } from '../components/scene3d.js';
 
 const NUMERALS = ['一', '二', '三', '四'];
 
@@ -74,7 +74,6 @@ export function renderHomeView(container, navigate) {
           </div>
           <p class="hero-note">约 3 分钟 · 匿名 · 无需登录</p>
         </div>
-        <div class="hero-plate" id="passport-3d-host"></div>
         ${mrz(stamped, ROUTES.length)}
       </section>
 
@@ -135,11 +134,6 @@ export function renderHomeView(container, navigate) {
     </div>
   `;
 
-  mountPassport3D(container.querySelector('#passport-3d-host'), {
-    stampedCount: stamped,
-    totalRoutes: ROUTES.length,
-    onOpenPassport: () => navigate('#passport'),
-  });
   container.querySelector('#home-stage-3d-host')?.append(
     createConcertStage3D({
       initialSection: 'strings',
