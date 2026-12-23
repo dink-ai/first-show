@@ -9,8 +9,8 @@ const STAGE_SECTIONS = [
     id: 'conductor',
     label: '指挥台',
     en: 'CONDUCTOR',
-    color: '#C94A38',
-    fill: 'rgba(201, 74, 56, 0.24)',
+    color: '#ECE6D5',
+    fill: 'rgba(236, 230, 213, 0.16)',
     tip: '位于舞台正中前方，用手势和呼吸统一全团速度、力度与声部进入时机。',
     rInner: 0,
     rOuter: 0.4,
@@ -22,8 +22,8 @@ const STAGE_SECTIONS = [
     id: 'strings',
     label: '弦乐',
     en: 'STRINGS',
-    color: '#D8C7A8',
-    fill: 'rgba(216, 199, 168, 0.22)',
+    color: '#ECE6D5',
+    fill: 'rgba(236, 230, 213, 0.16)',
     tip: '坐在舞台最前排半圆（小提琴、中提琴、大提琴、低音提琴），常负责主旋律与连绵温暖的底色。',
     rInner: 0.62,
     rOuter: 1.32,
@@ -35,8 +35,8 @@ const STAGE_SECTIONS = [
     id: 'woodwinds',
     label: '木管',
     en: 'WOODWINDS',
-    color: '#9EB5A2',
-    fill: 'rgba(158, 181, 162, 0.24)',
+    color: '#ECE6D5',
+    fill: 'rgba(236, 230, 213, 0.16)',
     tip: '位于舞台中区台阶（长笛、双簧管、单簧管、巴松），音色灵动清澈，像在乐队里讲故事的人物声线。',
     rInner: 1.4,
     rOuter: 1.98,
@@ -48,8 +48,8 @@ const STAGE_SECTIONS = [
     id: 'brass',
     label: '铜管',
     en: 'BRASS',
-    color: '#C7A36B',
-    fill: 'rgba(199, 163, 107, 0.26)',
+    color: '#ECE6D5',
+    fill: 'rgba(236, 230, 213, 0.16)',
     tip: '位于中后排高台（圆号、小号、长号、大号），音色明亮辉煌，负责高潮推进与宏大轮廓。',
     rInner: 2.04,
     rOuter: 2.55,
@@ -61,8 +61,8 @@ const STAGE_SECTIONS = [
     id: 'percussion',
     label: '打击乐',
     en: 'PERCUSSION',
-    color: '#B8624D',
-    fill: 'rgba(184, 98, 77, 0.26)',
+    color: '#ECE6D5',
+    fill: 'rgba(236, 230, 213, 0.16)',
     tip: '位于舞台最后排最高处（定音鼓、大鼓、钹等），稳稳托住节奏重心与戏剧性爆发。',
     rInner: 2.6,
     rOuter: 3.02,
@@ -73,9 +73,9 @@ const STAGE_SECTIONS = [
 ];
 
 const CHLADNI_MODES = [
-  { id: 'strings', label: 'A4 · 弦乐', m: 3.0, n: 5.0, freq: '440 Hz' },
-  { id: 'wood', label: 'D5 · 木管', m: 4.0, n: 7.0, freq: '587 Hz' },
-  { id: 'symphony', label: 'G4 · 合奏', m: 5.0, n: 8.0, freq: '392 Hz' },
+  { id: 'strings', label: '低音 G3', m: 2.0, n: 5.0, freq: '196 Hz' },
+  { id: 'wood', label: '中音 A4', m: 3.0, n: 7.0, freq: '440 Hz' },
+  { id: 'symphony', label: '高音 E5', m: 5.0, n: 9.0, freq: '659 Hz' },
 ];
 
 function prefersReducedMotion() {
@@ -107,46 +107,48 @@ float hash(vec2 p) {
   return fract(p.x * p.y);
 }
 
-float chladni(vec2 p, float m, float n, float phase) {
-  float a = cos(n * 3.14159 * p.x + phase * 0.25) * cos(m * 3.14159 * p.y);
-  float b = cos(m * 3.14159 * p.x) * cos(n * 3.14159 * p.y - phase * 0.2);
+float chladni(vec2 p, float m, float n) {
+  float a = cos(n * 3.14159 * p.x) * cos(m * 3.14159 * p.y);
+  float b = cos(m * 3.14159 * p.x) * cos(n * 3.14159 * p.y);
   return a - b;
 }
 
+// 真实克拉尼实验：深色金属振动板 + 细沙聚集在不振动的节线上
 void main() {
   vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
-  vec2 p = (v_uv - 0.5) * aspect * 1.12;
-  vec2 mpos = (u_mouse - 0.5) * aspect * 1.12;
+  vec2 p = (v_uv - 0.5) * aspect;
+  vec2 mpos = (u_mouse - 0.5) * aspect;
 
-  // 鼠标/触控产生的微妙声波位移（克制有机，不眩晕）
+  // 指针处的轻微扰动：沙粒被推开再落回
   float d = length(p - mpos);
-  float ripple = sin(d * 18.0 - u_time * 2.2) * exp(-d * 3.2) * 0.14;
+  float push = exp(-d * d * 60.0) * (0.55 + 0.45 * sin(u_time * 3.0));
 
-  float field = chladni(p + vec2(ripple * 0.18), u_m, u_n, u_time * 0.35) + ripple * 1.15;
+  float field = chladni(p, u_m, u_n);
+  float node = abs(field) + push * 0.35;
 
-  // 锐利印刷等高线（多级细线 + 朱砂主节线）
-  float primaryNode = smoothstep(0.065, 0.012, abs(field));
-  float contour = smoothstep(0.055, 0.014, abs(fract(field * 3.2) - 0.5) / 3.2);
-  float softTone = smoothstep(-0.9, 0.9, field);
+  // 每个像素一粒“沙”：越靠近节线，出现概率越高
+  vec2 cell = floor(gl_FragCoord.xy);
+  float g = hash(cell);
+  float g2 = hash(cell + 17.31);
+  float density = smoothstep(0.26, 0.0, node);
+  float sand = step(1.0 - density * 0.92 - 0.012, g);
+  float bright = 0.62 + 0.38 * g2;
 
-  // 宣纸微粒噪点
-  float grain = (hash(gl_FragCoord.xy + fract(u_time * 0.001)) - 0.5) * 0.035;
+  // 金属板：深藏青，带极轻的拉丝与中心高光
+  float r = length((v_uv - 0.5) * aspect);
+  vec3 plateDark  = vec3(0.055, 0.075, 0.125);
+  vec3 plateLight = vec3(0.105, 0.135, 0.205);
+  float brushed = (hash(vec2(floor(gl_FragCoord.y * 0.5), 3.7)) - 0.5) * 0.018;
+  vec3 col = mix(plateLight, plateDark, smoothstep(0.0, 0.85, r)) + brushed;
 
-  // 哑光暖宣纸基底
-  vec3 paperLight = vec3(0.961, 0.953, 0.933);
-  vec3 paperShade = vec3(0.914, 0.896, 0.859);
-  vec3 ink        = vec3(0.095, 0.090, 0.085);
-  vec3 vermilion  = vec3(0.620, 0.184, 0.129);
+  vec3 sandCol = vec3(0.925, 0.900, 0.835);
+  col = mix(col, sandCol * bright, sand);
 
-  vec3 col = mix(paperShade, paperLight, softTone) + grain;
-  // 细炭墨等高线
-  col = mix(col, ink, contour * 0.24);
-  // 朱砂声学节线（主共振线）
-  col = mix(col, vermilion, primaryNode * 0.78);
-
-  // 极柔和画幅边缘暗角（纸版压痕感）
-  float vig = smoothstep(1.25, 0.35, length((v_uv - 0.5) * vec2(1.15, 1.35)));
-  col *= mix(0.94, 1.0, vig);
+  // 中心固定螺栓（真实实验中板子固定在中心）
+  float bolt = smoothstep(0.022, 0.018, r);
+  float boltRing = smoothstep(0.03, 0.026, r) - bolt;
+  col = mix(col, vec3(0.30, 0.31, 0.33), boltRing * 0.9);
+  col = mix(col, vec3(0.16, 0.17, 0.19), bolt);
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -162,31 +164,16 @@ export function mountPassport3D(hostEl, { stampedCount = 0, totalRoutes = 3, onO
 
   hostEl.innerHTML = `
     <figure class="acoustic-plate">
-      <div class="acoustic-plate-head">
-        <span>ACOUSTIC PLATE // CHLADNI RESONANCE</span>
-        <strong data-ac-freq>${activeMode.freq}</strong>
-      </div>
       <div class="acoustic-viewport" data-ac-vp>
-        <canvas class="acoustic-canvas" data-ac-canvas></canvas>
-        <div class="acoustic-overlay">
-          <div class="acoustic-meta-top">
-            <span>FIG. 01 · SOUND ON PAPER</span>
-            <span>WEBGL SHADER</span>
-          </div>
-          <div class="acoustic-meta-bottom">
-            <span class="acoustic-caption">移动指针，观察声音在纸面上形成的共振节线</span>
-            <button class="acoustic-stamp-strip" type="button" data-ac-passport>
-              PASSPORT ${stampedCount}/${totalRoutes} →
-            </button>
-          </div>
-        </div>
+        <canvas class="acoustic-canvas" data-ac-canvas aria-hidden="true"></canvas>
+        <span class="acoustic-freq" data-ac-freq>${activeMode.freq}</span>
       </div>
       <figcaption class="acoustic-plate-foot">
-        <span>切换声部频率模态</span>
-        <div class="acoustic-mode-btns" role="tablist" aria-label="声学频率模态">
+        <p>声音让金属板振动，细沙落在不动的节线上。换一个音高，图形就会改变。</p>
+        <div class="acoustic-mode-btns" role="group" aria-label="切换音高">
           ${CHLADNI_MODES.map(
             (m, i) =>
-              `<button class="acoustic-mode-btn${i === 0 ? ' is-active' : ''}" type="button" data-mode="${m.id}">${m.label}</button>`
+              `<button class="acoustic-mode-btn${i === 0 ? ' is-active' : ''}" type="button" data-mode="${m.id}" aria-pressed="${i === 0}">${m.label}</button>`
           ).join('')}
         </div>
       </figcaption>
@@ -218,7 +205,10 @@ export function mountPassport3D(hostEl, { stampedCount = 0, totalRoutes = 3, onO
       targetM = found.m;
       targetN = found.n;
       if (freqEl) freqEl.textContent = found.freq;
-      modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      modeBtns.forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
     });
   });
 
@@ -324,9 +314,9 @@ function drawAcoustic2DFallback(canvas, vp) {
   const h = Math.max(200, Math.round(r.height));
   canvas.width = w;
   canvas.height = h;
-  ctx.fillStyle = '#F2EEE5';
+  ctx.fillStyle = '#141C30';
   ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(158, 47, 33, 0.55)';
+  ctx.strokeStyle = 'rgba(236, 230, 213, 0.6)';
   ctx.lineWidth = 1;
   for (let i = 1; i <= 7; i++) {
     ctx.beginPath();
@@ -346,12 +336,11 @@ export function createConcertStage3D({ initialSection = 'strings', title = '3D �
   card.innerHTML = `
     <div class="stage3d-head">
       <h3>${title}</h3>
-      <span>DRAG TO ORBIT · 3D STAGE</span>
+      <span>拖动可旋转</span>
     </div>
     <div class="stage3d-viewport" data-s3d-vp>
       <canvas class="stage3d-canvas" data-s3d-canvas></canvas>
-      <span class="stage3d-badge">SECTION MAP // 1:200</span>
-      <button class="stage3d-reset" type="button" data-s3d-reset>RESET</button>
+      <button class="stage3d-reset" type="button" data-s3d-reset>复位视角</button>
     </div>
     <div class="stage3d-chips" role="tablist" aria-label="舞台声部">
       ${STAGE_SECTIONS.map(
@@ -381,7 +370,7 @@ export function createConcertStage3D({ initialSection = 'strings', title = '3D �
 
   const updateInfo = () => {
     const sec = STAGE_SECTIONS.find((s) => s.id === activeId) || STAGE_SECTIONS[1];
-    infoEl.innerHTML = `<strong>${sec.label}（${sec.en}）：</strong>${sec.tip}`;
+    infoEl.innerHTML = `<strong>${sec.label}</strong>${sec.tip}`;
     chips.forEach((c) => c.classList.toggle('is-active', c.dataset.sec === activeId));
   };
   updateInfo();
@@ -521,7 +510,7 @@ export function createConcertStage3D({ initialSection = 'strings', title = '3D �
       topPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
       for (let i = basePts.length - 1; i >= 0; i--) ctx.lineTo(basePts[i].sx, basePts[i].sy);
       ctx.closePath();
-      ctx.fillStyle = isActive ? 'rgba(158, 47, 33, 0.24)' : 'rgba(244, 240, 231, 0.04)';
+      ctx.fillStyle = isActive ? 'rgba(236, 230, 213, 0.12)' : 'rgba(244, 240, 231, 0.03)';
       ctx.fill();
 
       // 顶面线框与克制填色

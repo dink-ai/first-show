@@ -19,25 +19,25 @@ const MODAL_CSS = `
   justify-content: center;
   gap: 6px;
   min-height: 34px;
-  padding: 5px 12px;
-  border-radius: 3px;
+  padding: 5px 14px;
+  border-radius: 999px;
   border: 1px solid var(--line, #D8CFC2);
-  background: var(--bg-card, #FCFAF6);
+  background: transparent;
   color: var(--ink-secondary, #4D4841);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
 .fs-compliance-trigger:hover {
-  color: var(--seal-red, #9E3A2B);
-  border-color: var(--seal-red-border, rgba(158, 58, 43, 0.28));
-  background: var(--seal-red-soft, rgba(158, 58, 43, 0.10));
+  color: var(--ink-primary, #18213A);
+  border-color: var(--ink-primary, #18213A);
+  background: transparent;
 }
 .fs-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(31, 29, 26, 0.48);
+  background: rgba(24, 33, 58, 0.48);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
@@ -62,11 +62,11 @@ const MODAL_CSS = `
   max-height: 86dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg-paper, #FAF6F0);
-  color: var(--ink-primary, #1F1D1A);
-  border: 1px solid var(--line, #E5DCD0);
+  background: var(--bg-paper, #FAF9F6);
+  color: var(--ink-primary, #18213A);
+  border: 1px solid var(--line, #DCDBD4);
   border-radius: var(--radius-lg, 20px);
-  box-shadow: 0 18px 48px rgba(31, 29, 26, 0.20);
+  box-shadow: 0 18px 48px rgba(24, 33, 58, 0.20);
   overflow: hidden;
   transform: translateY(14px);
   transition: transform 0.22s ease;
@@ -80,21 +80,21 @@ const MODAL_CSS = `
   justify-content: space-between;
   gap: 12px;
   padding: 16px 18px 12px;
-  background: var(--bg-card, #FFFDF9);
-  border-bottom: 1px solid var(--line, #E5DCD0);
+  background: var(--bg-card, #FAF9F6);
+  border-bottom: 1px solid var(--line, #DCDBD4);
 }
 .fs-modal-kicker {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--seal-red, #9E3A2B);
+  color: var(--seal-red, #B03A24);
   margin-bottom: 2px;
 }
 .fs-modal-title {
   font-family: var(--font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
   font-size: 18px;
   line-height: 1.3;
-  color: var(--ink-primary, #1F1D1A);
+  color: var(--ink-primary, #18213A);
 }
 .fs-modal-close {
   flex-shrink: 0;
@@ -104,39 +104,39 @@ const MODAL_CSS = `
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--ink-secondary, #5A554E);
+  color: var(--ink-secondary, #454B5F);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 .fs-modal-close:hover {
-  background: var(--bg-subtle, #F2EBE0);
-  color: var(--ink-primary, #1F1D1A);
+  background: var(--bg-subtle, #EDECE6);
+  color: var(--ink-primary, #18213A);
 }
 .fs-modal-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   padding: 10px 14px;
-  background: var(--bg-card, #FFFDF9);
-  border-bottom: 1px solid var(--line, #E5DCD0);
+  background: var(--bg-card, #FAF9F6);
+  border-bottom: 1px solid var(--line, #DCDBD4);
 }
 .fs-modal-tab {
   min-height: 44px;
   padding: 6px 4px;
   border-radius: 10px;
-  border: 1px solid var(--line, #E5DCD0);
-  background: var(--bg-paper, #FAF6F0);
-  color: var(--ink-secondary, #5A554E);
+  border: 1px solid var(--line, #DCDBD4);
+  background: var(--bg-paper, #FAF9F6);
+  color: var(--ink-secondary, #454B5F);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 .fs-modal-tab[aria-selected="true"] {
-  background: var(--seal-red, #9E3A2B);
-  border-color: var(--seal-red, #9E3A2B);
-  color: #FFFDF9;
+  background: var(--seal-red, #B03A24);
+  border-color: var(--seal-red, #B03A24);
+  color: #FAF9F6;
 }
 .fs-modal-body {
   flex: 1;
@@ -144,14 +144,14 @@ const MODAL_CSS = `
   padding: 16px 18px 20px;
   font-size: 13.5px;
   line-height: 1.68;
-  color: var(--ink-secondary, #5A554E);
+  color: var(--ink-secondary, #454B5F);
 }
 .fs-modal-panel[hidden] {
   display: none;
 }
 .fs-modal-card {
-  background: var(--bg-card, #FFFDF9);
-  border: 1px solid var(--line, #E5DCD0);
+  background: var(--bg-card, #FAF9F6);
+  border: 1px solid var(--line, #DCDBD4);
   border-radius: var(--radius-md, 14px);
   padding: 14px;
   margin-bottom: 12px;
@@ -159,7 +159,7 @@ const MODAL_CSS = `
 .fs-modal-card h4 {
   font-family: var(--font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
   font-size: 15px;
-  color: var(--ink-primary, #1F1D1A);
+  color: var(--ink-primary, #18213A);
   margin-bottom: 6px;
 }
 .fs-modal-list {
@@ -176,7 +176,7 @@ const MODAL_CSS = `
   margin-top: 10px;
 }
 .fs-modal-metric {
-  background: var(--bg-subtle, #F2EBE0);
+  background: var(--bg-subtle, #EDECE6);
   border-radius: 10px;
   padding: 10px 8px;
   text-align: center;
@@ -185,11 +185,11 @@ const MODAL_CSS = `
   display: block;
   font-family: var(--font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
   font-size: 16px;
-  color: var(--seal-red, #9E3A2B);
+  color: var(--seal-red, #B03A24);
 }
 .fs-modal-metric span {
   font-size: 11px;
-  color: var(--ink-muted, #8A8378);
+  color: var(--ink-muted, #7E818D);
 }
 .fs-modal-actions {
   display: flex;
@@ -203,8 +203,8 @@ const MODAL_CSS = `
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--seal-red-soft, rgba(158, 58, 43, 0.10));
-  color: var(--seal-red, #9E3A2B);
+  background: var(--seal-red-soft, rgba(176, 58, 36, 0.10));
+  color: var(--seal-red, #B03A24);
   margin-bottom: 8px;
 }
 .fs-modal-status {
@@ -496,7 +496,7 @@ function mountFooterTrigger(options = {}) {
   btn.type = 'button';
   btn.className = 'fs-compliance-trigger';
   btn.dataset.openCompliance = 'evidence';
-  btn.textContent = options.triggerLabel || '项目说明 · 育人证据 / AI声明 / 版权 / 隐私';
+  btn.textContent = options.triggerLabel || '项目说明：育人证据、AI 声明、版权与隐私';
   container.appendChild(btn);
   return btn;
 }

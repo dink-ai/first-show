@@ -3,26 +3,31 @@ import { store } from '../state/store.js';
 import { ROUTES } from '../data/routes.js';
 import { mountPassport3D, createConcertStage3D } from '../components/scene3d.js';
 
-const LOOP = [
-  ['测', '兴趣画像'],
-  ['路', '校园路线'],
-  ['学', '3分钟导览'],
-  ['练', '微测验'],
-  ['证', '学习护照'],
+const NUMERALS = ['一', '二', '三', '四'];
+
+const STEPS = [
+  ['测', '12 题观演困惑调查'],
+  ['路', '匹配一条路径'],
+  ['学', '跟音频听 3 段'],
+  ['练', '听后小练习'],
+  ['证', '盖章，看前后变化'],
 ];
 
-function sealMark() {
-  return `
-    <svg class="cover-seal" viewBox="0 0 100 100" role="img" aria-label="美育护照朱砂印章" xmlns="http://www.w3.org/2000/svg">
-      <rect x="5" y="5" width="90" height="90" rx="10" fill="none" stroke="#9E3A2B" stroke-width="5"/>
-      <rect x="12" y="12" width="76" height="76" rx="6" fill="none" stroke="#9E3A2B" stroke-width="1.5"/>
-      <g fill="#9E3A2B" font-family="'Songti SC','Noto Serif SC','STSong',serif" font-weight="700" font-size="30" text-anchor="middle">
-        <text x="66" y="47">美</text>
-        <text x="66" y="79">育</text>
-        <text x="34" y="47">护</text>
-        <text x="34" y="79">照</text>
-      </g>
-    </svg>`;
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function splitTitle(title) {
+  const [main, sub] = String(title).split('——');
+  return { main: main || title, sub: sub || '' };
+}
+
+/** 护照资料页底部的机读码（MRZ）——像素字体在这里有真实出处 */
+function mrz(stamped, total) {
+  const pad = (s, n) => (s + '<'.repeat(n)).slice(0, n);
+  const l1 = pad('P<CHN<FIRST<SHOW<<CAMPUS<ART<PASSPORT', 44);
+  const l2 = pad(`2026<<ROUTES<${total}<<STAMPS<${stamped}<<NO<LOGIN<NO<ADS`, 44);
+  return `<div class="mrz" aria-hidden="true"><span>${esc(l1)}</span><span>${esc(l2)}</span></div>`;
 }
 
 export function renderHomeView(container, navigate) {
@@ -34,83 +39,97 @@ export function renderHomeView(container, navigate) {
     0
   );
   const hasProgress = Boolean(profile) || stamped > 0 || doneTasks > 0;
-  const today = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+  const recId = profile?.recommendedRouteId || null;
+
+  const programme = ROUTES.map((r, i) => {
+    const { main, sub } = splitTitle(r.title);
+    const done = Object.keys(state.completedTasks?.[r.id] || {}).length;
+    const total = r.tasks?.length || 3;
+    const stamp = state.stamps?.[r.id];
+    const status = stamp ? '已盖章' : done > 0 ? `已学 ${done}/${total}` : recId === r.id ? '为你推荐' : esc(r.duration);
+    return `
+      <li>
+        <a class="pg-row${stamp ? ' is-stamped' : ''}${recId === r.id ? ' is-rec' : ''}" href="#route/${esc(r.id)}">
+          <span class="pg-no">${NUMERALS[i] || i + 1}</span>
+          <span class="pg-body">
+            <span class="pg-title">${esc(main)}</span>
+            <span class="pg-sub">${esc(sub)}</span>
+          </span>
+          <span class="pg-leader" aria-hidden="true"></span>
+          <span class="pg-status">${status}</span>
+        </a>
+      </li>`;
+  }).join('');
 
   container.innerHTML = `
-    <div class="view">
-      <section class="cover" aria-labelledby="cover-title">
-        <div class="cover-masthead">
-          <span>FIRST SHOW // EDITION 2026</span>
-          <span>${today}</span>
-        </div>
-        <div class="cover-headline-row">
-          <div>
-            <span class="cover-pixel-tag">VOL.01 · CAMPUS ART PASSPORT</span>
-            <h1 class="cover-title" id="cover-title">第一场</h1>
-            <p class="cover-sub">大学生校园美育入门护照</p>
+    <div class="view home">
+      <section class="hero" aria-labelledby="cover-title">
+        <div class="hero-text">
+          <h1 class="hero-title" id="cover-title">第一场</h1>
+          <p class="hero-sub">大学生校园美育入门护照</p>
+          <p class="hero-lead">艺术鉴赏不再“高高在上”。通过一本电子护照，让每个人都能够拥有艺术鉴赏的能力。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重新做观演困惑调查' : '开始 12 题观演困惑调查'}</button>
+            <button class="btn" id="go-routes" type="button">先看 ${ROUTES.length} 条路径</button>
           </div>
-          ${sealMark()}
+          <p class="hero-note">约 3 分钟 · 匿名 · 无需登录</p>
         </div>
-        <p class="cover-lead">
-          艺术鉴赏不再“高高在上”，<br />
-          通过一本<b>电子护照</b>，让每个人都能够拥有<b>艺术鉴赏的能力</b>。
-        </p>
-        <div id="passport-3d-host"></div>
-        <div class="cover-actions">
-          <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重填观演困惑调查' : '开始 12 题观演困惑调查'}</button>
-          <button class="btn" id="go-routes" type="button">直接看 ${ROUTES.length} 条路线</button>
-        </div>
+        <div class="hero-plate" id="passport-3d-host"></div>
+        ${mrz(stamped, ROUTES.length)}
+      </section>
 
-        <section class="feature-strip" aria-label="产品特色">
-          <div class="feature-item">
-            <span class="feature-kicker">15 分钟入门</span>
-            <strong>听懂第一场演出</strong>
-            <p>不背枯燥乐理，把“听什么、何时鼓掌”拆成 3 个具体小任务。</p>
-          </div>
-          <div class="feature-item">
-            <span class="feature-kicker">3 分钟导览</span>
-            <strong>跟着时间戳听声部</strong>
-            <p>配示范音频与逐段听赏提示，第一次进音乐厅也能听出层次。</p>
-          </div>
-          <div class="feature-item">
-            <span class="feature-kicker">前后测印证</span>
-            <strong>成长看得见可盖章</strong>
-            <p>5 题前后测对比变化，完成路线解锁朱砂印章与成长护照。</p>
-          </div>
-        </section>
+      <section class="programme" aria-labelledby="programme-title">
+        <header class="block-head">
+          <h2 id="programme-title">节目单</h2>
+          <p>三条路径由浅入深，每条约 15 分钟。可以从任意一条开始。</p>
+        </header>
+        <ol class="pg-list">${programme}</ol>
+      </section>
+
+      <section class="feature-strip" aria-label="这本护照能做什么">
+        <div class="feature-item">
+          <strong>听懂第一场演出</strong>
+          <p>不背乐理。把“听什么、何时鼓掌”拆成 3 个具体的小任务。</p>
+        </div>
+        <div class="feature-item">
+          <strong>跟着时间点听声部</strong>
+          <p>每段示范音频都标好听点，点一下就跳到那一秒。</p>
+        </div>
+        <div class="feature-item">
+          <strong>成长看得见</strong>
+          <p>出发前和学完后各答一次同样的 5 题，完成路径就盖上朱砂印章。</p>
+        </div>
       </section>
 
       ${
         hasProgress
           ? `
-      <section class="card home-status" aria-label="我的进度">
-        <div class="section-title"><h2>我的进度</h2><small>默认仅存本机 · 可自愿同步</small></div>
-        <div class="stat-row">
-          <div class="stat"><strong>${profile ? 1 : 0}</strong><span>兴趣画像</span></div>
-          <div class="stat"><strong>${doneTasks}</strong><span>已完成任务</span></div>
-          <div class="stat"><strong>${stamped}/${ROUTES.length}</strong><span>已盖印章</span></div>
-        </div>
-        <button class="btn btn-seal-outline btn-block" id="go-passport" type="button">打开我的护照</button>
+      <section class="home-status" aria-label="我的进度">
+        <div class="stat"><strong>${doneTasks}</strong><span>已完成任务</span></div>
+        <div class="stat"><strong>${stamped}<small>/${ROUTES.length}</small></strong><span>已盖印章</span></div>
+        <button class="btn" id="go-passport" type="button">打开我的护照</button>
       </section>`
           : ''
       }
 
-      <section aria-label="五步流程">
-        <div class="section-title"><h2>怎么用这本护照</h2><small>测 → 路 → 学 → 练 → 证</small></div>
-        <ol class="loop">
-          ${LOOP.map(([ch, en]) => `<li><span class="ch">${ch}</span><span class="en">${en}</span></li>`).join('')}
+      <section class="how" aria-labelledby="how-title">
+        <header class="block-head">
+          <h2 id="how-title">一本护照，五个环节</h2>
+        </header>
+        <ol class="steps">
+          ${STEPS.map(([ch, txt]) => `<li><span class="step-ch">${ch}</span><span class="step-txt">${txt}</span></li>`).join('')}
         </ol>
       </section>
 
       <div id="home-stage-3d-host"></div>
 
-      <section class="card" aria-label="使用说明">
-        <div class="section-title"><h2>几条边界</h2><small>不卖票 · 不排名</small></div>
+      <section class="principles-block" aria-labelledby="bounds-title">
+        <h2 id="bounds-title">几条边界</h2>
         <ul class="principles">
-          <li>兴趣画像只用来推荐第一条路线，<b>不做心理诊断</b>。</li>
-          <li>任务里的微测验答错只给回听提示，<b>不排名、不打分竞争</b>。</li>
-          <li>不要求注册登录，问卷完全匿名；进度默认只保存在本机，主动开启「自愿匿名同步」后才会上传匿名问卷与学习评估数据。</li>
-          <li>部分草稿与代码由 AI 辅助生成，内容均经团队人工审核。</li>
+          <li>调查结果只用来推荐第一条路径，不做心理诊断。</li>
+          <li>小练习答错只给回听提示，不排名，不比分。</li>
+          <li>不需要注册登录，问卷完全匿名。进度默认只存在本机，你同意匿名同步后才会上传选项与分数。</li>
+          <li>部分文案与代码由 AI 辅助生成，均经团队人工审核。</li>
         </ul>
       </section>
     </div>
@@ -124,7 +143,7 @@ export function renderHomeView(container, navigate) {
   container.querySelector('#home-stage-3d-host')?.append(
     createConcertStage3D({
       initialSection: 'strings',
-      title: '3D 音乐厅声部沙盘 · 先立体看懂舞台',
+      title: '音乐厅舞台上，谁坐在哪里',
     })
   );
 

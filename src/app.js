@@ -20,6 +20,7 @@ function updateNavProgress() {
 }
 
 function setActiveNav(key) {
+  document.body.dataset.view = key;
   document.querySelectorAll('.pill-nav-links a').forEach((a) => {
     const isActive = a.dataset.nav === key;
     a.classList.toggle('active', isActive);
@@ -56,6 +57,7 @@ function render() {
     renderRoutesView(appEl, navigate);
   } else if (hash.startsWith('#route/')) {
     setActiveNav('routes');
+    document.body.dataset.view = 'learn';
     const routeId = decodeURIComponent(hash.slice('#route/'.length));
     renderLearnView(appEl, routeId, navigate);
   } else if (hash === '#passport') {

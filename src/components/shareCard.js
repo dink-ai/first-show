@@ -5,22 +5,22 @@ const CARD_WIDTH = 1080;
 const CARD_HEIGHT = 1920;
 
 const PALETTE = {
-  paper: '#FAF6F0',
+  paper: '#FAF9F6',
   paperWarm: '#F4EDE2',
-  card: '#FFFDF9',
+  card: '#FAF9F6',
   subtle: '#F3ECE1',
-  recessed: '#EFE8DC',
-  inkPrimary: '#1F1D1A',
-  inkSecondary: '#5A554E',
-  inkMuted: '#8A8378',
-  sealRed: '#9E3A2B',
+  recessed: '#EDECE6',
+  inkPrimary: '#18213A',
+  inkSecondary: '#454B5F',
+  inkMuted: '#7E818D',
+  sealRed: '#B03A24',
   sealRedDeep: '#842D20',
-  sealRedSoft: 'rgba(158, 58, 43, 0.09)',
-  sealRedBorder: 'rgba(158, 58, 43, 0.34)',
+  sealRedSoft: 'rgba(176, 58, 36, 0.09)',
+  sealRedBorder: 'rgba(176, 58, 36, 0.34)',
   olive: '#3F5744',
   oliveSoft: 'rgba(63, 87, 68, 0.10)',
-  line: '#E5DCD0',
-  lineStrong: '#D3C7B7',
+  line: '#DCDBD4',
+  lineStrong: '#C9CAD0',
 };
 
 const FONT_SERIF = '"Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif';
@@ -102,9 +102,9 @@ function drawPaperTexture(ctx, width, height) {
 
   // Subtle passport-book spine shadow along left margin
   const spineGrad = ctx.createLinearGradient(0, 0, 74, 0);
-  spineGrad.addColorStop(0, 'rgba(31, 29, 26, 0.055)');
-  spineGrad.addColorStop(0.45, 'rgba(31, 29, 26, 0.015)');
-  spineGrad.addColorStop(1, 'rgba(31, 29, 26, 0)');
+  spineGrad.addColorStop(0, 'rgba(24, 33, 58, 0.055)');
+  spineGrad.addColorStop(0.45, 'rgba(24, 33, 58, 0.015)');
+  spineGrad.addColorStop(1, 'rgba(24, 33, 58, 0)');
   ctx.fillStyle = spineGrad;
   ctx.fillRect(0, 0, 74, height);
 
@@ -121,7 +121,7 @@ function drawPaperTexture(ctx, width, height) {
     const y = nextRand() * height;
     const len = 8 + nextRand() * 28;
     const angle = nextRand() * Math.PI;
-    ctx.strokeStyle = i % 3 === 0 ? 'rgba(158, 58, 43, 0.024)' : 'rgba(138, 131, 120, 0.042)';
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(176, 58, 36, 0.024)' : 'rgba(138, 131, 120, 0.042)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(x, y);
@@ -131,8 +131,8 @@ function drawPaperTexture(ctx, width, height) {
 
   // Soft warm vignette accents
   const topGlow = ctx.createRadialGradient(width * 0.86, 170, 20, width * 0.86, 170, 420);
-  topGlow.addColorStop(0, 'rgba(158, 58, 43, 0.065)');
-  topGlow.addColorStop(1, 'rgba(158, 58, 43, 0)');
+  topGlow.addColorStop(0, 'rgba(176, 58, 36, 0.065)');
+  topGlow.addColorStop(1, 'rgba(176, 58, 36, 0)');
   ctx.fillStyle = topGlow;
   ctx.fillRect(0, 0, width, 620);
 
@@ -202,9 +202,9 @@ function drawCinnabarSeal(ctx, cx, cy, radius, label, stamped, angle = 0, shapeK
   if (stamped) {
     // Soft cinnabar ink halo
     const halo = ctx.createRadialGradient(0, 0, radius * 0.4, 0, 0, radius * 1.16);
-    halo.addColorStop(0, 'rgba(158, 58, 43, 0.11)');
-    halo.addColorStop(0.85, 'rgba(158, 58, 43, 0.04)');
-    halo.addColorStop(1, 'rgba(158, 58, 43, 0)');
+    halo.addColorStop(0, 'rgba(176, 58, 36, 0.11)');
+    halo.addColorStop(0.85, 'rgba(176, 58, 36, 0.04)');
+    halo.addColorStop(1, 'rgba(176, 58, 36, 0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(0, 0, radius * 1.16, 0, Math.PI * 2);
@@ -212,7 +212,7 @@ function drawCinnabarSeal(ctx, cx, cy, radius, label, stamped, angle = 0, shapeK
 
     // Translucent vermilion wash
     traceSealShape(ctx, shapeKind, radius);
-    ctx.fillStyle = 'rgba(158, 58, 43, 0.08)';
+    ctx.fillStyle = 'rgba(176, 58, 36, 0.08)';
     ctx.fill();
 
     // Outer thick cinnabar ring
@@ -223,7 +223,7 @@ function drawCinnabarSeal(ctx, cx, cy, radius, label, stamped, angle = 0, shapeK
 
     // Inner delicate ring
     traceSealShape(ctx, shapeKind, radius - 10);
-    ctx.strokeStyle = 'rgba(158, 58, 43, 0.72)';
+    ctx.strokeStyle = 'rgba(176, 58, 36, 0.72)';
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
@@ -309,7 +309,7 @@ function drawSquareCornerSeal(ctx, x, y, size, text) {
   ctx.stroke();
 
   const chars = Array.from(String(text || '第一场'));
-  ctx.fillStyle = '#FFFDF9';
+  ctx.fillStyle = '#FAF9F6';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   if (chars.length === 2) {
@@ -637,7 +637,7 @@ export function renderPassportShareCanvas(options = {}) {
     // Subtle slot card background
     drawRoundedRect(ctx, slotX, slotY, slotInnerW, slotH, 18);
     if (isStamped) {
-      ctx.fillStyle = 'rgba(158, 58, 43, 0.045)';
+      ctx.fillStyle = 'rgba(176, 58, 36, 0.045)';
       ctx.fill();
       ctx.strokeStyle = PALETTE.sealRedBorder;
       ctx.lineWidth = 1.6;
@@ -780,13 +780,13 @@ export function renderPassportShareCanvas(options = {}) {
       ctx.fill();
       if (preRatio > 0) {
         drawRoundedRect(ctx, trackX, ry + 24, Math.max(12, (trackW + 148) * preRatio), 8, 4);
-        ctx.fillStyle = '#9D9589';
+        ctx.fillStyle = '#8C8F9A';
         ctx.fill();
       }
 
       // Post track
       drawRoundedRect(ctx, trackX, ry + 36, trackW + 148, 10, 5);
-      ctx.fillStyle = 'rgba(158, 58, 43, 0.14)';
+      ctx.fillStyle = 'rgba(176, 58, 36, 0.14)';
       ctx.fill();
       if (postRatio > 0) {
         drawRoundedRect(ctx, trackX, ry + 36, Math.max(14, (trackW + 148) * postRatio), 10, 5);

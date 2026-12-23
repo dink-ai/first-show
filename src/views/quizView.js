@@ -343,7 +343,7 @@ function ensureQuizStyles() {
       transition: background-color 0.18s var(--ease-apple);
     }
     .qz-m-row.is-done {
-      background: #FFFDF9;
+      background: #FAF9F6;
       border-color: var(--seal-red-border);
     }
     .qz-m-row.is-done::before {
@@ -384,7 +384,7 @@ function ensureQuizStyles() {
       color: var(--ink-muted);
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(29, 29, 31, 0.045);
+      background: rgba(24, 33, 58, 0.045);
     }
     .qz-m-row.is-done .qz-m-badge {
       color: var(--seal-red);
@@ -439,7 +439,7 @@ function ensureQuizStyles() {
       background: var(--seal-red);
       border-color: var(--seal-red);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(158, 58, 43, 0.24);
+      box-shadow: 0 3px 10px rgba(176, 58, 36, 0.24);
     }
     .qz-scale-btn[aria-checked="true"] .qz-scale-lbl {
       color: rgba(255, 253, 249, 0.92);
@@ -465,7 +465,7 @@ function ensureQuizStyles() {
     .qz-res-hero {
       padding: 22px 18px 20px;
       background:
-        radial-gradient(circle at 88% 12%, rgba(158, 58, 43, 0.08), transparent 46%),
+        radial-gradient(circle at 88% 12%, rgba(176, 58, 36, 0.08), transparent 46%),
         var(--bg-card);
     }
     .qz-res-head {
@@ -573,13 +573,13 @@ function ensureQuizStyles() {
     .qz-dist-track {
       height: 7px;
       border-radius: 99px;
-      background: rgba(29, 29, 31, 0.08);
+      background: rgba(24, 33, 58, 0.08);
       overflow: hidden;
     }
     .qz-dist-fill {
       height: 100%;
       border-radius: inherit;
-      background: #9D9589;
+      background: #8C8F9A;
     }
     .qz-dist-fill.is-top {
       background: var(--seal-red);
@@ -601,7 +601,7 @@ function ensureQuizStyles() {
       padding: 20px 18px;
       border: 1.5px solid var(--seal-red-border);
       background:
-        linear-gradient(145deg, rgba(158, 58, 43, 0.075), transparent 52%),
+        linear-gradient(145deg, rgba(176, 58, 36, 0.075), transparent 52%),
         var(--bg-card);
       overflow: hidden;
     }

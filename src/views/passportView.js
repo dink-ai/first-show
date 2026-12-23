@@ -9,7 +9,7 @@ import {
 } from '../components/shareCard.js';
 
 const SERIF = "'Songti SC','Noto Serif SC','STSong',Georgia,serif";
-const SEAL_RED = '#9E3A2B';
+const SEAL_RED = '#B03A24';
 const DEFAULT_TEST_TOTAL = 5;
 const STYLE_ID = 'passport-booklet-styles';
 
@@ -42,21 +42,21 @@ function ensurePassportStyles() {
       border-radius: 6px 16px 16px 6px;
       border: 1px solid var(--seal-red-border);
       background:
-        linear-gradient(90deg, rgba(31, 29, 26, 0.055) 0px, rgba(31, 29, 26, 0.015) 10px, transparent 22px),
-        linear-gradient(155deg, #FFFDF9 0%, #FAF5EC 100%);
+        linear-gradient(90deg, rgba(24, 33, 58, 0.055) 0px, rgba(24, 33, 58, 0.015) 10px, transparent 22px),
+        linear-gradient(155deg, #FAF9F6 0%, #FAF5EC 100%);
       box-shadow:
-        0 1px 2px rgba(29, 29, 31, 0.05),
-        4px 4px 0 -1px #EFE8DC,
-        4px 4px 0 0 rgba(29, 29, 31, 0.09),
+        0 1px 2px rgba(24, 33, 58, 0.05),
+        4px 4px 0 -1px #EDECE6,
+        4px 4px 0 0 rgba(24, 33, 58, 0.09),
         8px 8px 0 -1px #E8DFD1,
-        8px 8px 0 0 rgba(29, 29, 31, 0.07);
+        8px 8px 0 0 rgba(24, 33, 58, 0.07);
       overflow: hidden;
     }
     .pp-cover::before {
       content: "";
       position: absolute;
       inset: 7px 7px 7px 14px;
-      border: 1px solid rgba(158, 58, 43, 0.22);
+      border: 1px solid rgba(176, 58, 36, 0.22);
       border-radius: 3px 11px 11px 3px;
       pointer-events: none;
     }
@@ -67,7 +67,7 @@ function ensurePassportStyles() {
       bottom: 16px;
       left: 8px;
       width: 1px;
-      border-left: 1.5px dashed rgba(158, 58, 43, 0.34);
+      border-left: 1.5px dashed rgba(176, 58, 36, 0.34);
       pointer-events: none;
     }
     .pp-cover-top {
@@ -84,7 +84,7 @@ function ensurePassportStyles() {
       color: var(--ink-muted);
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(29, 29, 31, 0.045);
+      background: rgba(24, 33, 58, 0.045);
     }
     .pp-cover h1 {
       font-size: 25px;
@@ -109,7 +109,7 @@ function ensurePassportStyles() {
       flex: 1;
       height: 5px;
       border-radius: 99px;
-      background: rgba(158, 58, 43, 0.12);
+      background: rgba(176, 58, 36, 0.12);
       overflow: hidden;
     }
     .pp-cover-fill {
@@ -148,7 +148,7 @@ function ensurePassportStyles() {
     .pp-tab[aria-selected="true"] {
       background: var(--bg-card);
       color: var(--seal-red);
-      box-shadow: 0 1px 3px rgba(29, 29, 31, 0.08);
+      box-shadow: 0 1px 3px rgba(24, 33, 58, 0.08);
     }
 
     /* 内页折纸与翻页动画 */
@@ -163,13 +163,13 @@ function ensurePassportStyles() {
       padding: 20px 18px 20px 24px;
       border-radius: 6px 16px 16px 6px;
       background:
-        linear-gradient(90deg, rgba(29, 29, 31, 0.038) 0px, rgba(29, 29, 31, 0.01) 8px, transparent 18px),
+        linear-gradient(90deg, rgba(24, 33, 58, 0.038) 0px, rgba(24, 33, 58, 0.01) 8px, transparent 18px),
         var(--bg-card);
       border: 1px solid var(--line);
       box-shadow:
         var(--shadow-card),
         3px 3px 0 -1px #F1EAE0,
-        3px 3px 0 0 rgba(29, 29, 31, 0.07);
+        3px 3px 0 0 rgba(24, 33, 58, 0.07);
       transform-origin: left center;
     }
     .pp-leaf::before {
@@ -273,10 +273,10 @@ function ensurePassportStyles() {
     }
     .pp-stamp-slot.earned {
       background:
-        radial-gradient(circle at 50% 34%, rgba(158, 58, 43, 0.11), transparent 66%),
-        #FFFDF9;
+        radial-gradient(circle at 50% 34%, rgba(176, 58, 36, 0.11), transparent 66%),
+        #FAF9F6;
       border: 1.5px solid var(--seal-red-border);
-      box-shadow: 0 3px 12px rgba(158, 58, 43, 0.08);
+      box-shadow: 0 3px 12px rgba(176, 58, 36, 0.08);
     }
     .pp-stamp-slot.locked {
       background:
@@ -288,7 +288,7 @@ function ensurePassportStyles() {
           rgba(250, 246, 240, 0.65) 12px
         );
       border: 1.5px dashed rgba(138, 131, 120, 0.45);
-      box-shadow: inset 0 1px 4px rgba(29, 29, 31, 0.04);
+      box-shadow: inset 0 1px 4px rgba(24, 33, 58, 0.04);
     }
     .pp-stamp-slot.locked:hover {
       border-color: var(--seal-red-border);
@@ -309,7 +309,7 @@ function ensurePassportStyles() {
       display: block;
     }
     .pp-stamp-slot.earned svg {
-      filter: drop-shadow(0 2px 4px rgba(158, 58, 43, 0.18));
+      filter: drop-shadow(0 2px 4px rgba(176, 58, 36, 0.18));
     }
     .pp-slot-name {
       font-family: var(--font-serif);
@@ -327,7 +327,7 @@ function ensurePassportStyles() {
       font-size: 10.5px;
       font-weight: 600;
       color: var(--seal-red);
-      background: rgba(158, 58, 43, 0.09);
+      background: rgba(176, 58, 36, 0.09);
       line-height: 1.4;
     }
     .pp-slot-todo {
@@ -339,7 +339,7 @@ function ensurePassportStyles() {
       width: 82%;
       height: 4px;
       border-radius: 99px;
-      background: rgba(29, 29, 31, 0.08);
+      background: rgba(24, 33, 58, 0.08);
       overflow: hidden;
     }
     .pp-slot-bar-fill {
@@ -439,12 +439,12 @@ function ensurePassportStyles() {
       position: relative;
       height: 10px;
       border-radius: 99px;
-      background: rgba(29, 29, 31, 0.07);
+      background: rgba(24, 33, 58, 0.07);
       overflow: hidden;
     }
     .pp-bar-track.is-empty {
       background: transparent;
-      border: 1px dashed rgba(29, 29, 31, 0.2);
+      border: 1px dashed rgba(24, 33, 58, 0.2);
     }
     .pp-bar-fill {
       height: 100%;
@@ -526,7 +526,7 @@ function ensurePassportStyles() {
       padding: 16px 12px;
       border-radius: 14px;
       background:
-        radial-gradient(circle at 50% 20%, rgba(158, 58, 43, 0.06), transparent 70%),
+        radial-gradient(circle at 50% 20%, rgba(176, 58, 36, 0.06), transparent 70%),
         var(--bg-paper);
       border: 1px solid var(--line);
     }
@@ -550,9 +550,9 @@ function ensurePassportStyles() {
       aspect-ratio: 9 / 16;
       border-radius: 12px;
       overflow: hidden;
-      background: #FAF6F0;
+      background: #FAF9F6;
       border: 1px solid var(--line-strong);
-      box-shadow: 0 10px 28px rgba(29, 29, 31, 0.12);
+      box-shadow: 0 10px 28px rgba(24, 33, 58, 0.12);
     }
     .pp-canvas-frame canvas {
       display: block;
@@ -609,12 +609,12 @@ function sealSvg(label, earned, shapeIdx, size = 100) {
   let frame;
   if (kind === 1) {
     frame = `
-      <circle cx="50" cy="50" r="44.5" fill="${earned ? 'rgba(158,58,43,0.07)' : 'rgba(239,232,220,0.45)'}" stroke="${color}" stroke-width="${earned ? '4.8' : '2.4'}" ${dash}/>
+      <circle cx="50" cy="50" r="44.5" fill="${earned ? 'rgba(176, 58, 36,0.07)' : 'rgba(239,232,220,0.45)'}" stroke="${color}" stroke-width="${earned ? '4.8' : '2.4'}" ${dash}/>
       <circle cx="50" cy="50" r="38" fill="none" stroke="${color}" stroke-width="1.35" opacity="${earned ? '0.82' : '0.45'}"/>`;
   } else {
     const rx = kind === 2 ? 27 : 10;
     frame = `
-      <rect x="6" y="6" width="88" height="88" rx="${rx}" fill="${earned ? 'rgba(158,58,43,0.07)' : 'rgba(239,232,220,0.45)'}" stroke="${color}" stroke-width="${earned ? '4.8' : '2.4'}" ${dash}/>
+      <rect x="6" y="6" width="88" height="88" rx="${rx}" fill="${earned ? 'rgba(176, 58, 36,0.07)' : 'rgba(239,232,220,0.45)'}" stroke="${color}" stroke-width="${earned ? '4.8' : '2.4'}" ${dash}/>
       <rect x="13" y="13" width="74" height="74" rx="${Math.max(rx - 6, 4)}" fill="none" stroke="${color}" stroke-width="1.35" opacity="${earned ? '0.82' : '0.45'}"/>`;
   }
 
@@ -628,8 +628,8 @@ function sealSvg(label, earned, shapeIdx, size = 100) {
 
   const emptyBadge = earned
     ? ''
-    : `<rect x="23" y="39" width="54" height="22" rx="11" fill="#FFFDF9" fill-opacity="0.92" stroke="#D3C7B7" stroke-width="1"/>
-       <text x="50" y="54" fill="#8A8378" font-family="${SERIF.replace(/'/g, '&apos;')}" font-size="11.5" font-weight="600" text-anchor="middle">待盖章</text>`;
+    : `<rect x="23" y="39" width="54" height="22" rx="11" fill="#FAF9F6" fill-opacity="0.92" stroke="#C9CAD0" stroke-width="1"/>
+       <text x="50" y="54" fill="#7E818D" font-family="${SERIF.replace(/'/g, '&apos;')}" font-size="11.5" font-weight="600" text-anchor="middle">待盖章</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${esc(label)}印章${earned ? '（已盖章）' : '（待盖章）'}">
     ${filter}
@@ -877,12 +877,13 @@ export function renderPassportView(container, navigate) {
     <div class="view pp-booklet">
       <section class="passport-cover pp-cover" aria-labelledby="pp-title">
         <div class="pp-cover-top">
-          <span class="kicker">LEARNING PASSPORT · 第一场</span>
+          <span class="kicker">中国 · 校园美育 · 第一场</span>
           <span class="pp-folio-code">NO. FS-${fmtDate(new Date().toISOString()).replace(/\./g, '')}</span>
         </div>
-        <h1 id="pp-title">我的校园美育学习护照</h1>
+        <h1 id="pp-title">学习护照</h1>
+        <p class="pp-cover-en">CAMPUS ART PASSPORT</p>
         <div class="pp-cover-meta">
-          <span>已集 <b style="color:var(--seal-red)">${sum.stampCount} / ${ROUTES.length}</b> 枚朱砂印章</span>
+          <span>已集 <b>${sum.stampCount} / ${ROUTES.length}</b> 枚朱砂印章</span>
           <span>已完成 <b>${sum.doneTasks} / ${sum.totalTasks}</b> 项导览</span>
         </div>
         <div class="pp-cover-progress" aria-hidden="true">
@@ -901,16 +902,16 @@ export function renderPassportView(container, navigate) {
 
       <nav class="pp-tabs" role="tablist" aria-label="护照翻页目录">
         <button class="pp-tab" type="button" role="tab" aria-selected="true" data-page="all">全本阅览</button>
-        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="stamps">P.01 印章</button>
-        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="growth">P.02 成长</button>
-        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="share">P.03 分享</button>
+        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="stamps">印章</button>
+        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="growth">成长</button>
+        <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="share">分享</button>
       </nav>
 
       <div class="pp-pages" id="pp-pages">
         <section class="pp-leaf" data-leaf="stamps" aria-label="护照印章收集槽">
           <div class="pp-folio-head">
             <h2><span class="pp-folio-num">P.01</span>朱砂印章收集槽</h2>
-            <span class="pp-folio-sub">STAMPS · ${sum.stampCount}/${ROUTES.length}</span>
+            <span class="pp-folio-sub">${sum.stampCount}/${ROUTES.length} 已盖</span>
           </div>
           <div class="pp-stamp-grid">${stampsHtml}</div>
           <p class="small muted" style="margin-top:10px">点击任意印章槽可直接进入对应路径学习，完成全部任务与后测即可落印盖章。</p>
@@ -924,7 +925,7 @@ export function renderPassportView(container, navigate) {
         <section class="pp-leaf" data-leaf="growth" aria-label="前后测成长摘要">
           <div class="pp-folio-head">
             <h2><span class="pp-folio-num">P.02</span>前后测成长摘要</h2>
-            <span class="pp-folio-sub">GROWTH · 自我参照</span>
+            <span class="pp-folio-sub">只和自己比</span>
           </div>
           ${growthHtml}
           <div class="pp-pager" data-pager="growth" hidden>
@@ -965,7 +966,7 @@ export function renderPassportView(container, navigate) {
       </div>
 
       <section class="card" aria-label="匿名评估数据">
-        <div class="section-title"><h2>匿名评估数据</h2><small>ANONYMOUS</small></div>
+        <div class="section-title"><h2>匿名评估数据</h2><small>不含姓名与学号</small></div>
         <p class="small" style="color:var(--ink-secondary);margin-bottom:12px">
           导出的 JSON 与校端同步都只包含可统计的匿名数据（观演标签、受控选项、前后测分数、自我效能与完成情况），<b>不含姓名、学号、设备信息，也不含第 11 题或盖章感悟</b>；也可点击下方按钮手动导出备份。
         </p>

@@ -13,7 +13,7 @@ const OVERLAY_CSS = `
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(29, 29, 31, 0.38);
+  background: rgba(24, 33, 58, 0.38);
   backdrop-filter: saturate(160%) blur(10px);
   -webkit-backdrop-filter: saturate(160%) blur(10px);
   opacity: 0;
@@ -28,11 +28,10 @@ const OVERLAY_CSS = `
   width: 100%;
   max-width: 380px;
   background: var(--bg-card, #FFFFFF);
-  border: 1px solid var(--line, rgba(29, 29, 31, 0.1));
-  border-top: 3px solid var(--seal-red, #A13829);
-  border-radius: 16px;
+  border: 1px solid var(--line, rgba(24, 33, 58, 0.1));
+  border-radius: 18px;
   padding: 26px 24px 20px;
-  box-shadow: 0 18px 48px rgba(29, 29, 31, 0.18);
+  box-shadow: 0 18px 48px rgba(24, 33, 58, 0.18);
   text-align: center;
   transform: translateY(8px) scale(0.985);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,9 +43,10 @@ const OVERLAY_CSS = `
   width: 42px;
   height: 42px;
   margin: 0 auto 12px;
-  border-radius: 10px;
-  border: 1.5px solid var(--seal-red, #A13829);
-  color: var(--seal-red, #A13829);
+  border-radius: 50%;
+  border: 0;
+  background: var(--seal-red, #B03A24);
+  color: #FBF6EC;
   font-family: var(--font-serif, "Songti SC", serif);
   font-size: 20px;
   font-weight: 700;
@@ -64,15 +64,15 @@ const OVERLAY_CSS = `
 .fs-welcome-lead {
   font-size: 14px;
   line-height: 1.7;
-  color: var(--ink-secondary, #515154);
+  color: var(--ink-secondary, #454B5F);
   margin-bottom: 18px;
 }
 .fs-welcome-primary {
   width: 100%;
   min-height: 46px;
   border: 0;
-  border-radius: 10px;
-  background: var(--seal-red, #A13829);
+  border-radius: 999px;
+  background: var(--ink-primary, #18213A);
   color: #FFFFFF;
   font-size: 15px;
   font-weight: 600;
@@ -81,7 +81,12 @@ const OVERLAY_CSS = `
   transition: background-color 0.15s ease, transform 0.12s ease;
 }
 .fs-welcome-primary:hover {
-  background: var(--seal-red-hover, #882D20);
+  background: #0E1528;
+}
+.fs-welcome-primary:focus { outline: none; }
+.fs-welcome-primary:focus-visible {
+  outline: 2px solid var(--ink-primary, #18213A);
+  outline-offset: 3px;
 }
 .fs-welcome-primary:active {
   transform: scale(0.985);
@@ -90,13 +95,13 @@ const OVERLAY_CSS = `
   margin-top: 12px;
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--ink-muted, #7C7872);
+  color: var(--ink-muted, #7E818D);
 }
 .fs-welcome-skip {
   margin-top: 10px;
   border: 0;
   background: transparent;
-  color: var(--ink-muted, #7C7872);
+  color: var(--ink-muted, #7E818D);
   font-size: 11.5px;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -106,7 +111,7 @@ const OVERLAY_CSS = `
 }
 .fs-welcome-skip:hover {
   opacity: 1;
-  color: var(--ink-secondary, #515154);
+  color: var(--ink-secondary, #454B5F);
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-welcome-backdrop,

@@ -10,7 +10,7 @@ function esc(s) {
 /** 小号朱砂印章（路线卡片内的盖章状态） */
 function miniSeal(label, earned, shapeIdx) {
   const chars = [...String(label || '美育').padEnd(4, '·')].slice(0, 4);
-  const color = earned ? '#9E3A2B' : '#B8AE9F';
+  const color = earned ? '#B03A24' : '#B8AE9F';
   const shape =
     shapeIdx % 3 === 1
       ? `<circle cx="50" cy="50" r="44" fill="none" stroke="${color}" stroke-width="6" ${earned ? '' : 'stroke-dasharray="6 5"'}/>`
@@ -44,14 +44,14 @@ export function renderRoutesView(container, navigate) {
         <article class="card route-card${isRec ? ' is-recommended' : ''}${stamp ? ' is-stamped' : ''}" aria-labelledby="rt-${esc(r.id)}">
           <div class="route-top">
             <div>
-              <span class="route-index">路径 ${['一', '二', '三'][i] || String(i + 1).padStart(2, '0')}</span>
-              <h3 id="rt-${esc(r.id)}">${esc(r.title)}</h3>
-              <div class="route-sub">${esc(r.subtitle)}</div>
+              <span class="route-index">路径${['一', '二', '三'][i] || String(i + 1)}</span>
+              <h3 id="rt-${esc(r.id)}">${esc(String(r.title).split('——')[0])}</h3>
+              <div class="route-sub">${esc(String(r.title).split('——')[1] || r.subtitle)}</div>
             </div>
             ${isRec ? '<span class="rec-badge" title="根据你的兴趣画像推荐">为你推荐</span>' : ''}
           </div>
           <div class="route-meta">
-            ${r.tag ? `<span class="tag-chip">${esc(r.tag)}</span>` : ''}
+            ${r.tag ? `<span class="tag-chip">${esc(String(r.tag).split(' · ').pop())}</span>` : ''}
             ${r.duration ? `<span class="tag-chip plain">${esc(r.duration)}</span>` : ''}
           </div>
           <p class="route-sum">${esc(r.summary)}</p>
@@ -73,8 +73,8 @@ export function renderRoutesView(container, navigate) {
   container.innerHTML = `
     <div class="view">
       <section class="page-intro">
-        <h1>3 条校园路线，任选一条开始</h1>
-        <p>每条约 15 分钟，从“看什么、听什么”入手，完成后在护照盖章。</p>
+        <h1>三条路径，任选一条开始</h1>
+        <p>每条约 15 分钟，从“看什么、听什么”入手。学完答一次后测，就能在护照上盖章。</p>
       </section>
       ${
         recId
