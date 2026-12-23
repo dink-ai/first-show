@@ -8,8 +8,8 @@ const NUMERALS = ['一', '二', '三', '四'];
 const STEPS = [
   ['测', '12 题观演困惑调查'],
   ['路', '匹配一条路径'],
-  ['学', '跟音频听 3 段'],
-  ['练', '听后小练习'],
+  ['学', '3 分钟图文导览'],
+  ['练', '随堂小练习'],
   ['证', '盖章，看前后变化'],
 ];
 
@@ -92,8 +92,8 @@ export function renderHomeView(container, navigate) {
           <p>不背乐理。把“听什么、何时鼓掌”拆成 3 个具体的小任务。</p>
         </div>
         <div class="feature-item">
-          <strong>跟着时间点听声部</strong>
-          <p>每段示范音频都标好听点，点一下就跳到那一秒。</p>
+          <strong>立体看懂舞台分工</strong>
+          <p>可旋转 3D 音乐厅声部图，进场前先认清指挥、弦乐、木管与铜管坐在哪。</p>
         </div>
         <div class="feature-item">
           <strong>成长看得见</strong>
@@ -127,7 +127,7 @@ export function renderHomeView(container, navigate) {
         <h2 id="bounds-title">几条边界</h2>
         <ul class="principles">
           <li>调查结果只用来推荐第一条路径，不做心理诊断。</li>
-          <li>小练习答错只给回听提示，不排名，不比分。</li>
+          <li>小练习答错只给导览提示，不排名，不比分。</li>
           <li>不需要注册登录，问卷完全匿名。进度默认只存在本机，你同意匿名同步后才会上传选项与分数。</li>
           <li>部分文案与代码由 AI 辅助生成，均经团队人工审核。</li>
         </ul>

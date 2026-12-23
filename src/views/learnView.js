@@ -1,6 +1,5 @@
 /* Owned by Codex (feat-routes-audio-quiz) */
 import { getRouteById } from '../data/routes.js';
-import { createAudioPlayerElement } from '../components/audioPlayer.js';
 import { createConcertStage3D } from '../components/scene3d.js';
 import { store } from '../state/store.js';
 
@@ -73,6 +72,26 @@ function renderProgress(route, phase, taskIndex) {
 }
 
 function renderTask(container, route, task, isLastTask, navigate, onNext) {
+  const cues = task.audio?.cues || [];
+  const cuesHtml = cues.length
+    ? `
+      <section class="task-cues" aria-label="现场抓手">
+        <h3 class="task-cues__title">现场抓手 · 听什么看什么</h3>
+        <ol class="task-cues__list">
+          ${cues.map((c, idx) => `
+            <li class="task-cues__item">
+              <span class="task-cues__num">0${idx + 1}</span>
+              <div>
+                <strong>${escapeHtml(c.label)}</strong>
+                <p>${escapeHtml(c.text)}</p>
+              </div>
+            </li>
+          `).join('')}
+        </ol>
+      </section>
+    `
+    : '';
+
   container.innerHTML = `
     <article class="task-card card">
       <header class="task-card__head">
@@ -84,11 +103,11 @@ function renderTask(container, route, task, isLastTask, navigate, onNext) {
         ${task.guide.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
       </div>
       <div data-stage3d-host></div>
-      <div data-audio-host></div>
+      ${cuesHtml}
       <form class="quiz-form" data-task-quiz>
         <div class="task-card__quiz-head">
-          <h3>听后小练习</h3>
-          <p class="task-card__intro">答错也没关系，提示会带你回到听赏线索。</p>
+          <h3>随堂小练习</h3>
+          <p class="task-card__intro">答错也没关系，提示会带你回到导览要点。</p>
         </div>
         ${task.quiz.map((item, index) => questionMarkup(item, index, `task-${task.id}`)).join('')}
         <div class="task-card__actions">
@@ -105,7 +124,6 @@ function renderTask(container, route, task, isLastTask, navigate, onNext) {
     const initSec = task.id === 'see-the-stage' ? 'conductor' : task.id === 'listen-in-layers' ? 'strings' : 'woodwinds';
     stageHost.append(createConcertStage3D({ initialSection: initSec, title: '3D 舞台声部定位（可拖拽旋转）' }));
   }
-  container.querySelector('[data-audio-host]').append(createAudioPlayerElement(task.audio, task.listeningTips));
   container.querySelector('[data-back]').addEventListener('click', () => navigate('#routes'));
   const nextBtn = container.querySelector('[data-next-task]');
   nextBtn.addEventListener('click', onNext);
@@ -130,14 +148,14 @@ function renderTask(container, route, task, isLastTask, navigate, onNext) {
       feedback.hidden = false;
       feedback.classList.toggle('is-wrong', !correct);
       const label = document.createElement('strong');
-      label.textContent = correct ? '✓ 答对了' : '再听提示';
+      label.textContent = correct ? '✓ 答对了' : '导览提示';
       feedback.replaceChildren(label, document.createTextNode(correct ? '这条听赏线索已经抓住。' : item.hint));
     });
     summary.hidden = false;
     summary.classList.toggle('is-wrong', result.score < task.quiz.length);
     summary.textContent = result.score === task.quiz.length
-      ? '本任务全部答对，继续把耳朵带到下一站。'
-      : `你答对 ${result.score}/${task.quiz.length} 题。可以带着上面的提示回听音频再试一次，或直接进入下一站。`;
+      ? '本任务全部答对，继续带着这套观察方法进入下一站。'
+      : `你答对 ${result.score}/${task.quiz.length} 题。可以结合上面的提示再试一次，或直接进入下一站。`;
     const submitButton = form.querySelector('[data-submit-task]');
     submitButton.textContent = '重新核对';
     submitButton.classList.replace('btn-primary', 'btn-ghost');

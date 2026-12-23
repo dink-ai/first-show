@@ -157,6 +157,64 @@
   background: var(--learning-wash);
 }
 
+.task-cues {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--learning-rule);
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+}
+
+.task-cues__title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.task-cues__list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.task-cues__item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding-top: 10px;
+  border-top: 1px solid var(--learning-rule);
+}
+
+.task-cues__item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.task-cues__num {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--seal-red);
+  line-height: 1.5;
+}
+
+.task-cues__item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.task-cues__item p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
 .task-card__actions,
 .learning-actions {
   display: flex;

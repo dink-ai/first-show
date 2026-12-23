@@ -800,7 +800,7 @@ export function renderPassportShareCanvas(options = {}) {
       {
         label: '完成导览任务',
         value: `${evidence.completedTaskCount} / ${evidence.totalTaskSlots}`,
-        sub: '短音频 + 无压力微测验',
+        sub: '轻导览 + 无压力微测验',
       },
       {
         label: '前测 → 后测收获',
