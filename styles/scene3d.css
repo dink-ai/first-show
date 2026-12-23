@@ -19,9 +19,9 @@
   cursor: crosshair;
   touch-action: pan-y;
   box-shadow:
-    0 0 0 1px rgba(24, 33, 58, 0.9),
+    0 0 0 1px rgba(27, 24, 22, 0.9),
     0 1px 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 30px 60px -30px rgba(17, 26, 46, 0.55);
+    0 30px 60px -30px rgba(27, 22, 20, 0.55);
 }
 
 .acoustic-canvas {
@@ -143,8 +143,8 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(236, 230, 213, 0.22);
-  background: rgba(12, 19, 36, 0.6);
+  border: 1px solid rgba(240, 228, 208, 0.24);
+  background: rgba(27, 22, 20, 0.68);
   color: rgba(236, 230, 213, 0.85);
   font: inherit;
   font-size: 12px;

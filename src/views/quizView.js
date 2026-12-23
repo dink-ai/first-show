@@ -384,7 +384,7 @@ function ensureQuizStyles() {
       color: var(--ink-muted);
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(24, 33, 58, 0.045);
+      background: rgba(27, 24, 22, 0.045);
     }
     .qz-m-row.is-done .qz-m-badge {
       color: var(--seal-red);
@@ -573,7 +573,7 @@ function ensureQuizStyles() {
     .qz-dist-track {
       height: 7px;
       border-radius: 99px;
-      background: rgba(24, 33, 58, 0.08);
+      background: rgba(27, 24, 22, 0.08);
       overflow: hidden;
     }
     .qz-dist-fill {

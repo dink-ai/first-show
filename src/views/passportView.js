@@ -42,14 +42,14 @@ function ensurePassportStyles() {
       border-radius: 6px 16px 16px 6px;
       border: 1px solid var(--seal-red-border);
       background:
-        linear-gradient(90deg, rgba(24, 33, 58, 0.055) 0px, rgba(24, 33, 58, 0.015) 10px, transparent 22px),
+        linear-gradient(90deg, rgba(27, 24, 22, 0.055) 0px, rgba(27, 24, 22, 0.015) 10px, transparent 22px),
         linear-gradient(155deg, #FAF9F6 0%, #FAF5EC 100%);
       box-shadow:
-        0 1px 2px rgba(24, 33, 58, 0.05),
+        0 1px 2px rgba(27, 24, 22, 0.05),
         4px 4px 0 -1px #EDECE6,
-        4px 4px 0 0 rgba(24, 33, 58, 0.09),
+        4px 4px 0 0 rgba(27, 24, 22, 0.09),
         8px 8px 0 -1px #E8DFD1,
-        8px 8px 0 0 rgba(24, 33, 58, 0.07);
+        8px 8px 0 0 rgba(27, 24, 22, 0.07);
       overflow: hidden;
     }
     .pp-cover::before {
@@ -84,7 +84,7 @@ function ensurePassportStyles() {
       color: var(--ink-muted);
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(24, 33, 58, 0.045);
+      background: rgba(27, 24, 22, 0.045);
     }
     .pp-cover h1 {
       font-size: 25px;
@@ -148,7 +148,7 @@ function ensurePassportStyles() {
     .pp-tab[aria-selected="true"] {
       background: var(--bg-card);
       color: var(--seal-red);
-      box-shadow: 0 1px 3px rgba(24, 33, 58, 0.08);
+      box-shadow: 0 1px 3px rgba(27, 24, 22, 0.08);
     }
 
     /* 内页折纸与翻页动画 */
@@ -163,13 +163,13 @@ function ensurePassportStyles() {
       padding: 20px 18px 20px 24px;
       border-radius: 6px 16px 16px 6px;
       background:
-        linear-gradient(90deg, rgba(24, 33, 58, 0.038) 0px, rgba(24, 33, 58, 0.01) 8px, transparent 18px),
+        linear-gradient(90deg, rgba(27, 24, 22, 0.038) 0px, rgba(27, 24, 22, 0.01) 8px, transparent 18px),
         var(--bg-card);
       border: 1px solid var(--line);
       box-shadow:
         var(--shadow-card),
         3px 3px 0 -1px #F1EAE0,
-        3px 3px 0 0 rgba(24, 33, 58, 0.07);
+        3px 3px 0 0 rgba(27, 24, 22, 0.07);
       transform-origin: left center;
     }
     .pp-leaf::before {
@@ -288,7 +288,7 @@ function ensurePassportStyles() {
           rgba(250, 246, 240, 0.65) 12px
         );
       border: 1.5px dashed rgba(138, 131, 120, 0.45);
-      box-shadow: inset 0 1px 4px rgba(24, 33, 58, 0.04);
+      box-shadow: inset 0 1px 4px rgba(27, 24, 22, 0.04);
     }
     .pp-stamp-slot.locked:hover {
       border-color: var(--seal-red-border);
@@ -339,7 +339,7 @@ function ensurePassportStyles() {
       width: 82%;
       height: 4px;
       border-radius: 99px;
-      background: rgba(24, 33, 58, 0.08);
+      background: rgba(27, 24, 22, 0.08);
       overflow: hidden;
     }
     .pp-slot-bar-fill {
@@ -439,12 +439,12 @@ function ensurePassportStyles() {
       position: relative;
       height: 10px;
       border-radius: 99px;
-      background: rgba(24, 33, 58, 0.07);
+      background: rgba(27, 24, 22, 0.07);
       overflow: hidden;
     }
     .pp-bar-track.is-empty {
       background: transparent;
-      border: 1px dashed rgba(24, 33, 58, 0.2);
+      border: 1px dashed rgba(27, 24, 22, 0.2);
     }
     .pp-bar-fill {
       height: 100%;
@@ -552,7 +552,7 @@ function ensurePassportStyles() {
       overflow: hidden;
       background: #FAF9F6;
       border: 1px solid var(--line-strong);
-      box-shadow: 0 10px 28px rgba(24, 33, 58, 0.12);
+      box-shadow: 0 10px 28px rgba(27, 24, 22, 0.12);
     }
     .pp-canvas-frame canvas {
       display: block;
@@ -900,8 +900,8 @@ export function renderPassportView(container, navigate) {
         ${recRoute ? `<p class="small muted" style="margin-top:10px">推荐起点：${esc(recRoute.title)}</p>` : ''}
       </section>
 
-      <nav class="pp-tabs" role="tablist" aria-label="护照翻页目录">
-        <button class="pp-tab" type="button" role="tab" aria-selected="true" data-page="all">全本阅览</button>
+      <nav class="pp-tabs" role="tablist" aria-label="护照内容筛选">
+        <button class="pp-tab" type="button" role="tab" aria-selected="true" data-page="all">全部</button>
         <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="stamps">印章</button>
         <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="growth">成长</button>
         <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="share">分享</button>
@@ -910,34 +910,24 @@ export function renderPassportView(container, navigate) {
       <div class="pp-pages" id="pp-pages">
         <section class="pp-leaf" data-leaf="stamps" aria-label="护照印章收集槽">
           <div class="pp-folio-head">
-            <h2><span class="pp-folio-num">P.01</span>朱砂印章收集槽</h2>
+            <h2><span class="pp-folio-num">01</span>朱砂印章收集槽</h2>
             <span class="pp-folio-sub">${sum.stampCount}/${ROUTES.length} 已盖</span>
           </div>
           <div class="pp-stamp-grid">${stampsHtml}</div>
           <p class="small muted" style="margin-top:10px">点击任意印章槽可直接进入对应路径学习，完成全部任务与后测即可落印盖章。</p>
-          <div class="pp-pager" data-pager="stamps" hidden>
-            <button class="btn" type="button" disabled>← 上一页</button>
-            <span class="pp-pager-info">第 1 / 3 页</span>
-            <button class="btn btn-seal-outline" type="button" data-goto="growth">翻到成长页 →</button>
-          </div>
         </section>
 
         <section class="pp-leaf" data-leaf="growth" aria-label="前后测成长摘要">
           <div class="pp-folio-head">
-            <h2><span class="pp-folio-num">P.02</span>前后测成长摘要</h2>
+            <h2><span class="pp-folio-num">02</span>前后测成长摘要</h2>
             <span class="pp-folio-sub">只和自己比</span>
           </div>
           ${growthHtml}
-          <div class="pp-pager" data-pager="growth" hidden>
-            <button class="btn" type="button" data-goto="stamps">← 印章页</button>
-            <span class="pp-pager-info">第 2 / 3 页</span>
-            <button class="btn btn-seal-outline" type="button" data-goto="share">翻到分享页 →</button>
-          </div>
         </section>
 
         <section class="pp-leaf share-wrap" data-leaf="share" aria-label="9:16 成长分享图">
           <div class="pp-folio-head" style="margin-bottom:4px">
-            <h2><span class="pp-folio-num">P.03</span>9:16 成长分享图</h2>
+            <h2><span class="pp-folio-num">03</span>9:16 成长分享图</h2>
             <span class="pp-folio-sub">${SHARE_CARD_SPEC.width}×${SHARE_CARD_SPEC.height} PNG</span>
           </div>
 
@@ -956,12 +946,6 @@ export function renderPassportView(container, navigate) {
           ${canCopyImage ? '<button class="btn btn-ghost btn-block" type="button" id="copy-img">复制高清图到剪贴板</button>' : ''}
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
           <div id="img-preview"></div>
-
-          <div class="pp-pager" data-pager="share" hidden>
-            <button class="btn" type="button" data-goto="growth">← 成长页</button>
-            <span class="pp-pager-info">第 3 / 3 页</span>
-            <button class="btn btn-seal-outline" type="button" data-goto="all">展开全本</button>
-          </div>
         </section>
       </div>
 
@@ -998,40 +982,22 @@ export function renderPassportView(container, navigate) {
     }
   }
 
-  // 护照翻页交互
+  // 平滑模块筛选（无翻页动画）
   const tabs = Array.from(container.querySelectorAll('.pp-tab'));
   const leaves = Array.from(container.querySelectorAll('.pp-leaf'));
-  const pagers = Array.from(container.querySelectorAll('.pp-pager'));
 
-  function setBookletPage(pageKey, animate = true) {
+  function setSectionFilter(pageKey) {
     tabs.forEach((t) => {
       t.setAttribute('aria-selected', String(t.dataset.page === pageKey));
     });
     const isAll = pageKey === 'all';
     leaves.forEach((leaf) => {
-      const show = isAll || leaf.dataset.leaf === pageKey;
-      leaf.classList.toggle('is-hidden', !show);
-      if (show && animate && !isAll) {
-        leaf.classList.remove('is-flipping');
-        void leaf.offsetWidth;
-        leaf.classList.add('is-flipping');
-      } else {
-        leaf.classList.remove('is-flipping');
-      }
-    });
-    pagers.forEach((pager) => {
-      pager.hidden = isAll;
+      leaf.classList.toggle('is-hidden', !(isAll || leaf.dataset.leaf === pageKey));
     });
   }
 
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => setBookletPage(tab.dataset.page, true));
-  });
-  container.querySelectorAll('[data-goto]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setBookletPage(btn.dataset.goto, true);
-      container.querySelector('.pp-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    tab.addEventListener('click', () => setSectionFilter(tab.dataset.page));
   });
 
   const toastEl = container.querySelector('#toast');

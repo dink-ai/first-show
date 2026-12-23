@@ -1,6 +1,7 @@
 /* Owned by Claude (feat-ui-passport) */
 import { store } from '../state/store.js';
 import { ROUTES } from '../data/routes.js';
+import { createConcertStage3D } from '../components/scene3d.js';
 
 const NUMERALS = ['一', '二', '三', '四'];
 
@@ -13,7 +14,7 @@ function splitTitle(title) {
   return { main: main || title, sub: sub || '' };
 }
 
-/** 极简美术馆精印朱砂印章 + 音乐厅声学拱弧徽记（纯矢量，克制高级） */
+/** 极简音乐厅声学拱弧 + 朱砂「美育护照」印章徽记 */
 function editorialEmblem() {
   return `
     <div class="hero-emblem" aria-hidden="true">
@@ -40,29 +41,23 @@ export function renderHomeView(container, navigate) {
   const state = store.getState();
   const profile = state.profile;
   const stamped = Object.keys(state.stamps || {}).length;
-  const doneTasks = Object.values(state.completedTasks || {}).reduce(
-    (n, m) => n + Object.keys(m || {}).length,
-    0
-  );
-  const hasProgress = Boolean(profile) || stamped > 0 || doneTasks > 0;
   const recId = profile?.recommendedRouteId || null;
 
-  const programme = ROUTES.map((r, i) => {
-    const { main, sub } = splitTitle(r.title);
+  const compactRoutes = ROUTES.map((r, i) => {
+    const { main } = splitTitle(r.title);
     const done = Object.keys(state.completedTasks?.[r.id] || {}).length;
     const total = r.tasks?.length || 3;
-    const stamp = state.stamps?.[r.id];
-    const status = stamp ? '已盖章' : done > 0 ? `已学 ${done}/${total}` : recId === r.id ? '为你推荐' : esc(r.duration);
+    const stamp = Boolean(state.stamps?.[r.id]);
+    const isRec = !stamp && recId === r.id;
+    const statusText = stamp ? '已盖章' : done > 0 ? `进行中 ${done}/${total}` : isRec ? '推荐起点' : '未盖章';
     return `
       <li>
-        <a class="pg-row${stamp ? ' is-stamped' : ''}${recId === r.id ? ' is-rec' : ''}" href="#route/${esc(r.id)}">
-          <span class="pg-no">${NUMERALS[i] || i + 1}</span>
-          <span class="pg-body">
-            <span class="pg-title">${esc(main)}</span>
-            <span class="pg-sub">${esc(sub)}</span>
-          </span>
-          <span class="pg-leader" aria-hidden="true"></span>
-          <span class="pg-status">${status}</span>
+        <a class="rt-pill${stamp ? ' is-stamped' : ''}${isRec ? ' is-rec' : ''}" href="#route/${esc(r.id)}">
+          <div class="rt-pill-top">
+            <span class="rt-pill-no">路径${NUMERALS[i] || i + 1}</span>
+            <span class="rt-pill-badge">${statusText}</span>
+          </div>
+          <strong class="rt-pill-title">${esc(main)}</strong>
         </a>
       </li>`;
   }).join('');
@@ -80,12 +75,20 @@ export function renderHomeView(container, navigate) {
             </p>
             <div class="hero-actions">
               <button class="btn btn-primary" id="start-quiz" type="button">${profile ? '重新做观演困惑调查' : '开始 12 题观演困惑调查'}</button>
-              <button class="btn" id="go-routes" type="button">直接选一条路径</button>
+              <button class="btn" id="go-routes" type="button">查看 3 条路径详情</button>
             </div>
             <p class="hero-note">约 3 分钟匹配适合你的起点 · 完全匿名 · 无需登录</p>
           </div>
           ${editorialEmblem()}
         </div>
+      </section>
+
+      <section class="compact-routes reveal-stagger" aria-labelledby="programme-title">
+        <div class="compact-routes-head">
+          <h2 id="programme-title">三条入门路径</h2>
+          <a class="compact-routes-count" href="#passport">已盖章 <strong>${stamped}/${ROUTES.length}</strong></a>
+        </div>
+        <ol class="rt-pill-grid">${compactRoutes}</ol>
       </section>
 
       <section class="feature-strip reveal-stagger" aria-label="这本护照能帮你什么">
@@ -97,37 +100,26 @@ export function renderHomeView(container, navigate) {
         <div class="feature-item">
           <span class="feature-tag">02 · 3D 舞台</span>
           <strong>一眼认清乐团声部</strong>
-          <p>任务内置可旋转 3D 音乐厅声部图，提前认识指挥、弦乐、木管与铜管。</p>
+          <p>交互式 3D 音乐厅声部图，提前认识指挥、弦乐、木管与铜管。</p>
         </div>
         <div class="feature-item">
           <span class="feature-tag">03 · 盖朱砂章</span>
           <strong>前后测看见自己成长</strong>
-          <p>学前学后各答一次同样的 5 题，完成路径解锁朱砂印章与成长护照。</p>
+          <p>学前学后各答一次同样的 5 题，完成路径解锁朱砂印章。</p>
         </div>
       </section>
 
-      <section class="programme reveal-stagger" aria-labelledby="programme-title">
-        <header class="block-head">
-          <h2 id="programme-title">三条入门路径</h2>
-          <p>由浅入深，每条约 15 分钟，任选一条开始。</p>
-        </header>
-        <ol class="pg-list">${programme}</ol>
-      </section>
-
-      ${
-        hasProgress
-          ? `
-      <section class="home-status" aria-label="我的进度">
-        <div class="stat"><strong>${doneTasks}</strong><span>已完成任务</span></div>
-        <div class="stat"><strong>${stamped}<small>/${ROUTES.length}</small></strong><span>已盖印章</span></div>
-        <button class="btn btn-seal-outline" id="go-passport" type="button">打开我的护照</button>
-      </section>`
-          : ''
-      }
+      <div class="reveal-stagger" id="home-stage-3d-host"></div>
     </div>
   `;
 
+  container.querySelector('#home-stage-3d-host')?.append(
+    createConcertStage3D({
+      initialSection: 'strings',
+      title: '音乐厅舞台上，谁坐在哪里',
+    })
+  );
+
   container.querySelector('#start-quiz')?.addEventListener('click', () => navigate('#quiz'));
   container.querySelector('#go-routes')?.addEventListener('click', () => navigate('#routes'));
-  container.querySelector('#go-passport')?.addEventListener('click', () => navigate('#passport'));
 }

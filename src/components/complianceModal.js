@@ -29,15 +29,15 @@ const MODAL_CSS = `
   cursor: pointer;
 }
 .fs-compliance-trigger:hover {
-  color: var(--ink-primary, #18213A);
-  border-color: var(--ink-primary, #18213A);
+  color: var(--ink-primary, #1B1816);
+  border-color: var(--ink-primary, #1B1816);
   background: transparent;
 }
 .fs-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(24, 33, 58, 0.48);
+  background: rgba(27, 24, 22, 0.48);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
@@ -63,10 +63,10 @@ const MODAL_CSS = `
   display: flex;
   flex-direction: column;
   background: var(--bg-paper, #FAF9F6);
-  color: var(--ink-primary, #18213A);
+  color: var(--ink-primary, #1B1816);
   border: 1px solid var(--line, #DCDBD4);
   border-radius: var(--radius-lg, 20px);
-  box-shadow: 0 18px 48px rgba(24, 33, 58, 0.20);
+  box-shadow: 0 18px 48px rgba(27, 24, 22, 0.20);
   overflow: hidden;
   transform: translateY(14px);
   transition: transform 0.22s ease;
@@ -94,7 +94,7 @@ const MODAL_CSS = `
   font-family: var(--font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
   font-size: 18px;
   line-height: 1.3;
-  color: var(--ink-primary, #18213A);
+  color: var(--ink-primary, #1B1816);
 }
 .fs-modal-close {
   flex-shrink: 0;
@@ -104,14 +104,14 @@ const MODAL_CSS = `
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--ink-secondary, #454B5F);
+  color: var(--ink-secondary, #4D4742);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 .fs-modal-close:hover {
   background: var(--bg-subtle, #EDECE6);
-  color: var(--ink-primary, #18213A);
+  color: var(--ink-primary, #1B1816);
 }
 .fs-modal-tabs {
   display: grid;
@@ -127,7 +127,7 @@ const MODAL_CSS = `
   border-radius: 10px;
   border: 1px solid var(--line, #DCDBD4);
   background: var(--bg-paper, #FAF9F6);
-  color: var(--ink-secondary, #454B5F);
+  color: var(--ink-secondary, #4D4742);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -144,7 +144,7 @@ const MODAL_CSS = `
   padding: 16px 18px 20px;
   font-size: 13.5px;
   line-height: 1.68;
-  color: var(--ink-secondary, #454B5F);
+  color: var(--ink-secondary, #4D4742);
 }
 .fs-modal-panel[hidden] {
   display: none;
@@ -159,7 +159,7 @@ const MODAL_CSS = `
 .fs-modal-card h4 {
   font-family: var(--font-serif, "Songti SC", "Noto Serif SC", Georgia, serif);
   font-size: 15px;
-  color: var(--ink-primary, #18213A);
+  color: var(--ink-primary, #1B1816);
   margin-bottom: 6px;
 }
 .fs-modal-list {

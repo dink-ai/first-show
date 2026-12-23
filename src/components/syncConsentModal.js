@@ -13,7 +13,7 @@ const OVERLAY_CSS = `
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(24, 33, 58, 0.38);
+  background: rgba(27, 24, 22, 0.38);
   backdrop-filter: saturate(160%) blur(10px);
   -webkit-backdrop-filter: saturate(160%) blur(10px);
   opacity: 0;
@@ -65,7 +65,7 @@ const OVERLAY_CSS = `
 .fs-welcome-lead {
   font-size: 14px;
   line-height: 1.7;
-  color: var(--ink-secondary, #454B5F);
+  color: var(--ink-secondary, #4D4742);
   margin-bottom: 18px;
 }
 .fs-welcome-primary {
@@ -112,7 +112,7 @@ const OVERLAY_CSS = `
 }
 .fs-welcome-skip:hover {
   opacity: 1;
-  color: var(--ink-secondary, #454B5F);
+  color: var(--ink-secondary, #4D4742);
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-welcome-backdrop,

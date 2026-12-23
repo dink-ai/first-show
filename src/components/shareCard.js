@@ -10,8 +10,8 @@ const PALETTE = {
   card: '#FAF9F6',
   subtle: '#F3ECE1',
   recessed: '#EDECE6',
-  inkPrimary: '#18213A',
-  inkSecondary: '#454B5F',
+  inkPrimary: '#1B1816',
+  inkSecondary: '#4D4742',
   inkMuted: '#7E818D',
   sealRed: '#B03A24',
   sealRedDeep: '#842D20',
@@ -102,9 +102,9 @@ function drawPaperTexture(ctx, width, height) {
 
   // Subtle passport-book spine shadow along left margin
   const spineGrad = ctx.createLinearGradient(0, 0, 74, 0);
-  spineGrad.addColorStop(0, 'rgba(24, 33, 58, 0.055)');
-  spineGrad.addColorStop(0.45, 'rgba(24, 33, 58, 0.015)');
-  spineGrad.addColorStop(1, 'rgba(24, 33, 58, 0)');
+  spineGrad.addColorStop(0, 'rgba(27, 24, 22, 0.055)');
+  spineGrad.addColorStop(0.45, 'rgba(27, 24, 22, 0.015)');
+  spineGrad.addColorStop(1, 'rgba(27, 24, 22, 0)');
   ctx.fillStyle = spineGrad;
   ctx.fillRect(0, 0, 74, height);
 

@@ -9,8 +9,8 @@ const STAGE_SECTIONS = [
     id: 'conductor',
     label: '指挥台',
     en: 'CONDUCTOR',
-    color: '#ECE6D5',
-    fill: 'rgba(236, 230, 213, 0.16)',
+    color: '#E06252',
+    fill: 'rgba(166, 43, 31, 0.28)',
     tip: '位于舞台正中前方，用手势和呼吸统一全团速度、力度与声部进入时机。',
     rInner: 0,
     rOuter: 0.4,
@@ -22,8 +22,8 @@ const STAGE_SECTIONS = [
     id: 'strings',
     label: '弦乐',
     en: 'STRINGS',
-    color: '#ECE6D5',
-    fill: 'rgba(236, 230, 213, 0.16)',
+    color: '#E06252',
+    fill: 'rgba(166, 43, 31, 0.28)',
     tip: '坐在舞台最前排半圆（小提琴、中提琴、大提琴、低音提琴），常负责主旋律与连绵温暖的底色。',
     rInner: 0.62,
     rOuter: 1.32,
@@ -35,8 +35,8 @@ const STAGE_SECTIONS = [
     id: 'woodwinds',
     label: '木管',
     en: 'WOODWINDS',
-    color: '#ECE6D5',
-    fill: 'rgba(236, 230, 213, 0.16)',
+    color: '#E06252',
+    fill: 'rgba(166, 43, 31, 0.28)',
     tip: '位于舞台中区台阶（长笛、双簧管、单簧管、巴松），音色灵动清澈，像在乐队里讲故事的人物声线。',
     rInner: 1.4,
     rOuter: 1.98,
@@ -48,8 +48,8 @@ const STAGE_SECTIONS = [
     id: 'brass',
     label: '铜管',
     en: 'BRASS',
-    color: '#ECE6D5',
-    fill: 'rgba(236, 230, 213, 0.16)',
+    color: '#E06252',
+    fill: 'rgba(166, 43, 31, 0.28)',
     tip: '位于中后排高台（圆号、小号、长号、大号），音色明亮辉煌，负责高潮推进与宏大轮廓。',
     rInner: 2.04,
     rOuter: 2.55,
@@ -61,8 +61,8 @@ const STAGE_SECTIONS = [
     id: 'percussion',
     label: '打击乐',
     en: 'PERCUSSION',
-    color: '#ECE6D5',
-    fill: 'rgba(236, 230, 213, 0.16)',
+    color: '#E06252',
+    fill: 'rgba(166, 43, 31, 0.28)',
     tip: '位于舞台最后排最高处（定音鼓、大鼓、钹等），稳稳托住节奏重心与戏剧性爆发。',
     rInner: 2.6,
     rOuter: 3.02,
@@ -510,7 +510,7 @@ export function createConcertStage3D({ initialSection = 'strings', title = '3D �
       topPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
       for (let i = basePts.length - 1; i >= 0; i--) ctx.lineTo(basePts[i].sx, basePts[i].sy);
       ctx.closePath();
-      ctx.fillStyle = isActive ? 'rgba(236, 230, 213, 0.12)' : 'rgba(244, 240, 231, 0.03)';
+      ctx.fillStyle = isActive ? 'rgba(166, 43, 31, 0.24)' : 'rgba(244, 240, 231, 0.03)';
       ctx.fill();
 
       // 顶面线框与克制填色
