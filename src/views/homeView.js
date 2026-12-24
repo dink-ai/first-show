@@ -49,7 +49,7 @@ export function renderHomeView(container, navigate) {
     const total = r.tasks?.length || 3;
     const stamp = Boolean(state.stamps?.[r.id]);
     const isRec = !stamp && recId === r.id;
-    const statusText = stamp ? '已盖章' : done > 0 ? `进行中 ${done}/${total}` : isRec ? '推荐起点' : '未盖章';
+    const statusText = stamp ? '已盖章' : done > 0 ? `${done}/${total}` : isRec ? '推荐' : '未盖章';
     return `
       <li>
         <a class="rt-pill${stamp ? ' is-stamped' : ''}${isRec ? ' is-rec' : ''}" href="#route/${esc(r.id)}">
@@ -68,7 +68,10 @@ export function renderHomeView(container, navigate) {
         <div class="hero-main">
           <div class="hero-text">
             <span class="hero-kicker">古典音乐零基础入门 · 大学生校园美育电子护照</span>
-            <h1 class="hero-title" id="cover-title">第一场</h1>
+            <div class="hero-title-row">
+              <h1 class="hero-title" id="cover-title">第一场</h1>
+              <div class="hero-emblem-mobile" aria-hidden="true">${editorialEmblem()}</div>
+            </div>
             <p class="hero-sub">帮没有音乐基础的你，轻松听懂并享受古典音乐</p>
             <p class="hero-lead">
               专为非艺术类同学打造。不用背枯燥乐理，15 分钟带你认清交响乐团舞台分工、抓住听觉层次、拿捏观演礼仪——让古典音乐不再“高高在上”，把第一次走进音乐厅变成真正放松的享受。

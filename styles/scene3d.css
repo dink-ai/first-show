@@ -198,7 +198,11 @@
 }
 
 @media (max-width: 520px) {
-  .stage3d-card { padding: 18px 16px; border-radius: var(--radius-md); }
-  .stage3d-viewport { height: 236px; }
+  .stage3d-card { padding: 16px 14px; border-radius: var(--radius-md); gap: 12px; }
+  .stage3d-head h3 { font-size: 16px; }
+  .stage3d-viewport { height: 220px; }
+  .stage3d-chips { flex-wrap: nowrap; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .stage3d-chip { flex: 1 0 auto; min-height: 30px; padding: 0 9px; font-size: 12px; text-align: center; }
+  .stage3d-info { font-size: 13px; }
   .acoustic-viewport { aspect-ratio: 4 / 3.4; }
 }

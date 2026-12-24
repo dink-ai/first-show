@@ -41,8 +41,8 @@
   --w-wide: 1060px;
 
   --font-pixel: "Silkscreen", "Fusion Pixel 12px Monospaced zh_hans", "Zpix", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", "Source Han Serif", Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "Source Han Serif", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
 }
 
 * {
@@ -57,6 +57,8 @@ html, body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -216,12 +218,13 @@ body.sidebar-locked { overflow: hidden; }
 
 @media (max-width: 560px) {
   .pill-nav-wrap { padding: 10px 10px 4px; }
-  .pill-nav { padding: 4px; gap: 2px; }
+  .pill-nav { padding: 4px 6px; gap: 4px; }
   .pill-brand-name { display: none; }
   .pill-brand { padding-right: 0; }
-  .pill-nav-links a { padding: 0 11px; font-size: 13px; }
-  .pill-stamp-chip { padding: 0 10px; }
-  .pill-stamp-chip::before { display: none; }
+  .pill-nav-links { gap: 1px; }
+  .pill-nav-links a { min-height: 32px; padding: 0 11px; font-size: 12.5px; }
+  .pill-stamp-chip { min-height: 32px; padding: 0 8px; font-size: 12px; gap: 4px; }
+  .pill-stamp-chip::before { content: "印章"; font-size: 11px; }
 }
 
 /* ---------- 主内容区 ---------- */
