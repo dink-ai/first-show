@@ -1101,6 +1101,7 @@ export function renderQuizView(container, navigate) {
           <h3>${esc(route.title)}</h3>
           <p class="qz-rec-sub">${esc(route.subtitle || '')}</p>
           <p class="qz-rec-sum">${esc(route.summary || '')}</p>
+          <p class="small muted" style="margin-top:8px;line-height:1.7"><strong>推荐依据（规则推荐，非 AI）：</strong>系统按你 12 题调查中的困惑维度与音乐基础自评，用预设规则匹配建议起点；推荐只作参考，可自行选择其他阶段，但建议先完成必要的先修任务。</p>
           ${routeTasksHtml}
           <div class="stack" style="margin-top:16px">
             <button class="btn btn-primary btn-block" type="button" id="go-rec">开始这条路径 →</button>

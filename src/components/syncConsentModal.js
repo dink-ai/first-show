@@ -173,10 +173,10 @@ export function initSyncConsentModal() {
       <h2 class="fs-welcome-title" id="fs-welcome-title">欢迎翻开《第一场》</h2>
       <p class="fs-welcome-lead">
         艺术鉴赏不再“高高在上”。<br />
-        通过这本电子护照，用 15 分钟听懂你的第一场演出。
+        通过这本电子收集册，用 15 分钟听懂你的第一场演出。
       </p>
       <button class="fs-welcome-primary" type="button" id="fs-welcome-enter">
-        开启护照并开始体验
+        开启收集册并开始体验
       </button>
       <p class="fs-welcome-footnote">
         点击进入将开启匿名学习评估同步（无登录、不含姓名学号，仅用于校园美育教研改进）。

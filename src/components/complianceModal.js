@@ -272,7 +272,7 @@ function renderEvidencePanelHtml() {
       <ul class="fs-modal-list">
         <li><strong>前测 / 后测（每路线 5 题）</strong>：对比 15 分钟导览前后对声部、配器与剧场礼仪的理解变化。</li>
         <li><strong>自我效能感（每路线 3 题，1–5 分）</strong>：评估“敢走进音乐厅、能听出层次、愿意分享”的信心提升。</li>
-        <li><strong>任务完成与护照盖章</strong>：记录实际参与深度与下一步校园观演意愿。</li>
+        <li><strong>任务完成与收集册盖章</strong>：记录实际参与深度与下一步校园观演意愿。</li>
       </ul>
       <div class="fs-modal-metrics" aria-label="本机匿名学习进度概览">
         <div class="fs-modal-metric">
@@ -314,13 +314,13 @@ function renderAiPanelHtml() {
 function renderAudioPanelHtml() {
   return `
     <div class="fs-modal-card">
-      <span class="fs-modal-badge">零商业版权侵权风险</span>
+      <span class="fs-modal-badge">仅一首 CC0 音频 · 来源可查</span>
       <h4>示范音频与音乐素材版权说明</h4>
-      <p>为保障校园公益美育项目合规传播，本项目严禁使用未经授权的商业唱片母带音频：</p>
+      <p>为保障校园公益美育项目合规传播，本项目不使用未经授权的商业唱片母带音频。站内仅使用一首音频：</p>
       <ul class="fs-modal-list">
-        <li><strong>原型演示阶段</strong>：内置基于浏览器原生 <code>Web Audio API</code> 实时合成的旋律动机与声部示意片段，用于直观讲解音高、节奏与织体层次。</li>
-        <li><strong>校园落地替换路径</strong>：音频播放器已预留标准 <code>.mp3</code> 接口，上线校内版本时直接替换为团队成员及合作学生艺术团自录的 3 分钟语音导览与演奏片段。</li>
-        <li><strong>曲目范围</strong>：所涉经典音乐主题仅选取公共领域（Public Domain）经典作品或经校园艺术团书面确认授权的原创/排练片段，仅供非商业教学赏析。</li>
+        <li><strong>《茉莉花》FM 合成器演示</strong>：作者 Trz1118，2023 年发布于 Wikimedia Commons，许可为 CC0 1.0 Universal（公有领域奉献），可复制、修改与传播，无需许可。旋律为传统民歌，属公有领域。</li>
+        <li><strong>使用位置</strong>：仅用于主张页《茉莉花》案例的听辨演示（27 秒片段），文件为 <code>audio/mo-li-hua.mp3</code>。</li>
+        <li><strong>其余内容</strong>：除上述一首外，站内无其他录音音频；所涉经典音乐主题仅作文字导赏，谱例与录音如后续引入，须先核对权属并在此留痕。</li>
       </ul>
     </div>
   `;
@@ -331,7 +331,7 @@ function renderPrivacyPanelHtml() {
     <div class="fs-modal-card">
       <span class="fs-modal-badge">0 登录 · 默认仅本机 · 自愿匿名同步</span>
       <h4>零登录与匿名同步隐私保护说明</h4>
-      <p>《第一场》坚持“是学生自己的美育学习护照”，严格遵守以下隐私与非商业红线：</p>
+      <p>《第一场》坚持“是学生自己的美育学习收集册”，严格遵守以下隐私与非商业红线：</p>
       <ul class="fs-modal-list">
         <li><strong>不收集任何个人身份信息（PII）</strong>：无需注册登录，不索取学号、姓名、手机号或学院信息，不接入第三方统计埋点与商业广告。</li>
         <li><strong>本机保存与首次确认匿名同步</strong>：兴趣标签、任务进度、前/后测分数与印章笔记保存在当前浏览器的 <code>localStorage</code> 中；在首次进入引导页确认开启匿名同步后，会向学校端观察台发送可统计的匿名选项、分数与完成情况，不含姓名、学号或自由文本。</li>

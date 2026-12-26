@@ -16,6 +16,7 @@ const META_KEY = 'first_show_sync_meta_v1';
 const CLIENT_ID_KEY = 'first_show_anon_id';
 const SURVEY_HASH_KEY = 'first_show_sync_survey_v1';
 const LEARNING_HASH_KEY = 'first_show_sync_learning_v1';
+const FINAL_SURVEY_HASH_KEY = 'first_show_sync_final_survey_v1';
 const DEBOUNCE_MS = 600;
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -222,6 +223,31 @@ function buildLearningReport(anonymousId) {
   };
 }
 
+function buildFinalSurveyReport(anonymousId) {
+  let record = null;
+  try { record = JSON.parse(storageGet('first-show-final-survey') || 'null'); } catch { record = null; }
+  if (!record?.submittedAt || !record.answers || typeof record.answers !== 'object') return null;
+  const allowed = ['PU1','PU2','PU3','PU4','PU5','PU6','IM1','IM2','IM3','IM4','IM5','IM6','IM7',
+    'GE1','GE2','GE3','GE4','GE5','GE6','GE7','GE8','GE9','W1','B1','B2','B3','B4','B5'];
+  const answers = {};
+  for (const k of allowed) {
+    const v = record.answers[k];
+    if (typeof v === 'number' && Number.isFinite(v)) answers[k] = v;
+    else if (typeof v === 'string' && v) answers[k] = v;
+  }
+  if (Object.keys(answers).length < allowed.length) return null;
+  const report = {
+    schema: 'first-show-final-survey-v1',
+    type: 'final-survey',
+    anonymousId,
+    consent: true,
+    exportedAt: new Date().toISOString(),
+    submittedAt: record.submittedAt,
+    answers,
+  };
+  return { report, hash: fnv1a(JSON.stringify(answers)) };
+}
+
 let enabled = loadEnabled();
 let meta = loadMeta();
 if (meta.state === 'syncing') meta = { ...meta, state: 'pending', pending: true };
@@ -279,6 +305,7 @@ async function syncNow(reason = 'manual') {
     const anonymousId = getOrCreateClientId();
     const survey = buildSurveyReport(anonymousId);
     const learning = buildLearningReport(anonymousId);
+    const finalSurvey = buildFinalSurveyReport(anonymousId);
     const jobs = [];
 
     if (survey && storageGet(SURVEY_HASH_KEY) !== survey.hash) {
@@ -287,8 +314,11 @@ async function syncNow(reason = 'manual') {
     if (learning && storageGet(LEARNING_HASH_KEY) !== learning.hash) {
       jobs.push({ report: learning.report, hash: learning.hash, hashKey: LEARNING_HASH_KEY });
     }
+    if (finalSurvey && storageGet(FINAL_SURVEY_HASH_KEY) !== finalSurvey.hash) {
+      jobs.push({ report: finalSurvey.report, hash: finalSurvey.hash, hashKey: FINAL_SURVEY_HASH_KEY });
+    }
 
-    const hasAnyReport = Boolean(survey || learning);
+    const hasAnyReport = Boolean(survey || learning || finalSurvey);
     if (!jobs.length) {
       meta = { ...meta, state: hasAnyReport ? 'synced' : 'idle', pending: false };
       saveMeta(meta);

@@ -259,7 +259,7 @@ function renderCompletion(container, route, preScore, postScore, efficacy, navig
     <section class="learning-panel card stamp-result">
       <header class="stamp-result__head">
         <div>
-          <span class="learning-kicker">学习护照已盖章</span>
+          <span class="learning-kicker">学习收集册已盖章</span>
           <h2>这一场，已经成为你的经验</h2>
         </div>
         <div class="stamp-result__seal${animateSeal ? ' is-new' : ''}">${escapeHtml(route.stampLabel)}</div>
@@ -275,7 +275,7 @@ function renderCompletion(container, route, preScore, postScore, efficacy, navig
       </section>
       <p class="quiz-feedback">自我效能平均 ${ (efficacy.efficacy.reduce((sum, value) => sum + value, 0) / efficacy.efficacy.length).toFixed(1) } / 5。下次再选一条路线，把好奇心带到现场。</p>
       <div class="learning-actions">
-        <button class="btn btn-primary" type="button" data-to-passport>查看我的护照</button>
+        <button class="btn btn-primary" type="button" data-to-passport>查看我的收集册</button>
         <button class="btn btn-ghost" type="button" data-to-routes>探索另一条路线</button>
       </div>
     </section>
@@ -318,6 +318,12 @@ export function renderLearnView(container, routeId, navigate) {
           <h1>${escapeHtml(route.title)}</h1>
           <p>${escapeHtml(route.summary)}</p>
           <p class="learn-hero__sub">${escapeHtml(route.subtitle)}</p>
+          <p class="small" style="color:var(--seal-red);font-weight:700;margin-top:8px">${escapeHtml(route.chain || '')}</p>
+          <div class="dual-task">
+            <div><span class="dual-task-tag">专业学生任务</span><p>${escapeHtml(route.proTask || '')}</p></div>
+            <div><span class="dual-task-tag alt">非专业学生任务</span><p>${escapeHtml(route.nonProTask || '')}</p></div>
+          </div>
+          <p class="small muted" style="margin-top:8px">本阶段约 15 分钟为初步体验；艺术创作与线下实践可延伸至课外。</p>
           ${renderProgress(route, phase, taskIndex)}
         </section>
         <div data-phase></div>

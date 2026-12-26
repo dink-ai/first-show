@@ -1,5 +1,5 @@
 /* Owned by Claude (feat-ui-passport)
-   视觉系统：护照墨蓝 · 朱砂印章 · 节目单纸 · 移动端优先 */
+   视觉系统：收集册墨蓝 · 朱砂印章 · 节目单纸 · 移动端优先 */
 
 /* ---------- 基础排版 ---------- */
 .app-main h1,
@@ -764,7 +764,7 @@
 .route-stamp.on { color: var(--seal-red); font-weight: 600; }
 .route-stamp svg { flex: none; width: 40px; height: 40px; }
 
-/* ---------- 学习护照 ---------- */
+/* ---------- 学习收集册 ---------- */
 .passport-cover {
   padding: 20px 16px;
   border-radius: var(--radius-lg);
@@ -1034,7 +1034,7 @@
   color: #FFFFFF;
 }
 
-/* ---------- 护照封皮：极简平装朱砂红封卡（无翻页/书脊拟物） ---------- */
+/* ---------- 收集册封皮：极简平装朱砂红封卡（无翻页/书脊拟物） ---------- */
 .view.pp-booklet .pp-cover {
   padding: 26px 24px;
   border: 0;
@@ -1091,7 +1091,7 @@
 }
 .view.pp-booklet .pp-cover .btn-seal-outline:hover { background: #FFF2D6; }
 
-/* 去掉护照翻页、折页、书脊虚线与页边叠影 */
+/* 去掉收集册翻页、折页、书脊虚线与页边叠影 */
 .view.pp-booklet .pp-pages {
   perspective: none;
 }
@@ -1130,3 +1130,103 @@
 @media (min-width: 900px) {
   body[data-view="routes"] .view > .btn-block { width: auto; align-self: center; padding: 0 36px; }
 }
+
+/* ===== 改版新增：旅程时间轴 / 对照表 / 引言横幅 ===== */
+.journey { margin: 28px 0; padding: 26px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-card, #fffdf8); }
+.journey h2 { margin: 0 0 4px; font-size: 22px; }
+.journey-sub { margin: 0 0 20px; color: var(--ink-muted); font-size: 14px; }
+.journey-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+.journey-track::before { content: ""; position: absolute; top: 17px; left: 16%; right: 16%; height: 2px; background: repeating-linear-gradient(90deg, var(--seal-red) 0 6px, transparent 6px 12px); opacity: .55; }
+.journey-step { text-align: center; padding: 0 12px; position: relative; }
+.journey-dot { width: 36px; height: 36px; margin: 0 auto 10px; border-radius: 50%; background: var(--seal-red); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; position: relative; z-index: 1; box-shadow: 0 4px 14px rgba(166,43,31,.35); }
+.journey-step strong { display: block; font-size: 16px; margin-bottom: 6px; }
+.journey-step p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+.journey-step .journey-ver { display: inline-block; margin-bottom: 8px; font-size: 11px; letter-spacing: .12em; color: var(--seal-red); border: 1px solid var(--seal-red); border-radius: 999px; padding: 2px 10px; }
+@media (max-width: 720px) { .journey-track { grid-template-columns: 1fr; gap: 22px; } .journey-track::before { display: none; } }
+
+.compare { margin: 28px 0; padding: 26px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-card, #fffdf8); }
+.compare h2 { margin: 0 0 4px; font-size: 22px; }
+.compare-sub { margin: 0 0 18px; color: var(--ink-muted); font-size: 14px; }
+.compare-grid { display: grid; grid-template-columns: 92px 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; line-height: 1.65; }
+.compare-grid > div { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.compare-grid .cg-head { font-weight: 700; background: rgba(166,43,31,.07); }
+.compare-grid .cg-row-label { font-weight: 700; color: var(--seal-red); background: rgba(166,43,31,.04); }
+.compare-grid > div:nth-last-child(-n+3) { border-bottom: 0; }
+@media (max-width: 720px) { .compare-grid { grid-template-columns: 64px 1fr 1fr; font-size: 12.5px; } .compare-grid > div { padding: 10px; } }
+
+.quote-banner { margin: 28px 0; padding: 34px 26px; border-radius: 18px; text-align: center; background: linear-gradient(135deg, #8e2418, var(--seal-red)); color: #fdf6ec; }
+.quote-banner .qb-big { font-size: clamp(22px, 4vw, 32px); font-weight: 700; letter-spacing: .06em; margin: 0 0 10px; }
+.quote-banner .qb-small { margin: 0; font-size: 14px; opacity: .88; line-height: 1.8; }
+
+/* 主张页转场 */
+.view-enter { animation: viewEnter .55s ease both; }
+@keyframes viewEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.view-exit { animation: viewExit .45s ease both; }
+@keyframes viewExit { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-18px) scale(.995); } }
+.why-enter-bar { position: sticky; bottom: 16px; display: flex; justify-content: center; gap: 12px; margin: 30px 0 6px; z-index: 5; }
+.why-enter-bar .btn-primary { box-shadow: 0 10px 28px rgba(166,43,31,.38); padding: 14px 34px; font-size: 16px; }
+
+/* 中国音乐重点突出 */
+.cn-accent { color: var(--seal-red); font-weight: 900; }
+.hero-sub .cn-accent { font-size: 1.18em; letter-spacing: .04em; }
+.journey-step.is-goal .journey-dot { width: 46px; height: 46px; font-size: 16px; box-shadow: 0 6px 20px rgba(166,43,31,.5); }
+.journey-step.is-goal strong { color: var(--seal-red); font-size: 18px; }
+.journey-step.is-goal { background: rgba(166,43,31,.06); border: 1.5px solid rgba(166,43,31,.35); border-radius: 14px; padding: 14px 12px 16px; margin-top: -14px; }
+.compare-grid .cg-cn { background: rgba(166,43,31,.07); font-weight: 600; }
+.qb-cn { font-size: 1.25em; text-decoration: underline; text-decoration-color: rgba(253,246,236,.65); text-underline-offset: 8px; }
+.why-lead-cn { font-size: 17px; line-height: 1.8; }
+.cn-soft { font-weight: 600; }
+.why-lead-cn .cn-accent { font-size: 1.15em; }
+
+/* 手机端路径卡链条标签防溢出 */
+@media (max-width: 720px) {
+  .rt-pill-top { flex-wrap: wrap; }
+  .rt-pill-no { font-size: 11px; line-height: 1.5; }
+  .rt-pill-badge { font-size: 10.5px; padding: 1px 7px; }
+}
+
+/* 双路径分层任务 + 茉莉花案例（2026-12-25 指导方案改版） */
+.dual-task { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.dual-task > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: rgba(166,43,31,.03); }
+.dual-task p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; }
+.dual-task-tag { display: inline-block; font-size: 11px; letter-spacing: .12em; font-weight: 700; color: #fff; background: var(--seal-red); border-radius: 999px; padding: 2px 10px; }
+.dual-task-tag.alt { background: transparent; color: var(--seal-red); border: 1px solid var(--seal-red); }
+@media (max-width: 720px) { .dual-task { grid-template-columns: 1fr; } }
+.case-steps { margin: 0 0 18px; padding-left: 22px; line-height: 1.9; font-size: 14px; }
+.case-demo { border: 1px dashed rgba(166,43,31,.45); border-radius: 14px; padding: 16px; background: rgba(166,43,31,.03); }
+.case-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-btn.is-picked { background: var(--seal-red); color: #fff; border-color: var(--seal-red); }
+.case-card { margin-top: 16px; border: 1.5px solid rgba(166,43,31,.4); border-radius: 14px; padding: 16px 18px; background: var(--bg-card, #fffdf8); }
+
+/* ---------- 收束调查 28 题 ---------- */
+.fs-view{display:flex;flex-direction:column;gap:16px}
+.fs-lead{line-height:1.8}
+.fs-refs-head{font-size:13px;line-height:1.8}
+.fs-refs-head a,.fs-refs a{color:var(--seal-red);word-break:break-all}
+.fs-progress-wrap{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:12px;background:var(--bg-chrome);backdrop-filter:blur(8px);padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.fs-progress-track{flex:1;height:8px;background:var(--bg-subtle);border-radius:99px;overflow:hidden}
+.fs-progress-fill{height:100%;background:var(--seal-red);border-radius:99px;transition:width .25s}
+.fs-progress-text{font-size:13px;font-weight:700;white-space:nowrap}
+.fs-section h2{margin-bottom:2px}
+.fs-en-title{font-size:12px;color:var(--ink-muted);letter-spacing:.04em;margin:0}
+.fs-source{font-size:12px;color:var(--ink-muted);line-height:1.6;margin:6px 0 0}
+.fs-guide{font-size:15px;line-height:1.7;margin:10px 0 0}
+.fs-item{padding:16px 0;border-top:1px solid var(--line)}
+.fs-en{font-size:12px;line-height:1.6;color:var(--ink-muted);margin:0 0 4px}
+.fs-code{font-weight:700;color:var(--seal-red)}
+.fs-zh{font-size:17px;line-height:1.65;font-weight:600;margin:0 0 12px}
+.fs-scale{display:flex;gap:6px}
+.fs-opt{flex:1;min-height:44px;border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-card);font-size:16px;font-weight:700;cursor:pointer}
+.fs-opt.is-on{background:var(--seal-red);border-color:var(--seal-red);color:#fff}
+.fs-scale-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted);margin-top:6px}
+.fs-choices{display:flex;flex-wrap:wrap;gap:8px}
+.fs-choice{min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:99px;background:var(--bg-card);font-size:16px;cursor:pointer}
+.fs-choice.is-on{background:var(--seal-red);border-color:var(--seal-red);color:#fff}
+.fs-number{width:160px;min-height:44px;font-size:17px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--bg-card)}
+.fs-submit{min-height:52px;font-size:17px}
+.fs-submit:disabled{opacity:.45}
+.fs-summary p{line-height:1.9;margin:6px 0}
+.fs-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fs-refs{font-size:12px;color:var(--ink-muted);line-height:1.8}
+.fs-refs h3{font-size:14px;color:var(--ink-secondary)}
+@media (max-width:480px){.fs-zh{font-size:16px}.fs-opt{min-height:42px}}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 《第一场 · 大学生校园美育入门护照》静态与模块冒烟校验脚本 (Node ESM, 零依赖)
+ * 《第一场 · 大学生校园美育入门收集册》静态与模块冒烟校验脚本 (Node ESM, 零依赖)
  * 用法：node scripts/smoke-check.mjs
  */
 
@@ -488,7 +488,7 @@ async function checkDocsAndComplianceRedlines() {
 }
 
 async function main() {
-  console.log('《第一场 · 大学生校园美育入门护照》冒烟自检启动...');
+  console.log('《第一场 · 大学生校园美育入门收集册》冒烟自检启动...');
   console.log(`项目根目录：${ROOT}`);
 
   await checkStaticFiles();

@@ -450,7 +450,7 @@ export function renderPassportShareCanvas(options = {}) {
 
   const evidence = summarizeEvidence(state, routes);
   const dateText = options.dateText || formatDate();
-  const holderLabel = options.holderLabel || '我的校园美育学习护照';
+  const holderLabel = options.holderLabel || '我的校园美育学习收集册';
   const campusLabel = options.campusLabel || 'FIRST SHOW · 大学生校园美育入门计划';
 
   // 1. Paper backdrop & editorial double frame
@@ -898,7 +898,7 @@ export function renderPassportShareCanvas(options = {}) {
   ctx.fillStyle = PALETTE.inkSecondary;
   ctx.font = `600 23px ${FONT_SERIF}`;
   ctx.textAlign = 'left';
-  ctx.fillText('第一场 · 大学生校园美育入门护照', marginX, 1788);
+  ctx.fillText('第一场 · 大学生校园美育入门收集册', marginX, 1788);
 
   ctx.fillStyle = PALETTE.inkMuted;
   ctx.font = `400 19px ${FONT_SANS}`;
@@ -943,7 +943,7 @@ export function generateShareCardDataUrl(options = {}) {
  */
 export async function downloadShareCardPng(options = {}) {
   const canvas = renderPassportShareCanvas(options);
-  const filename = options.filename || `第一场-校园美育护照-${formatCompactDate()}.png`;
+  const filename = options.filename || `第一场-校园美育收集册-${formatCompactDate()}.png`;
   const dataUrl = canvas.toDataURL('image/png');
 
   if (typeof document !== 'undefined') {
@@ -989,12 +989,12 @@ export function createShareCardButton(options = {}) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = options.className || 'btn btn-primary';
-  const defaultLabel = options.label || '生成 9:16 护照分享图 (PNG)';
+  const defaultLabel = options.label || '生成 9:16 收集册分享图 (PNG)';
   button.textContent = defaultLabel;
 
   button.addEventListener('click', async () => {
     button.disabled = true;
-    button.textContent = '正在绘制宣纸护照…';
+    button.textContent = '正在绘制宣纸收集册…';
     try {
       const result = await downloadShareCardPng(options);
       button.textContent = '已保存分享图 PNG ✓';

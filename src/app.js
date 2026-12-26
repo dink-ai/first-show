@@ -3,6 +3,8 @@ import { renderQuizView } from './views/quizView.js';
 import { renderRoutesView } from './views/routesView.js';
 import { renderLearnView } from './views/learnView.js';
 import { renderPassportView } from './views/passportView.js';
+import { renderWhyView } from './views/whyView.js';
+import { renderFinalSurveyView } from './views/finalSurveyView.js';
 import { initComplianceModal } from './components/complianceModal.js';
 import { initSyncConsentModal } from './components/syncConsentModal.js';
 import { store } from './state/store.js';
@@ -42,13 +44,17 @@ export function navigate(hash) {
 }
 
 function render() {
-  const hash = window.location.hash || '#home';
+  const hash = window.location.hash || '';
   window.scrollTo(0, 0);
   updateNavProgress();
 
-  if (hash === '#home' || hash === '') {
+  if (hash === '' && !localStorage.getItem('first-show-why-seen')) {
+    setActiveNav('why');
+    renderWhyView(appEl, navigate);
+  } else if (hash === '#home' || hash === '') {
     setActiveNav('home');
     renderHomeView(appEl, navigate);
+    initSyncConsentModal();
   } else if (hash === '#quiz') {
     setActiveNav('quiz');
     renderQuizView(appEl, navigate);
@@ -60,6 +66,12 @@ function render() {
     document.body.dataset.view = 'learn';
     const routeId = decodeURIComponent(hash.slice('#route/'.length));
     renderLearnView(appEl, routeId, navigate);
+  } else if (hash === '#why') {
+    setActiveNav('why');
+    renderWhyView(appEl, navigate);
+  } else if (hash === '#final-survey') {
+    setActiveNav('passport');
+    renderFinalSurveyView(appEl, navigate);
   } else if (hash === '#passport') {
     setActiveNav('passport');
     renderPassportView(appEl, navigate);
@@ -77,5 +89,5 @@ store.onChange((reason) => {
 window.addEventListener('hashchange', render);
 
 initComplianceModal();
-initSyncConsentModal();
+if (localStorage.getItem('first-show-why-seen')) initSyncConsentModal();
 render();

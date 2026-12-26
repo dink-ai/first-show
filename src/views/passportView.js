@@ -1,6 +1,7 @@
 /* Owned by Lane C (render-passport-polish) */
 import { ROUTES } from '../data/routes.js';
 import { store } from '../state/store.js';
+import { loadFinalSurvey } from '../data/finalSurvey.js';
 import {
   renderPassportShareCanvas,
   renderPassportShareBlob,
@@ -35,7 +36,7 @@ function ensurePassportStyles() {
       gap: 16px;
     }
 
-    /* 护照封面：实体宣纸折页与左侧装订压痕 */
+    /* 收集册封面：实体宣纸折页与左侧装订压痕 */
     .pp-cover {
       position: relative;
       padding: 22px 20px 20px 26px;
@@ -119,7 +120,7 @@ function ensurePassportStyles() {
       transition: width 0.35s var(--ease-apple);
     }
 
-    /* 护照翻页书签导航 */
+    /* 收集册翻页书签导航 */
     .pp-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -700,7 +701,7 @@ function growthLine(x) {
 function buildShareText(state, sum) {
   const tags = state.profile?.tags || [];
   const lines = [
-    '【第一场 · 大学生校园美育入门护照】',
+    '【第一场 · 大学生校园美育入门收集册】',
     `我已集到 ${sum.stampCount}/${ROUTES.length} 枚朱砂印章。`,
   ];
   if (tags.length) lines.push(`我的观演特征：${tags.join(' · ')}`);
@@ -838,7 +839,7 @@ export function renderPassportView(container, navigate) {
               <div class="pp-bar-track ${x.post ? '' : 'is-empty'}">
                 ${x.post ? `<div class="pp-bar-fill post" style="width:${Math.max(postPct, 4)}%"></div>` : ''}
               </div>
-              <span class="pp-bar-val ${x.post ? 'post' : 'muted'}">${x.post ? `${x.post.score}/${x.post.total}` : '待完成'}</span>
+              <span class="pp-bar-val ${x.post ? 'post' : 'muted'}">${x.post ? `${x.post.score}/${x.post.total}` : '未完成'}</span>
             </div>
           </div>
           <div class="pp-growth-meta">
@@ -862,7 +863,7 @@ export function renderPassportView(container, navigate) {
         .join('')}</ul>`
     : `
       <div class="empty-hint">
-        <p style="margin-bottom:8px">还没有前后测记录。完成任意一条路线的前测与后测，这里会生成你的可视化成长对比条。</p>
+        <p style="margin-bottom:8px">成长反馈：未测。还没有前后测记录——无数据时如实显示“未测”，不用示范数据冒充成果。完成任意一条路线的前测与后测，这里会生成你的可视化成长对比条。</p>
         <p class="small">（只和自己对比进步，不设排名、不打分竞争。）</p>
         ${
           sum.next
@@ -880,8 +881,8 @@ export function renderPassportView(container, navigate) {
           <span class="kicker">中国 · 校园美育 · 第一场</span>
           <span class="pp-folio-code">NO. FS-${fmtDate(new Date().toISOString()).replace(/\./g, '')}</span>
         </div>
-        <h1 id="pp-title">学习护照</h1>
-        <p class="pp-cover-en">CAMPUS ART PASSPORT</p>
+        <h1 id="pp-title">学习收集册</h1>
+        <p class="pp-cover-en">CAMPUS ART COLLECTION BOOK</p>
         <div class="pp-cover-meta">
           <span>已集 <b>${sum.stampCount} / ${ROUTES.length}</b> 枚朱砂印章</span>
           <span>已完成 <b>${sum.doneTasks} / ${sum.totalTasks}</b> 项导览</span>
@@ -900,7 +901,7 @@ export function renderPassportView(container, navigate) {
         ${recRoute ? `<p class="small muted" style="margin-top:10px">推荐起点：${esc(recRoute.title)}</p>` : ''}
       </section>
 
-      <nav class="pp-tabs" role="tablist" aria-label="护照内容筛选">
+      <nav class="pp-tabs" role="tablist" aria-label="收集册内容筛选">
         <button class="pp-tab" type="button" role="tab" aria-selected="true" data-page="all">全部</button>
         <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="stamps">印章</button>
         <button class="pp-tab" type="button" role="tab" aria-selected="false" data-page="growth">成长</button>
@@ -908,15 +909,45 @@ export function renderPassportView(container, navigate) {
       </nav>
 
       <div class="pp-pages" id="pp-pages">
-        <section class="pp-leaf" data-leaf="stamps" aria-label="护照印章收集槽">
+        <section class="pp-leaf" data-leaf="stamps" aria-label="收集册印章收集槽">
           <div class="pp-folio-head">
             <h2><span class="pp-folio-num">01</span>朱砂印章收集槽</h2>
             <span class="pp-folio-sub">${sum.stampCount}/${ROUTES.length} 已盖</span>
           </div>
           <div class="pp-stamp-grid">${stampsHtml}</div>
           <p class="small muted" style="margin-top:10px">点击任意印章槽可直接进入对应路径学习，完成全部任务与后测即可落印盖章。</p>
+          <div class="pp-connection" style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px">
+            <strong>连接点：研究 → 转化 → 理解 → 实践，一条链走完才算集齐</strong>
+            <p class="small" style="margin-top:8px;line-height:1.7">① 研究中西作品本体，② 提炼方法并分层数智化设计，③ 比较鉴赏、认识中国音乐自身的审美特征，④ 艺术表达、网络分享与成长评价。三枚章对应这条链的走通：集齐不是终点，而是你开始传播中国音乐的起点。</p>
+            <p class="small" style="margin-top:8px;line-height:1.7"><strong>印章与成长，分开看：</strong>印章表示完成阶段任务；成长摘要表示有证据支持的学习变化。任务完成量不直接等同于美育成效——未测、未完成与零分明确区分，无数据时显示“未测”，不使用虚构的示范数据作为真实成果。</p>
+            <p class="small" style="margin-top:8px;line-height:1.7"><strong>我们的路线图：</strong>1.0 先把古典音乐这条路走通，建立审美能力；2.0 把能力迁移到中国音乐——民乐交响化（中国音乐当代表达的一种方式）、山歌号子、钢琴《黄河》；3.0 成为当代中国音乐的诠释者与传播者，站在中国音乐的角度推动高校美育。</p>
+            <p class="small" style="margin-top:8px;line-height:1.7"><strong>数据往哪里靠：</strong>通过学习前测、过程性任务、学习后测及艺术实践成果，记录不同专业背景学生在音乐感知、审美鉴赏、文化理解与艺术表达等方面的成长变化，分析数智化美育对不同学生群体的实际作用，为高校分层美育教学、中国音乐文化传播及数字美育资源建设提供实践依据。前后测使用同一能力维度、难度相近的题目，专业与非专业结果分别报告；小规模试用仅作初步反馈。</p>
+            <div class="compare-grid" style="margin-top:12px">
+              <div class="cg-head">评价维度</div><div class="cg-head">证据与方法</div><div class="cg-head">说明</div>
+              <div class="cg-row-label">音乐感知</div><div>听辨旋律、音色、层次等任务正确率</div><div>过程性任务</div>
+              <div class="cg-row-label">理解与鉴赏</div><div>作品解释、比较判断及理由</div><div>按明确评分标准评价</div>
+              <div class="cg-row-label">文化理解</div><div>结合具体音乐特征解释文化内涵</div><div>避免空泛表态</div>
+              <div class="cg-row-label">艺术表达</div><div>导赏、演奏或创编成果</div><div>评价准确性、表达与创意</div>
+              <div class="cg-row-label">实践与传播</div><div>实际作品、分享记录、参与意愿</div><div>意愿与行为分别统计</div>
+            </div>
+            <p class="small muted" style="margin-top:6px">AI辅助创作 · 内容经团队人工审核</p>
+          </div>
         </section>
 
+
+        <section class="pp-leaf" data-leaf="stamps" aria-label="收束调查">
+          <div class="pp-folio-head">
+            <h2><span class="pp-folio-num">★</span>收束调查（28 题）</h2>
+            <span class="pp-folio-sub">${sum.stampCount}/${ROUTES.length} 章</span>
+          </div>
+          ${sum.stampCount >= ROUTES.length
+            ? (loadFinalSurvey()?.submittedAt
+              ? `<p class="small" style="line-height:1.7">收束调查已完成 ✓。可查看各量表均分摘要，或重新填写。</p>
+                 <button class="btn btn-primary btn-block" type="button" id="go-final-survey" style="margin-top:10px">查看收束调查结果 / 重新填写</button>`
+              : `<p class="small" style="line-height:1.7">三枚印章已集齐！最后一步：完成 28 题收束调查。</p>
+                 <button class="btn btn-primary btn-block" type="button" id="go-final-survey" style="margin-top:10px">完成收束调查（28题）→</button>`)
+            : `<p class="small muted" style="line-height:1.7">🔒 集齐收集册 3/3 枚印章后解锁收束调查（28 题）。你已集齐 ${sum.stampCount}/${ROUTES.length}，完成全部路径并盖章即可开启。</p>`}
+        </section>
         <section class="pp-leaf" data-leaf="growth" aria-label="前后测成长摘要">
           <div class="pp-folio-head">
             <h2><span class="pp-folio-num">02</span>前后测成长摘要</h2>
@@ -934,7 +965,7 @@ export function renderPassportView(container, navigate) {
           <div class="pp-share-stage" id="share-card">
             <span class="pp-share-spec">宣纸海报预览 · <b>${SHARE_CARD_SPEC.aspectRatio}</b> 高清 (${SHARE_CARD_SPEC.width}×${SHARE_CARD_SPEC.height})</span>
             <div class="pp-canvas-frame">
-              <canvas id="share-preview-canvas" aria-label="我的校园美育学习护照 9:16 高清分享图预览"></canvas>
+              <canvas id="share-preview-canvas" aria-label="我的校园美育学习收集册 9:16 高清分享图预览"></canvas>
             </div>
             <p class="pp-share-hint">纯本地 Canvas 实时绘制，含朱砂印章、前后测成长与观演笔记，无任何个人隐私信息。</p>
           </div>
@@ -1011,6 +1042,7 @@ export function renderPassportView(container, navigate) {
 
   container.querySelector('#go-quiz')?.addEventListener('click', () => navigate('#quiz'));
   container.querySelector('#back-routes')?.addEventListener('click', () => navigate('#routes'));
+  container.querySelector('#go-final-survey')?.addEventListener('click', () => navigate('#final-survey'));
   container.querySelector('#go-next-growth')?.addEventListener('click', () => {
     if (sum.next) navigate(`#route/${sum.next.route.id}`);
   });
@@ -1028,7 +1060,7 @@ export function renderPassportView(container, navigate) {
       const result = await downloadShareCardPng({ state: store.getState(), routes: ROUTES });
       const prev = container.querySelector('#img-preview');
       if (prev && result?.dataUrl) {
-        prev.innerHTML = `<p class="small muted" style="margin:6px 0">已生成 ${result.width}×${result.height} 高清图。若手机浏览器未自动保存，请长按下方图片保存。</p><img src="${result.dataUrl}" alt="9:16 校园美育护照高清分享图" style="width:min(100%,300px);display:block;margin:0 auto;border:1px solid var(--line);border-radius:10px" />`;
+        prev.innerHTML = `<p class="small muted" style="margin:6px 0">已生成 ${result.width}×${result.height} 高清图。若手机浏览器未自动保存，请长按下方图片保存。</p><img src="${result.dataUrl}" alt="9:16 校园美育收集册高清分享图" style="width:min(100%,300px);display:block;margin:0 auto;border:1px solid var(--line);border-radius:10px" />`;
       }
       toast(`9:16 高清图已保存 (${result.width}×${result.height}) ✓`);
     } catch {
