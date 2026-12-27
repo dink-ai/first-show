@@ -636,9 +636,9 @@ function sealSvg(label, earned, shapeIdx, size = 100) {
     ${filter}
     <g ${earned ? `filter="url(#${uid})"` : ''} transform="${tilt}">
       ${frame}
-      <g fill="${color}" font-family="${SERIF.replace(/'/g, '&apos;')}" font-weight="700" font-size="${earned ? '27' : '24'}" text-anchor="middle" opacity="${earned ? '0.96' : '0.26'}">
-        <text x="64" y="45">${esc(chars[0])}</text><text x="64" y="76">${esc(chars[1])}</text>
-        <text x="36" y="45">${esc(chars[2])}</text><text x="36" y="76">${esc(chars[3])}</text>
+      <g fill="${color}" font-family="${SERIF.replace(/'/g, '&apos;')}" font-weight="700" font-size="${earned ? '25' : '23'}" text-anchor="middle" opacity="${earned ? '0.96' : '0.26'}">
+        <text x="62" y="44">${esc(chars[0])}</text><text x="62" y="72">${esc(chars[1])}</text>
+        <text x="38" y="44">${esc(chars[2])}</text><text x="38" y="72">${esc(chars[3])}</text>
       </g>
     </g>
     ${emptyBadge}
@@ -900,6 +900,12 @@ export function renderPassportView(container, navigate) {
         </div>
         ${recRoute ? `<p class="small muted" style="margin-top:10px">推荐起点：${esc(recRoute.title)}</p>` : ''}
       </section>
+
+      ${sum.stampCount >= ROUTES.length ? `
+      <section class="xiaomo-celebrate is-complete" aria-label="三枚印章集齐庆祝">
+        <img class="xiaomo-celebrate-avatar" src="assets/xiaomo-avatar.jpg" alt="小茉" width="300" height="300" />
+        <p class="xiaomo-celebrate-text"><strong>小茉</strong>：三枚印章集齐啦！研究 → 转化 → 理解 → 实践，这条链你走通了。这一场的经验，属于你了。<span class="xiaomo-celebrate-notes" aria-hidden="true">♪ ♫ ♪</span></p>
+      </section>` : ''}
 
       <nav class="pp-tabs" role="tablist" aria-label="收集册内容筛选">
         <button class="pp-tab" type="button" role="tab" aria-selected="true" data-page="all">全部</button>

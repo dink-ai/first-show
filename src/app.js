@@ -7,6 +7,7 @@ import { renderWhyView } from './views/whyView.js';
 import { renderFinalSurveyView } from './views/finalSurveyView.js';
 import { initComplianceModal } from './components/complianceModal.js';
 import { initSyncConsentModal } from './components/syncConsentModal.js';
+import { initXiaomoCompanion, updateXiaomoCompanion } from './components/xiaomoCompanion.js';
 import { store } from './state/store.js';
 import { syncClient } from './state/sync.js';
 import { ROUTES } from './data/routes.js';
@@ -23,6 +24,7 @@ function updateNavProgress() {
 
 function setActiveNav(key) {
   document.body.dataset.view = key;
+  updateXiaomoCompanion(key);
   document.querySelectorAll('.pill-nav-links a').forEach((a) => {
     const isActive = a.dataset.nav === key;
     a.classList.toggle('active', isActive);
@@ -89,5 +91,6 @@ store.onChange((reason) => {
 window.addEventListener('hashchange', render);
 
 initComplianceModal();
+initXiaomoCompanion();
 if (localStorage.getItem('first-show-why-seen')) initSyncConsentModal();
 render();

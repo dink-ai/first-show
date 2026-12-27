@@ -1230,3 +1230,211 @@
 .fs-refs{font-size:12px;color:var(--ink-muted);line-height:1.8}
 .fs-refs h3{font-size:14px;color:var(--ink-secondary)}
 @media (max-width:480px){.fs-zh{font-size:16px}.fs-opt{min-height:42px}}
+
+/* ===== 轻二次元活泼层（2026-12-27 教师反馈：简洁好看有趣） ===== */
+.app-shell{background:radial-gradient(520px 300px at 8% 0%,rgba(246,196,83,.16),transparent 70%),radial-gradient(560px 340px at 96% 6%,rgba(127,181,168,.16),transparent 70%),radial-gradient(700px 420px at 85% -4%,rgba(166,43,31,.06),transparent 70%),var(--bg-paper)}
+.hero-kicker{background:#FDECEA;border:1.5px solid rgba(166,43,31,.25);padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+.hero-kicker::before{display:none}
+.hero-title{letter-spacing:.02em}
+.hero-sub{color:var(--ink-primary)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-chips span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600;box-shadow:0 2px 0 rgba(27,24,22,.06)}
+.hero-actions .btn-primary{font-size:15.5px;padding:12px 28px;min-height:50px;background:linear-gradient(135deg,#C23B2A,#A62B1F);box-shadow:0 8px 20px -6px rgba(166,43,31,.5)}
+.hero-actions .btn{border-radius:999px}
+.mascot-wrap{flex-direction:column;align-items:center;gap:2px}
+.mascot{animation:mascotBob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.mascot-bubble{background:#fff;border:2px solid var(--ink-primary);border-radius:16px;padding:6px 13px;font-size:13px;font-weight:700;box-shadow:3px 3px 0 rgba(166,43,31,.35);margin-bottom:4px;white-space:nowrap}
+.mascot-name{font-size:12.5px;font-weight:700;color:var(--seal-red);letter-spacing:.05em}
+.hero-emblem-mobile .mascot-bubble{display:none}
+.hero-emblem-mobile .mascot-name{display:none}
+.hero-emblem-mobile .hero-emblem-svg{width:96px;height:96px}
+.rt-pill{border-radius:20px;transition:transform .18s var(--ease-editorial),box-shadow .18s}
+.rt-pill:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(27,24,22,.25)}
+.feature-item{border-radius:20px;padding:20px}
+.feature-strip .feature-item:nth-child(1){background:#FFF4DE}
+.feature-strip .feature-item:nth-child(2){background:#E7F2EE}
+.feature-strip .feature-item:nth-child(3){background:#FDECEA}
+.quote-banner{border-radius:24px;background:linear-gradient(135deg,#FFF4DE,#FDECEA)}
+.card{border-radius:20px}
+@media(max-width:560px){.hero-chips span{font-size:12px;padding:4px 10px}.hero-actions .btn-primary{width:100%}}
+
+/* ===== 场景化首屏 + 背景层次 + 对比度修复（2026-12-27 用户截图反馈） ===== */
+:root{--ink-muted:#5F574F;--ink-secondary:#453E38}
+html,body{background:linear-gradient(180deg,#FDF0DC 0%,#FBE9E4 34%,#EAF3EC 68%,#F7F0E2 100%)}
+.app-shell{
+  background:
+    radial-gradient(560px 320px at 6% -2%,rgba(246,196,83,.30),transparent 70%),
+    radial-gradient(620px 380px at 98% 4%,rgba(127,181,168,.30),transparent 70%),
+    radial-gradient(720px 460px at 88% 46%,rgba(244,169,160,.20),transparent 70%),
+    radial-gradient(640px 420px at 2% 72%,rgba(166,43,31,.08),transparent 70%),
+    repeating-linear-gradient(180deg,transparent 0 118px,rgba(92,64,51,.045) 118px 119px,transparent 119px 126px,rgba(92,64,51,.045) 126px 127px,transparent 127px 134px,rgba(92,64,51,.045) 134px 135px,transparent 135px 142px,rgba(92,64,51,.045) 142px 143px,transparent 143px 150px,rgba(92,64,51,.045) 150px 151px),
+    linear-gradient(180deg,#FDF0DC 0%,#FBE9E4 34%,#EAF3EC 68%,#F7F0E2 100%);
+}
+/* 首屏：完整舞台氛围卡，文字深色、场景在右侧 */
+.hero{position:relative;border-radius:28px;padding:30px 28px 28px;overflow:hidden;
+  background:
+    radial-gradient(420px 260px at 92% 0%,rgba(246,196,83,.45),transparent 70%),
+    radial-gradient(460px 300px at 0% 110%,rgba(127,181,168,.38),transparent 70%),
+    linear-gradient(125deg,#FFE7C4 0%,#FBD9CE 42%,#F6E3D8 62%,#DCEEE3 100%);
+  border:1.5px solid rgba(139,90,43,.22);
+  box-shadow:0 24px 48px -28px rgba(110,58,32,.45),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.hero::before{content:"♪  ♫     ♪        ♫   ♪";position:absolute;top:14px;right:22px;font-size:19px;letter-spacing:14px;color:rgba(166,43,31,.30);pointer-events:none;white-space:nowrap}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;pointer-events:none;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 9px,rgba(92,64,51,.16) 9px 10px),
+    linear-gradient(180deg,transparent,rgba(139,90,43,.14));}
+.hero-main{position:relative;z-index:1}
+.hero-title{color:#33231C}
+.hero-sub{color:#8E2418}
+.hero-lead{color:#4A3B33}
+.hero-note{color:#6B5A4E}
+.hero-chips span{background:rgba(255,255,255,.82);border-color:rgba(139,90,43,.28);color:#453227}
+.hero-actions .btn:not(.btn-primary){background:rgba(255,255,255,.75);border-color:rgba(110,58,32,.4);color:#5A3226}
+.hero-actions .btn:not(.btn-primary):hover{background:#fff;color:#8E2418;border-color:#A62B1F}
+.mascot-scene{width:min(300px,100%);height:auto;display:block;border-radius:26px;box-shadow:0 20px 38px -18px rgba(46,35,64,.65)}
+.mascot-body{animation:mascotBob 3.2s ease-in-out infinite;transform-origin:160px 258px}
+.hero-main>.hero-emblem{justify-content:center}
+@media(min-width:820px){
+  .hero{padding:40px 42px 38px}
+  .hero-main{grid-template-columns:minmax(0,1fr) 300px;gap:36px}
+}
+.hero-emblem-mobile .mascot-scene{width:118px}
+.hero-emblem-mobile .hero-emblem-svg{width:118px;height:auto}
+@media(max-width:560px){.hero{padding:24px 20px 24px;border-radius:24px}.hero::before{display:none}}
+/* 主张横幅：深红底 + 奶白字，恢复对比（此前浅底白字看不清） */
+.quote-banner{position:relative;overflow:hidden;border-radius:24px;color:#FFF3E2;
+  background:
+    radial-gradient(380px 200px at 12% 0%,rgba(246,196,83,.35),transparent 70%),
+    radial-gradient(420px 220px at 92% 110%,rgba(244,169,160,.28),transparent 70%),
+    linear-gradient(135deg,#6E1A12 0%,#8E2418 55%,#A62B1F 100%);
+  box-shadow:0 22px 42px -24px rgba(110,26,18,.65)}
+.quote-banner::before{content:"♪   ♫      ♪";position:absolute;top:12px;left:20px;font-size:17px;letter-spacing:12px;color:rgba(255,233,168,.5);pointer-events:none}
+.quote-banner .qb-big{color:#FFF6E9}
+.quote-banner .qb-small{color:#FBE3D3;opacity:1}
+.qb-cn{color:#FFE9A8;text-decoration-color:rgba(255,233,168,.75)}
+.quote-banner .btn-primary{background:#FFF3E2;border-color:#FFF3E2;color:#7B1E15;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.quote-banner .btn-primary:hover{background:#FFE9A8;border-color:#FFE9A8;color:#6E1A12}
+/* 卡片与路径：带一点底色，不再白纸感 */
+.card{background:linear-gradient(180deg,#FFFBF2,#FFF6E9);border-color:rgba(139,90,43,.20)}
+.rt-pill{background:linear-gradient(160deg,#FFFBF2,#FDEEE2);border-color:rgba(139,90,43,.22)}
+.rt-pill:nth-child(1){}
+.rt-pill-grid>li:nth-child(2) .rt-pill{background:linear-gradient(160deg,#F4FAF6,#E1F0E7)}
+.rt-pill-grid>li:nth-child(3) .rt-pill{background:linear-gradient(160deg,#FFF6F4,#FBE3DC)}
+.feature-item{border:1.5px solid rgba(139,90,43,.16)}
+.feature-item p{color:#4A3B33}
+.feature-tag{color:#8E2418}
+.compact-routes-count{color:#6B5A4E}
+.app-footer{color:#6B5A4E}
+.muted,.small.muted{color:#655A50}
+
+/* ===== 小茉全站陪伴 + 首屏立绘 + 盖章庆祝（2026-12-27） ===== */
+.mascot-figure{filter:drop-shadow(0 10px 14px rgba(20,10,24,.45))}
+.xiaomo-companion{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.xiaomo-bubble{pointer-events:auto;display:flex;align-items:flex-start;gap:6px;max-width:220px;background:#FFFBF2;border:2px solid var(--ink-primary);border-radius:16px 16px 4px 16px;padding:8px 8px 8px 13px;font-size:13.5px;font-weight:700;line-height:1.5;color:#33231C;box-shadow:3px 3px 0 rgba(166,43,31,.35)}
+.xiaomo-bubble.is-hidden{display:none}
+.xiaomo-bubble-close{flex:none;border:none;background:transparent;font-size:16px;line-height:1;color:#8A7A6E;cursor:pointer;padding:1px 3px;border-radius:6px}
+.xiaomo-bubble-close:hover{color:#A62B1F}
+.xiaomo-avatar-link{pointer-events:auto;display:block;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid #FFFBF2;box-shadow:0 12px 26px -8px rgba(110,26,18,.55),0 0 0 1.5px rgba(166,43,31,.35);transition:transform .18s var(--ease-editorial)}
+.xiaomo-avatar-link:hover{transform:translateY(-3px)}
+.xiaomo-avatar{width:100%;height:100%;object-fit:cover;display:block}
+.xiaomo-celebrate{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#FFF4DE,#FDECEA);border:1.5px solid rgba(166,43,31,.25)}
+.xiaomo-celebrate-avatar{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid #FFFBF2;box-shadow:0 8px 18px -6px rgba(110,26,18,.5)}
+.xiaomo-celebrate-text{margin:0;font-size:15px;line-height:1.65;color:#453227}
+.xiaomo-celebrate.is-new{animation:xiaomoPop .7s var(--ease-editorial)}
+@keyframes xiaomoPop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
+@media(max-width:560px){
+  .xiaomo-companion{right:12px;bottom:12px;gap:6px}
+  .xiaomo-avatar-link{width:56px;height:56px}
+  .xiaomo-bubble{max-width:168px;font-size:12.5px;padding:7px 6px 7px 11px}
+  .xiaomo-celebrate-avatar{width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){.xiaomo-celebrate.is-new{animation:none}.xiaomo-avatar-link{transition:none}}
+
+/* ===== 首页小茉活跃化：待机呼吸/摇摆、音符漂浮、光束扫动、台词轮换、点击轻跳（2026-12-27） ===== */
+.mascot-wrap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot-body{transform-box:fill-box;transform-origin:50% 100%;animation:mascotIdle 3.6s ease-in-out infinite;will-change:transform}
+@keyframes mascotIdle{
+  0%,100%{transform:translateY(0) rotate(-.7deg) scaleY(1)}
+  30%{transform:translateY(-5px) rotate(.5deg) scaleY(1.008)}
+  55%{transform:translateY(-7px) rotate(.9deg) scaleY(1.012)}
+  80%{transform:translateY(-2px) rotate(-.3deg) scaleY(1.004)}
+}
+.mascot-wrap.is-jumping .mascot-body{animation:mascotJump .68s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mascotJump{
+  0%{transform:translateY(0) scale(1,1)}
+  30%{transform:translateY(3px) scale(1.04,.94)}
+  55%{transform:translateY(-20px) scale(.97,1.05) rotate(-1.5deg)}
+  78%{transform:translateY(0) scale(1.03,.96)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.mascot-shadow{transform-box:fill-box;transform-origin:50% 50%;animation:shadowBreath 3.6s ease-in-out infinite}
+@keyframes shadowBreath{0%,100%{transform:scaleX(1);opacity:.55}55%{transform:scaleX(.82);opacity:.38}}
+.mascot-wrap.is-jumping .mascot-shadow{animation:shadowJump .68s ease-out}
+@keyframes shadowJump{0%,100%{transform:scaleX(1);opacity:.55}55%{transform:scaleX(.62);opacity:.28}}
+.float-note{animation:noteFloat 4.2s ease-in-out infinite;will-change:transform,opacity}
+.note-b{animation-delay:-1.1s}.note-c{animation-delay:-2s;animation-duration:4.8s}
+.note-d{animation-delay:-.6s;animation-duration:3.8s}.note-e{animation-delay:-2.8s;animation-duration:5.2s}
+@keyframes noteFloat{
+  0%{transform:translateY(6px);opacity:.25}
+  35%{opacity:1}
+  70%{transform:translateY(-14px) translateX(3px);opacity:.85}
+  100%{transform:translateY(-22px) translateX(5px);opacity:0}
+}
+.stage-beam{transform-box:view-box;animation:beamSweep 7s ease-in-out infinite alternate;will-change:transform,opacity}
+.beam-center{transform-origin:160px 18px}
+.beam-left{transform-origin:52px 18px;animation-delay:-2.4s}
+.beam-right{transform-origin:268px 18px;animation-delay:-4.6s}
+@keyframes beamSweep{from{transform:rotate(-3.2deg);opacity:.32}to{transform:rotate(3.2deg);opacity:.58}}
+.spot-breath{transform-box:fill-box;transform-origin:50% 50%;animation:spotBreath 3.6s ease-in-out infinite}
+.spot-halo{animation-delay:-1.8s}
+@keyframes spotBreath{0%,100%{transform:scale(1);opacity:.75}55%{transform:scale(1.07);opacity:1}}
+.mascot-bubble-text{display:inline-block;transition:opacity .26s ease,transform .26s ease}
+.mascot-bubble-text.is-fading{opacity:0;transform:translateY(4px)}
+@media(prefers-reduced-motion:reduce){
+  .mascot-body,.mascot-shadow,.float-note,.stage-beam,.spot-breath,
+  .mascot-wrap.is-jumping .mascot-body,.mascot-wrap.is-jumping .mascot-shadow{animation:none}
+  .mascot-bubble-text{transition:none}
+}
+
+/* ===== 3/3 集齐庆祝常驻（收集册+首页，2026-12-27） ===== */
+.xiaomo-celebrate.is-complete{margin:0;animation:xiaomoPop .7s var(--ease-editorial);border-color:rgba(166,43,31,.45);box-shadow:0 10px 26px -14px rgba(166,43,31,.55)}
+.xiaomo-celebrate.is-complete .xiaomo-celebrate-avatar{animation:xiaomoCelebrateBob 2.6s ease-in-out infinite}
+.xiaomo-celebrate-notes{display:inline-block;margin-left:8px;color:#A62B1F;font-weight:800;letter-spacing:3px;animation:xiaomoNotesFloat 2.6s ease-in-out infinite}
+@keyframes xiaomoCelebrateBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes xiaomoNotesFloat{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-4px);opacity:1}}
+.home-complete-note{margin:14px 0 0;padding:11px 15px;border-radius:14px;background:linear-gradient(135deg,#FFF4DE,#FDECEA);border:1.5px solid rgba(166,43,31,.35);color:#6E1A12;font-size:14.5px;font-weight:700;line-height:1.65}
+@media(prefers-reduced-motion:reduce){.xiaomo-celebrate.is-complete,.xiaomo-celebrate.is-complete .xiaomo-celebrate-avatar,.xiaomo-celebrate-notes{animation:none}}
+
+/* ===== 盖章庆祝动画（正式版，2026-12-27） ===== */
+.stamp-celebration-stage{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
+.stamp-celebration-stage.is-fading{opacity:0}
+/* 印章田字格：白字朱砂底、篆意衬线、内框线；小茉落款章在左下角外侧 */
+.stamp-celebration-seal,.stamp-celebration-mini{position:relative;background:linear-gradient(145deg,#B03324,#96241A);color:#FFFBF2;font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;box-shadow:0 18px 40px -10px rgba(110,26,18,.65)}
+.stamp-celebration-seal::before,.stamp-celebration-mini::before{content:"";position:absolute;inset:7px;border:2px solid rgba(255,251,242,.88);border-radius:9px;pointer-events:none}
+.stamp-seal-grid{position:absolute;inset:24px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;line-height:1;text-align:center}
+.stamp-seal-grid.is-two{grid-template-columns:1fr;inset:22px 42px}
+.stamp-seal-grid span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.stamp-seal-xiaomo{position:absolute;left:-16px;bottom:-16px;width:38px;height:38px;border-radius:7px;background:#7E1B12;color:#FFFBF2;border:2px solid #FFFBF2;box-shadow:0 8px 18px -6px rgba(110,26,18,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.08;letter-spacing:0;transform:rotate(5deg);z-index:2}
+.stamp-celebration-seal{position:absolute;left:50%;top:36%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:14px;font-size:46px;opacity:0}
+.stamp-celebration-seal.is-single{font-size:46px}
+.stamp-celebration-seal.is-dropping{animation:stampCelebrationDrop 1s cubic-bezier(.2,1.4,.4,1) both}
+.stamp-celebration-seal.is-static{opacity:1;transform:rotate(-6deg)}
+@keyframes stampCelebrationDrop{0%{opacity:0;transform:scale(2.6) rotate(-14deg)}55%{opacity:1;transform:scale(.92) rotate(-6deg)}70%{transform:scale(1.05) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+.stamp-celebration-ring{position:absolute;left:50%;top:36%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:4px solid rgba(166,43,31,.55);opacity:0}
+.stamp-celebration-ring.is-going{animation:stampCelebrationRing .9s ease-out both}
+@keyframes stampCelebrationRing{0%{opacity:.8;transform:scale(.7)}100%{opacity:0;transform:scale(2.4)}}
+.stamp-celebration-row{position:absolute;left:50%;top:12%;transform:translateX(-50%);display:flex;gap:18px}
+.stamp-celebration-mini{width:78px;height:78px;border-radius:11px;font-size:24px;box-shadow:0 12px 26px -8px rgba(110,26,18,.6);opacity:0;animation:stampCelebrationMini .6s cubic-bezier(.2,1.6,.4,1) both}.stamp-celebration-mini::before{inset:5px;border-width:1.5px;border-radius:7px}.stamp-celebration-mini .stamp-seal-grid{inset:13px}.stamp-celebration-mini .stamp-seal-xiaomo{left:-10px;bottom:-10px;width:24px;height:24px;font-size:9px;border-width:1.5px;border-radius:5px}
+@keyframes stampCelebrationMini{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+.stamp-celebration-caption{position:absolute;left:50%;top:calc(36% + 105px);transform:translateX(-50%) translateY(8px);margin:0;padding:10px 22px;border-radius:999px;background:#FFFBF2;border:2px solid #A62B1F;color:#6E1A12;font-size:17px;font-weight:800;letter-spacing:.04em;white-space:nowrap;box-shadow:0 12px 28px -10px rgba(110,26,18,.55);opacity:0}
+.stamp-celebration-caption.is-showing{animation:stampCelebrationCaption .55s var(--ease-editorial) both}
+.stamp-celebration-caption.is-static{opacity:1;transform:translateX(-50%)}
+@keyframes stampCelebrationCaption{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.94)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.stamp-celebration-note{position:absolute;top:-40px;color:#A62B1F;font-weight:800;opacity:0;animation:stampCelebrationFall linear forwards}
+@keyframes stampCelebrationFall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(105vh) rotate(300deg)}}
+body.stamp-celebration-shake{animation:stampCelebrationShake .4s ease}
+@keyframes stampCelebrationShake{0%,100%{transform:translate(0)}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
+@media(max-width:640px){.stamp-celebration-seal{width:128px;height:128px;margin:-64px 0 0 -64px;font-size:39px}.stamp-celebration-seal.is-single{font-size:39px}.stamp-seal-xiaomo{left:-12px;bottom:-12px;width:33px;height:33px;font-size:12px}.stamp-celebration-caption{font-size:14.5px;padding:8px 16px;max-width:92vw;white-space:normal;text-align:center}.stamp-celebration-mini{width:64px;height:64px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.stamp-celebration-seal.is-dropping,.stamp-celebration-ring.is-going,.stamp-celebration-mini,.stamp-celebration-caption.is-showing,.stamp-celebration-note,body.stamp-celebration-shake{animation:none}.stamp-celebration-note{display:none}}

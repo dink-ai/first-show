@@ -1,5 +1,6 @@
 /* Owned by Codex (feat-routes-audio-quiz) */
-import { getRouteById } from '../data/routes.js';
+import { getRouteById, ROUTES } from '../data/routes.js';
+import { playStampCelebration } from '../components/stampCelebration.js';
 import { createConcertStage3D } from '../components/scene3d.js';
 import { store } from '../state/store.js';
 
@@ -11,6 +12,12 @@ function escapeHtml(value = '') {
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;');
 }
+
+const STAGE_NAMES = {
+  'concert-hall': '路径一 · 初聆入厅（研究 → 转化）',
+  'china-in-songs': '路径二 · 细赏入心（理解）',
+  'film-to-symphony': '路径三 · 实践入戏（实践）',
+};
 
 function getCompletedTaskIds(routeId) {
   return Object.keys(store.getState().completedTasks?.[routeId] || {});
@@ -236,13 +243,15 @@ function renderEfficacy(container, route, postResult, onDone) {
     const form = event.currentTarget;
     const scores = route.efficacyQuestions.map((item) => Number(form.elements[item.id].value));
     const reflection = form.elements.reflection.value.trim();
+    const wasStamped = Boolean(store.getState().stamps?.[route.id]);
     store.savePostTest(route.id, postResult.score, route.prePostQuiz.length, postResult.answers, scores);
     store.unlockStamp(route.id, reflection);
-    onDone({ reflection, efficacy: scores });
+    const stampCount = Object.keys(store.getState().stamps || {}).length;
+    onDone({ reflection, efficacy: scores, isNewStamp: !wasStamped, stampCount });
   });
 }
 
-function renderCompletion(container, route, preScore, postScore, efficacy, navigate, animateSeal) {
+function renderCompletion(container, route, preScore, postScore, efficacy, navigate, animateSeal, celebration = null) {
   const total = route.prePostQuiz.length;
   const delta = preScore === null || postScore === null ? null : postScore - preScore;
   const deltaLabel = delta === null ? '' : delta > 0 ? `多答对 ${delta} 题` : delta === 0 ? '答对题数持平' : `少答对 ${Math.abs(delta)} 题`;
@@ -262,8 +271,12 @@ function renderCompletion(container, route, preScore, postScore, efficacy, navig
           <span class="learning-kicker">学习收集册已盖章</span>
           <h2>这一场，已经成为你的经验</h2>
         </div>
-        <div class="stamp-result__seal${animateSeal ? ' is-new' : ''}">${escapeHtml(route.stampLabel)}</div>
+        <div class="stamp-result__seal${animateSeal ? ' is-new' : ''}" role="img" aria-label="${escapeHtml(route.stampLabel)}印章"><span class="stamp-seal-grid" aria-hidden="true">${[2,0,3,1].map((i)=>`<span>${escapeHtml([...route.stampLabel][i]||'')}</span>`).join('')}</span><span class="stamp-seal-xiaomo" aria-hidden="true"><span>小</span><span>茉</span></span></div>
       </header>
+      <div class="xiaomo-celebrate${animateSeal ? ' is-new' : ''}">
+        <img class="xiaomo-celebrate-avatar" src="assets/xiaomo-avatar.jpg" alt="小茉" width="300" height="300" />
+        <p class="xiaomo-celebrate-text"><strong>小茉</strong>：${escapeHtml(STAGE_NAMES[route.id] || route.stampLabel)} 已完成，印章盖好啦。这一场的经验，属于你了。</p>
+      </div>
       ${efficacy.reflection ? `<blockquote class="stamp-result__reflection">${escapeHtml(efficacy.reflection)}</blockquote>` : ''}
       <section class="score-summary" aria-label="前后测成绩">
         <div class="score-summary__head">
@@ -282,6 +295,17 @@ function renderCompletion(container, route, preScore, postScore, efficacy, navig
   `;
   container.querySelector('[data-to-passport]').addEventListener('click', () => navigate('#passport'));
   container.querySelector('[data-to-routes]').addEventListener('click', () => navigate('#routes'));
+  if (celebration?.isNewStamp) {
+    const complete = celebration.stampCount >= ROUTES.length;
+    setTimeout(() => playStampCelebration({
+      label: route.stampLabel,
+      stageName: STAGE_NAMES[route.id] || route.title,
+      complete,
+      allLabels: ROUTES.map((r) => r.stampLabel),
+      count: celebration.stampCount,
+      total: ROUTES.length,
+    }), 350);
+  }
 }
 
 export function renderLearnView(container, routeId, navigate) {
@@ -292,6 +316,7 @@ export function renderLearnView(container, routeId, navigate) {
   let postResult = null;
   let efficacyResult = null;
   let animateSeal = false;
+  let celebration = null;
   const state = store.getState();
   const hasPreTest = Boolean(state.preTests?.[route.id]);
   const hasPostTest = Boolean(state.postTests?.[route.id] && state.efficacy?.[route.id] && state.stamps?.[route.id]);
@@ -358,12 +383,13 @@ export function renderLearnView(container, routeId, navigate) {
     } else if (phase === 'efficacy') {
       renderEfficacy(phaseEl, route, postResult, (result) => {
         efficacyResult = result;
-        animateSeal = true;
+        animateSeal = result.isNewStamp;
+        celebration = result;
         phase = 'complete';
         renderPhase(true);
       });
     } else {
-      renderCompletion(phaseEl, route, preScore, postResult.score, efficacyResult, navigate, animateSeal);
+      renderCompletion(phaseEl, route, preScore, postResult.score, efficacyResult, navigate, animateSeal, celebration);
     }
     if (focusHeading) {
       const heading = phaseEl.querySelector('h2');
